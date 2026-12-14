@@ -81,8 +81,19 @@ def current_program(user_id: int) -> dict:
 
 @app.post("/workouts")
 def log_workout(log: WorkoutLog) -> dict:
-    # TODO(Nurken): validate that program_id belongs to user_id and exercise_ids are in that program.
     _profile_or_404(log.user_id)
+    program = db.get_program(log.program_id)
+    if program is None:
+        raise HTTPException(404, f"program {log.program_id} not found")
+    if program["user_id"] != log.user_id:
+        raise HTTPException(400, "this program belongs to another user")
+    day = next((d for d in program["days"] if d["day_index"] == log.day_index), None)
+    if day is None:
+        raise HTTPException(400, f"day_index {log.day_index} is not a day of this program")
+    allowed = {pe["exercise_id"] for pe in day["exercises"]}
+    unknown = sorted({s.exercise_id for s in log.sets} - allowed)
+    if unknown:
+        raise HTTPException(400, f"exercises not in day {log.day_index}: {unknown}")
     return {"workout_id": db.save_workout(log.model_dump())}
 
 

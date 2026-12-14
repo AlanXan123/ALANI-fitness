@@ -18,7 +18,9 @@ Changes only through Nurken, with an entry in DECISIONS.md.
 | POST | `/users/{id}/programs/adapt` | — | `{program: Program, changes: Change[]}` | Alan |
 | POST | `/coach/chat` (stretch) | `{user_id, message}` | `{reply, actions: Change[]}` | Kamil |
 
-Errors: 404 `{detail}` for unknown user/program, 422 for an invalid body (FastAPI default).
+Errors: 404 `{detail}` for unknown user/program, 400 `{detail}` for a workout log that does not match
+its program (program of another user, day_index not in the program, exercise_id not in that day),
+422 for an invalid body (FastAPI default).
 LLM calls can take 5-20 s: the app must show a loading state.
 
 ## Schemas

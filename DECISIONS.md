@@ -82,3 +82,13 @@ changes still go through Nurken with an entry here.
 Why: each member owns the modules they will explain at the defense.
 Open: the rubric evaluation (PLAN.md, Quality row) was Kamil's before and is not in the new split;
 the team still has to assign it.
+
+## 2026-12-14 — POST /workouts checks the log against its program (Nurken)
+Context: /workouts saved any program_id, day_index and exercise_id, so a log could point at another
+user's program or at exercises the user never had that day.
+Decision: the endpoint returns 404 for an unknown user or program, and 400 when the program belongs to
+another user, when day_index is not a day of that program, or when an exercise_id is not in that day.
+The error line in docs/contract.md was updated to list the 400 case. The response shapes did not change.
+Why: a workout log must match the program it belongs to, or the adaptation step (/adapt) would learn
+from data that does not match any real session.
+Tests: backend/tests/test_workouts.py has one test per case, and checks that a rejected log is not saved.
