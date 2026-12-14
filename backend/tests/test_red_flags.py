@@ -45,3 +45,30 @@ def test_negated_first_mention_does_not_hide_a_later_one(notes):
 ])
 def test_fully_negated_notes_pass(notes):
     assert find_red_flags(notes) == []
+
+
+# --- word boundaries: no refusal for normal words --------------------------------------
+
+@pytest.mark.parametrize("notes", [
+    "I want a number of exercises for arms", "numbers go up", "good cooperation with my coach",
+    "операционист в банке, сидячая работа", "от всего сердца хочу похудеть", "сердцевина",
+    "i feel faintly tired", "dizzying progress wanted", "I track my heart rate",
+    "under pressure at work", "I want to operate heavy weights",
+])
+def test_normal_words_are_not_red_flags(notes):
+    assert find_red_flags(notes) == []
+
+
+@pytest.mark.parametrize("notes", [
+    "my hands go numb", "numbness in fingers", "I had an operation", "была операция",
+    "проблемы с сердцем", "больное сердце", "I feel faint", "I fainted once",
+    # Conservative on purpose: we refuse even when the user says it is under control.
+    "my blood pressure is normal", "давление в норме", "surgery 10 years ago, fully recovered",
+])
+def test_real_red_flag_words_still_refuse(notes):
+    assert refused(notes)
+
+
+def test_negation_must_be_a_whole_word():
+    # "piano" ends with "no": it must not work as a negation.
+    assert refused("after piano chest pain starts")
