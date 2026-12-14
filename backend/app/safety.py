@@ -42,13 +42,14 @@ def find_red_flags(notes: str) -> list[str]:
     text = " " + re.sub(r"\s+", " ", notes.lower()) + " "
     found = []
     for flag in RED_FLAGS:
+        # Check every occurrence: "no chest pain before, but now chest pain" is still a red flag.
         idx = text.find(flag)
-        if idx == -1:
-            continue
-        before = text[max(0, idx - 8):idx]
-        if any(before.endswith(n) for n in NEGATIONS):
-            continue
-        found.append(flag)
+        while idx != -1:
+            before = text[max(0, idx - 8):idx]
+            if not any(before.endswith(n) for n in NEGATIONS):
+                found.append(flag)
+                break
+            idx = text.find(flag, idx + 1)
     return found
 
 
