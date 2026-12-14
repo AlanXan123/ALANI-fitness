@@ -17,21 +17,49 @@ from .exercises import DATA_DIR
 DISCLAIMER = ("ALANI is not medical advice. If you have pain, an injury or a medical condition, "
               "consult a doctor or physiotherapist before training.")
 
-# Red flags: small lower-case patterns in English and Russian. A match in `notes` means:
+# Red flags: small lower-case patterns in English, Russian and Kazakh. A match in `notes` means:
 # do not generate a program. Every pattern must start AND end on a word boundary, so "numb" does
 # not match "number" and "operation" does not match "cooperation". `\w*` means "any word ending".
 RED_FLAGS_EN = [
-    r"chest pain", r"pain in my chest", r"heart (condition|attack|disease|problem)s?",
-    r"faint(ed|ing|s)?", r"dizzy", r"dizziness", r"shortness of breath", r"(can't|cannot) breathe",
-    r"fractur\w*", r"broken bones?", r"surgery", r"surgeries", r"operations?", r"sharp pain",
-    r"numb", r"numbness", r"blood pressure", r"pregnan\w*", r"concuss\w*",
+    # chest and heart
+    r"chest pains?", r"pain in (my |the )?chest", r"chest (hurts|hurting|tightness|pressure|discomfort)",
+    r"tight(ness)? in (my |the )?chest",
+    r"heart (condition|attack|disease|problem|failure|murmur|palpitation)s?", r"palpitations?",
+    r"arrhythmia", r"tachycardia", r"angina", r"stroke",
+    # fainting and dizziness
+    r"faint(ed|ing|s)?", r"pass(ed|ing)? out", r"black(ed|ing)? out", r"blackouts?",
+    r"light-?headed\w*", r"dizzy", r"dizziness", r"dizy", r"vertigo", r"seizures?", r"epilep\w*",
+    r"(lost|lose|losing) consciousness",
+    # breathing
+    r"short(ness)? of breath", r"(can't|cant|cannot|can not) breathe", r"hard to breathe",
+    r"(trouble|difficulty) breathing", r"out of breath at rest",
+    # fractures, surgery, fresh injuries
+    r"fractur\w*", r"broken (bone|arm|leg|wrist|ankle|rib|foot|hand|finger|toe|collarbone)s?",
+    r"broke my \w+", r"surgery", r"surgeries", r"surgical", r"operations?", r"operated",
+    r"post-?op\w*", r"stitches", r"torn (acl|mcl|ligament|meniscus|tendon|muscle|rotator cuff)",
+    r"herniat\w*", r"hernia", r"slipped disc", r"concuss\w*",
+    # pain and nerves
+    r"(sharp|severe|acute|unexplained|sudden|stabbing) pains?", r"numb", r"numbness", r"tingling",
+    r"pins and needles",
+    # blood pressure and pregnancy
+    r"blood pressure", r"hypertension", r"high bp", r"pregnan\w*", r"expecting a (baby|child)",
+    r"gave birth", r"postpartum", r"c-section",
 ]
 RED_FLAGS_RU = [
-    r"боль в груди", r"сердц(е|а|у|ем|ах)?", r"головокруж\w*", r"обморок\w*", r"одышк\w*",
-    r"перелом\w*", r"операци(я|и|ю|ей|й|ями|ях)", r"онемен\w*", r"давлени\w*", r"беремен\w*",
-    r"сотрясени\w*", r"острая боль",
+    r"бол\w* в груд\w*", r"болит груд\w*", r"давит в груд\w*", r"тяжесть в груд\w*",
+    r"сердц(е|а|у|ем|ах)?", r"сердечн\w*", r"инфаркт\w*", r"инсульт\w*", r"аритми\w*",
+    r"тахикарди\w*", r"стенокарди\w*",
+    r"головокруж\w*", r"кружится голова", r"голова кружится", r"обморок\w*", r"теря\w* сознание",
+    r"потер\w* сознани\w*", r"эпилеп\w*", r"судорог\w*",
+    r"одышк\w*", r"задыха\w*", r"не хватает воздуха", r"(трудно|тяжело) дышать",
+    r"перелом\w*", r"сломал\w*", r"сломан\w*", r"трещин\w*", r"операци(я|и|ю|ей|й|ями|ях)",
+    r"прооперир\w*", r"швы", r"швов", r"грыж\w*", r"сотрясени\w*",
+    r"(остр|резк|сильн)\w+ бол\w*", r"онеме\w*", r"неме(ет|ют)", r"покалыва\w*",
+    r"давлени\w*", r"гипертони\w*", r"беремен\w*", r"жду ребенка", r"я в положении", r"после родов",
 ]
-RED_FLAGS = RED_FLAGS_EN + RED_FLAGS_RU
+# Kazakh phrases given by Kamil; the wording still has to be verified by a Kazakh speaker.
+RED_FLAGS_KK = [r"кеуде ауырады", r"басым айналады", r"есімнен танып", r"сынық", r"жүкті"]
+RED_FLAGS = RED_FLAGS_EN + RED_FLAGS_RU + RED_FLAGS_KK
 
 # Normal phrases that contain a red-flag word. They are removed from the text before matching.
 SAFE_PHRASES = ["от всего сердца", "от чистого сердца"]

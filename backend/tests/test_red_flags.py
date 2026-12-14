@@ -72,3 +72,40 @@ def test_real_red_flag_words_still_refuse(notes):
 def test_negation_must_be_a_whole_word():
     # "piano" ends with "no": it must not work as a negation.
     assert refused("after piano chest pain starts")
+
+
+# --- wording that the old list missed --------------------------------------------------
+
+MISSED_EN = [
+    "my chest hurts when I run", "pain in the chest", "chest tightness after stairs",
+    "I passed out last week", "I blacked out at the gym", "lightheaded when I stand up",
+    "light-headed often", "heart palpitations", "I have arrhythmia", "I had a stroke",
+    "epilepsy, seizures sometimes", "herniated disc L5", "I can not breathe well",
+    "cant breathe sometimes", "hard to breathe", "out of breath at rest",
+    "tingling in my left arm", "severe pain in my knee", "acute pain in the back",
+    "unexplained pain in my leg", "I broke my arm last month", "torn ACL 2 weeks ago",
+    "hypertension", "high BP", "I am expecting a baby", "gave birth 3 weeks ago", "I get dizy",
+    "post-op knee", "stitches removed yesterday",
+]
+MISSED_RU = [
+    "боли в груди", "болит в груди", "болит грудь при беге", "давит в груди", "кружится голова",
+    "теряю сознание", "потеря сознания", "задыхаюсь", "не хватает воздуха", "трудно дышать",
+    "сломал руку месяц назад", "трещина в ребре", "был инфаркт", "инсульт год назад", "аритмия",
+    "тахикардия", "гипертония", "грыжа позвоночника", "немеет рука", "немеют пальцы",
+    "резкая боль в колене", "сильная боль в спине", "острые боли", "меня прооперировали",
+    "жду ребёнка", "я в положении", "эпилепсия", "судороги", "сняли швы",
+]
+# Given by Kamil; the wording is still to be verified by a Kazakh speaker.
+KAZAKH = ["кеуде ауырады", "басым айналады", "есімнен танып", "сынық", "жүкті",
+          "Жаттығудан кейін басым айналады"]
+
+
+@pytest.mark.parametrize("notes", MISSED_EN + MISSED_RU + KAZAKH)
+def test_more_red_flag_wording_is_refused(notes):
+    assert refused(notes)
+
+
+def test_refusal_reason_quotes_the_users_words_and_a_doctor():
+    ok, reason = check_profile({"notes": "My chest hurts and I passed out"})
+    assert not ok
+    assert "chest hurts" in reason and "passed out" in reason and "doctor" in reason
