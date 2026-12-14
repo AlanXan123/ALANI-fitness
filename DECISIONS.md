@@ -92,3 +92,57 @@ The error line in docs/contract.md was updated to list the 400 case. The respons
 Why: a workout log must match the program it belongs to, or the adaptation step (/adapt) would learn
 from data that does not match any real session.
 Tests: backend/tests/test_workouts.py has one test per case, and checks that a rejected log is not saved.
+
+## 2026-12-14 — [agent error] The fallback could save an invalid week (Alan)
+A beginner with six body-only training days and wrist and elbow injuries had 17 candidates,
+but only two exercises fit each push day. In an API test, the fallback saved that week even
+after both mock answers failed the three-exercise minimum. We now check each focus before
+calling the model and run the same checks on the fallback. If no valid week is possible,
+the API returns a refusal and saves nothing.
+
+## 2026-12-14 — [agent error] Recording a rejected answer could crash generation (Alan)
+Simulated replies with `days: null` or `exercises: null` caused HTTP 500. The schema check
+caught the problem, but the trace still tried to loop over the null value. We now collect
+IDs only from lists of objects and keep the error so the model can correct its answer.
+
+## 2026-12-14 — [agent error] Bad provider replies and settings bypassed the fallback (Alan)
+We reproduced uncaught exceptions with null `choices`, a list in `content` and a nonnumeric
+temperature. The client now checks the response structure and requires a finite, nonnegative
+temperature. It reports these failures as `LLMError` so generation can use the validated fallback.
+
+## 2026-12-14 — [agent error] A valid exercise could appear on the wrong day (Alan)
+The API accepted `Dumbbell_Squat` on a push day. A made-up day focus also passed validation.
+We now check each focus against the weekly split in order. The exercise's first primary muscle
+must belong to that focus, using the same muscle field as retrieval.
+
+## 2026-12-14 — [agent error] Every HTTP 400 triggered a second request (Alan)
+A simulated unknown-model error caused a duplicate POST. Another test showed that the provider
+could echo `response_format` beside an error about a different parameter. The client now checks
+the provider's error and retries once without `response_format` only when the error identifies
+unsupported JSON formatting. This avoids wasting requests on unrelated errors.
+
+## 2026-12-14 — [agent error] Unreadable JSON skipped the correction attempt (Alan)
+A simulated non-JSON answer went straight to fallback. We also saw the parser accept an array
+containing one object. It now accepts one object with optional Markdown fences or surrounding
+prose and rejects arrays and multiple objects. A bad answer raises `LLMOutputError` and can use
+the remaining correction attempt. Network and provider failures still go straight to fallback.
+
+## 2026-12-14 — [agent error] The prompt and validator disagreed on daily counts (Alan)
+The prompt requested six exercises for 60 minutes, but a day with three passed. A body-only
+profile had only five eligible pull exercises. The prompt, validator and fallback now use the
+smaller of the session target and the number of unique choices for each focus. We keep the
+minimum of three per day and six candidates overall. The prompt labels its example as partial
+and separates required limits from preferences such as putting compound exercises first.
+
+## 2026-12-14 — Keep personal notes and rejected text out of generation prompts (Alan)
+Test markers in notes and invalid model fields appeared in prompts and error messages.
+The local safety check still reads the notes. The generator sends the goal, level, session
+length, plan and candidates, leaving out notes and the injury list. Correction feedback now
+contains up to eight issues without rejected values. Client errors omit reply excerpts.
+The trace keeps short exercise IDs for evaluation and replaces malformed ID text with a placeholder.
+
+## 2026-12-14 — Build day titles and explanations locally (Alan)
+A test marker in a model-written exercise tip reached the returned program. Checking the
+exercise ID could not verify the advice. Python now creates the day titles and a short
+explanation, adds the disclaimer once and leaves optional tips empty. This reduces free-text
+personalization while keeping the API fields unchanged.
