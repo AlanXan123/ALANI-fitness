@@ -1,0 +1,144 @@
+{
+  "_note": "Hand-made by the ALANI team, NOT medical advice. An exercise is excluded for an injury if its primary muscle is listed in 'muscles', or its name contains one of 'keywords' (case-insensitive), or its category is in 'categories'. Conservative on purpose: when unsure, we exclude. Must be reviewed by a team member before the defense (see DECISIONS.md).",
+  "shoulder": {
+    "muscles": [
+      "shoulders"
+    ],
+    "keywords": [
+      "overhead",
+      "military",
+      "behind the neck",
+      "behind-the-neck",
+      "snatch",
+      "jerk",
+      "handstand",
+      "arnold",
+      "push press",
+      "dip",
+      "bent press",
+      "guillotine",
+      "upright"
+    ],
+    "categories": [
+      "olympic weightlifting"
+    ]
+  },
+  "knee": {
+    "muscles": [],
+    "keywords": [
+      "jump",
+      "lunge",
+      "pistol",
+      "sissy",
+      "split squat",
+      "leg extension",
+      "hop",
+      "bound",
+      "step-up",
+      "step up",
+      "full squat",
+      "jefferson"
+    ],
+    "categories": [
+      "plyometrics",
+      "olympic weightlifting"
+    ]
+  },
+  "lower_back": {
+    "muscles": [
+      "lower back"
+    ],
+    "keywords": [
+      "deadlift",
+      "good morning",
+      "hyperextension",
+      "clean",
+      "snatch",
+      "bent over",
+      "bent-over",
+      "t-bar",
+      "back squat",
+      "barbell squat",
+      "front squat",
+      "jefferson",
+      "superman",
+      "atlas",
+      "keg",
+      "yoke"
+    ],
+    "categories": [
+      "olympic weightlifting",
+      "strongman"
+    ]
+  },
+  "wrist": {
+    "muscles": [
+      "forearms"
+    ],
+    "keywords": [
+      "wrist",
+      "push-up",
+      "pushup",
+      "push up",
+      "handstand",
+      "front squat",
+      "clean",
+      "plank",
+      "dip"
+    ],
+    "categories": [
+      "olympic weightlifting"
+    ]
+  },
+  "elbow": {
+    "muscles": [],
+    "keywords": [
+      "skull",
+      "french press",
+      "close-grip",
+      "close grip",
+      "dip",
+      "lying triceps",
+      "triceps extension",
+      "tricep extension",
+      "preacher"
+    ],
+    "categories": []
+  },
+  "hip": {
+    "muscles": [
+      "adductors",
+      "abductors"
+    ],
+    "keywords": [
+      "sumo",
+      "lunge",
+      "split squat",
+      "pistol",
+      "full squat",
+      "fire hydrant"
+    ],
+    "categories": [
+      "plyometrics"
+    ]
+  },
+  "ankle": {
+    "muscles": [
+      "calves"
+    ],
+    "keywords": [
+      "jump",
+      "hop",
+      "skip",
+      "box",
+      "calf raise",
+      "sprint",
+      "bound",
+      "step-up",
+      "step up"
+    ],
+    "categories": [
+      "plyometrics"
+    ]
+  }
+}

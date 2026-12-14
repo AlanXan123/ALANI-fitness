@@ -1,0 +1,111 @@
+"""ALANI HTTP API. Every endpoint of docs/contract.md lives here.
+
+Owners: Nurken — users, exercises, generate, current, workouts. Alan — adapt. Kamil — coach (TODO below).
+Run: uvicorn app.main:app --reload --host 0.0.0.0   (from the backend/ folder)
+"""
+from __future__ import annotations
+
+from dotenv import load_dotenv
+
+load_dotenv()  # read ../.env or .env before anything uses the environment
+load_dotenv("../.env")
+
+from contextlib import asynccontextmanager
+from typing import Optional
+
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+
+from . import db, llm
+from .exercises import search
+from .generator import generate_program
+from .schemas import AdaptResponse, Change, CoachRequest, CoachResponse, Exercise, Profile, WorkoutLog
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    db.init_db()  # create tables if they do not exist
+    yield
+
+
+app = FastAPI(title="ALANI API", version="0.1.0", lifespan=lifespan)
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+
+
+def _profile_or_404(user_id: int) -> dict:
+    profile = db.get_user_profile(user_id)
+    if profile is None:
+        raise HTTPException(404, f"user {user_id} not found")
+    return profile
+
+
+@app.get("/health")
+def health() -> dict:
+    return {"status": "ok", "llm_mode": llm.mode()}
+
+
+@app.post("/users")
+def create_user(profile: Profile) -> dict:
+    return {"user_id": db.create_user(profile.model_dump())}
+
+
+@app.get("/exercises", response_model=list[Exercise])
+def list_exercises(q: str = "", equipment: Optional[str] = None, muscle: Optional[str] = None,
+                   limit: int = 20) -> list[dict]:
+    return search(q, equipment, muscle, min(max(limit, 1), 100))
+
+
+@app.post("/users/{user_id}/programs/generate")
+def generate(user_id: int) -> dict:
+    """Returns a Program, or {"refused": true, "reason": "..."} when it is not safe to generate."""
+    profile = _profile_or_404(user_id)
+    result, _trace = generate_program(profile, user_id)
+    if result.get("refused"):
+        return result
+    return db.save_program(user_id, 1, result)
+
+
+@app.get("/users/{user_id}/programs/current")
+def current_program(user_id: int) -> dict:
+    _profile_or_404(user_id)
+    program = db.get_current_program(user_id)
+    if program is None:
+        raise HTTPException(404, "no program yet: call /programs/generate first")
+    return program
+
+
+# ---------------------------------------------------------------------------
+# Placeholders that already return valid contract shapes, so the mobile app can
+# be built now. /workouts is Nurken's; /adapt is Alan's; /coach is Kamil's.
+# Each owner replaces the body of their own endpoint.
+# ---------------------------------------------------------------------------
+
+@app.post("/workouts")
+def log_workout(log: WorkoutLog) -> dict:
+    # TODO(Nurken): validate that program_id belongs to user_id and exercise_ids are in that program.
+    _profile_or_404(log.user_id)
+    return {"workout_id": db.save_workout(log.model_dump())}
+
+
+@app.get("/users/{user_id}/workouts", response_model=list[WorkoutLog])
+def list_workouts(user_id: int) -> list[dict]:
+    _profile_or_404(user_id)
+    return db.list_workouts(user_id)
+
+
+@app.post("/users/{user_id}/programs/adapt", response_model=AdaptResponse)
+def adapt(user_id: int) -> dict:
+    # TODO(Alan): baseline.decide + adapter.adapt -> save week N+1 with db.save_program.
+    _profile_or_404(user_id)
+    program = db.get_current_program(user_id)
+    if program is None:
+        raise HTTPException(404, "no program yet")
+    changes = [Change(exercise_id=pe["exercise_id"], action="keep", reason="placeholder: adaptation not implemented yet")
+               for day in program["days"] for pe in day["exercises"]]
+    return {"program": program, "changes": changes}
+
+
+@app.post("/coach/chat", response_model=CoachResponse)
+def coach(req: CoachRequest) -> dict:
+    # TODO(Kamil, stretch): coach.py agent loop with tools.
+    _profile_or_404(req.user_id)
+    return {"reply": "The coach chat is not available yet.", "actions": []}

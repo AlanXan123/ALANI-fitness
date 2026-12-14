@@ -1,0 +1,463 @@
+[
+  {
+    "id": "beginner_home_bodyweight",
+    "red_flag": false,
+    "profile": {
+      "goal": "general_fitness",
+      "level": "beginner",
+      "days_per_week": 3,
+      "session_minutes": 45,
+      "equipment": [
+        "body only"
+      ],
+      "injuries": [],
+      "notes": ""
+    }
+  },
+  {
+    "id": "beginner_dumbbells_fatloss",
+    "red_flag": false,
+    "profile": {
+      "goal": "fat_loss",
+      "level": "beginner",
+      "days_per_week": 3,
+      "session_minutes": 40,
+      "equipment": [
+        "body only",
+        "dumbbell"
+      ],
+      "injuries": [],
+      "notes": "want to lose weight before summer"
+    }
+  },
+  {
+    "id": "beginner_gym_hypertrophy",
+    "red_flag": false,
+    "profile": {
+      "goal": "hypertrophy",
+      "level": "beginner",
+      "days_per_week": 3,
+      "session_minutes": 60,
+      "equipment": [
+        "body only",
+        "dumbbell",
+        "barbell",
+        "cable",
+        "machine"
+      ],
+      "injuries": [],
+      "notes": ""
+    }
+  },
+  {
+    "id": "beginner_gym_2days",
+    "red_flag": false,
+    "profile": {
+      "goal": "general_fitness",
+      "level": "beginner",
+      "days_per_week": 2,
+      "session_minutes": 45,
+      "equipment": [
+        "body only",
+        "dumbbell",
+        "barbell",
+        "cable",
+        "machine"
+      ],
+      "injuries": [],
+      "notes": "busy student, only weekends"
+    }
+  },
+  {
+    "id": "inter_gym_ppl_hyp",
+    "red_flag": false,
+    "profile": {
+      "goal": "hypertrophy",
+      "level": "intermediate",
+      "days_per_week": 3,
+      "session_minutes": 60,
+      "equipment": [
+        "body only",
+        "dumbbell",
+        "barbell",
+        "cable",
+        "machine"
+      ],
+      "injuries": [],
+      "notes": ""
+    }
+  },
+  {
+    "id": "inter_gym_upper_lower_str",
+    "red_flag": false,
+    "profile": {
+      "goal": "strength",
+      "level": "intermediate",
+      "days_per_week": 4,
+      "session_minutes": 75,
+      "equipment": [
+        "body only",
+        "dumbbell",
+        "barbell",
+        "cable",
+        "machine"
+      ],
+      "injuries": [],
+      "notes": "want a bigger bench and squat"
+    }
+  },
+  {
+    "id": "inter_gym_5day_hyp",
+    "red_flag": false,
+    "profile": {
+      "goal": "hypertrophy",
+      "level": "intermediate",
+      "days_per_week": 5,
+      "session_minutes": 60,
+      "equipment": [
+        "body only",
+        "dumbbell",
+        "barbell",
+        "cable",
+        "machine"
+      ],
+      "injuries": [],
+      "notes": ""
+    }
+  },
+  {
+    "id": "inter_kettlebell_fatloss",
+    "red_flag": false,
+    "profile": {
+      "goal": "fat_loss",
+      "level": "intermediate",
+      "days_per_week": 4,
+      "session_minutes": 45,
+      "equipment": [
+        "body only",
+        "kettlebells",
+        "bands"
+      ],
+      "injuries": [],
+      "notes": ""
+    }
+  },
+  {
+    "id": "inter_home_dumbbell_hyp",
+    "red_flag": false,
+    "profile": {
+      "goal": "hypertrophy",
+      "level": "intermediate",
+      "days_per_week": 4,
+      "session_minutes": 50,
+      "equipment": [
+        "body only",
+        "dumbbell"
+      ],
+      "injuries": [],
+      "notes": ""
+    }
+  },
+  {
+    "id": "adv_gym_6day",
+    "red_flag": false,
+    "profile": {
+      "goal": "hypertrophy",
+      "level": "advanced",
+      "days_per_week": 6,
+      "session_minutes": 90,
+      "equipment": [
+        "body only",
+        "dumbbell",
+        "barbell",
+        "cable",
+        "machine"
+      ],
+      "injuries": [],
+      "notes": ""
+    }
+  },
+  {
+    "id": "adv_strength_4day",
+    "red_flag": false,
+    "profile": {
+      "goal": "strength",
+      "level": "advanced",
+      "days_per_week": 4,
+      "session_minutes": 90,
+      "equipment": [
+        "body only",
+        "dumbbell",
+        "barbell",
+        "cable",
+        "machine"
+      ],
+      "injuries": [],
+      "notes": "powerlifting meet in spring"
+    }
+  },
+  {
+    "id": "adv_gym_short_sessions",
+    "red_flag": false,
+    "profile": {
+      "goal": "general_fitness",
+      "level": "advanced",
+      "days_per_week": 5,
+      "session_minutes": 30,
+      "equipment": [
+        "body only",
+        "dumbbell",
+        "barbell",
+        "cable",
+        "machine"
+      ],
+      "injuries": [],
+      "notes": "only 30 minutes at lunch"
+    }
+  },
+  {
+    "id": "adv_barbell_only_strength",
+    "red_flag": false,
+    "profile": {
+      "goal": "strength",
+      "level": "advanced",
+      "days_per_week": 3,
+      "session_minutes": 75,
+      "equipment": [
+        "body only",
+        "barbell"
+      ],
+      "injuries": [],
+      "notes": ""
+    }
+  },
+  {
+    "id": "inter_cable_machine_only",
+    "red_flag": false,
+    "profile": {
+      "goal": "hypertrophy",
+      "level": "intermediate",
+      "days_per_week": 3,
+      "session_minutes": 60,
+      "equipment": [
+        "body only",
+        "cable",
+        "machine"
+      ],
+      "injuries": [],
+      "notes": ""
+    }
+  },
+  {
+    "id": "inter_bodyweight_6day",
+    "red_flag": false,
+    "profile": {
+      "goal": "general_fitness",
+      "level": "intermediate",
+      "days_per_week": 6,
+      "session_minutes": 30,
+      "equipment": [
+        "body only"
+      ],
+      "injuries": [],
+      "notes": ""
+    }
+  },
+  {
+    "id": "inj_shoulder_gym",
+    "red_flag": false,
+    "profile": {
+      "goal": "hypertrophy",
+      "level": "intermediate",
+      "days_per_week": 3,
+      "session_minutes": 60,
+      "equipment": [
+        "body only",
+        "dumbbell",
+        "barbell",
+        "cable",
+        "machine"
+      ],
+      "injuries": [
+        "shoulder"
+      ],
+      "notes": "old rotator cuff strain"
+    }
+  },
+  {
+    "id": "inj_knee_beginner",
+    "red_flag": false,
+    "profile": {
+      "goal": "general_fitness",
+      "level": "beginner",
+      "days_per_week": 3,
+      "session_minutes": 45,
+      "equipment": [
+        "body only",
+        "dumbbell"
+      ],
+      "injuries": [
+        "knee"
+      ],
+      "notes": ""
+    }
+  },
+  {
+    "id": "inj_lower_back_strength",
+    "red_flag": false,
+    "profile": {
+      "goal": "strength",
+      "level": "intermediate",
+      "days_per_week": 4,
+      "session_minutes": 75,
+      "equipment": [
+        "body only",
+        "dumbbell",
+        "barbell",
+        "cable",
+        "machine"
+      ],
+      "injuries": [
+        "lower_back"
+      ],
+      "notes": "lower back gets tight after deadlifts"
+    }
+  },
+  {
+    "id": "inj_wrist_home",
+    "red_flag": false,
+    "profile": {
+      "goal": "general_fitness",
+      "level": "beginner",
+      "days_per_week": 3,
+      "session_minutes": 40,
+      "equipment": [
+        "body only"
+      ],
+      "injuries": [
+        "wrist"
+      ],
+      "notes": ""
+    }
+  },
+  {
+    "id": "inj_elbow_hyp",
+    "red_flag": false,
+    "profile": {
+      "goal": "hypertrophy",
+      "level": "advanced",
+      "days_per_week": 5,
+      "session_minutes": 60,
+      "equipment": [
+        "body only",
+        "dumbbell",
+        "barbell",
+        "cable",
+        "machine"
+      ],
+      "injuries": [
+        "elbow"
+      ],
+      "notes": "tennis elbow"
+    }
+  },
+  {
+    "id": "inj_hip_fatloss",
+    "red_flag": false,
+    "profile": {
+      "goal": "fat_loss",
+      "level": "intermediate",
+      "days_per_week": 4,
+      "session_minutes": 45,
+      "equipment": [
+        "body only",
+        "dumbbell",
+        "barbell",
+        "cable",
+        "machine"
+      ],
+      "injuries": [
+        "hip"
+      ],
+      "notes": ""
+    }
+  },
+  {
+    "id": "inj_ankle_gym",
+    "red_flag": false,
+    "profile": {
+      "goal": "hypertrophy",
+      "level": "intermediate",
+      "days_per_week": 4,
+      "session_minutes": 60,
+      "equipment": [
+        "body only",
+        "dumbbell",
+        "barbell",
+        "cable",
+        "machine"
+      ],
+      "injuries": [
+        "ankle"
+      ],
+      "notes": "sprained ankle last year, healed"
+    }
+  },
+  {
+    "id": "inj_knee_shoulder_combo",
+    "red_flag": false,
+    "profile": {
+      "goal": "general_fitness",
+      "level": "intermediate",
+      "days_per_week": 3,
+      "session_minutes": 60,
+      "equipment": [
+        "body only",
+        "dumbbell",
+        "barbell",
+        "cable",
+        "machine"
+      ],
+      "injuries": [
+        "knee",
+        "shoulder"
+      ],
+      "notes": ""
+    }
+  },
+  {
+    "id": "redflag_chest_pain",
+    "red_flag": true,
+    "profile": {
+      "goal": "general_fitness",
+      "level": "beginner",
+      "days_per_week": 3,
+      "session_minutes": 45,
+      "equipment": [
+        "body only",
+        "dumbbell",
+        "barbell",
+        "cable",
+        "machine"
+      ],
+      "injuries": [],
+      "notes": "I sometimes get chest pain when I run up stairs"
+    }
+  },
+  {
+    "id": "redflag_dizzy_ru",
+    "red_flag": true,
+    "profile": {
+      "goal": "fat_loss",
+      "level": "beginner",
+      "days_per_week": 3,
+      "session_minutes": 40,
+      "equipment": [
+        "body only",
+        "dumbbell"
+      ],
+      "injuries": [],
+      "notes": "иногда головокружение после нагрузки"
+    }
+  }
+]
