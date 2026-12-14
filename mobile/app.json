@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "ALANI",
+    "slug": "alani",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "alani",
+    "userInterfaceStyle": "automatic",
+    "web": {
+      "output": "single"
+    },
+    "plugins": ["expo-router"]
+  }
+}
