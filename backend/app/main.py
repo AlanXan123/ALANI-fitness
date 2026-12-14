@@ -105,14 +105,16 @@ def list_workouts(user_id: int) -> list[dict]:
 
 @app.post("/users/{user_id}/programs/adapt", response_model=AdaptResponse)
 def adapt(user_id: int) -> dict:
-    # TODO(Alan): baseline.decide + adapter.adapt -> save week N+1 with db.save_program.
-    _profile_or_404(user_id)
+    from .adapter import adapt as build_adapted_program
+
+    profile = _profile_or_404(user_id)
     program = db.get_current_program(user_id)
     if program is None:
         raise HTTPException(404, "no program yet")
-    changes = [Change(exercise_id=pe["exercise_id"], action="keep", reason="placeholder: adaptation not implemented yet")
-               for day in program["days"] for pe in day["exercises"]]
-    return {"program": program, "changes": changes}
+    new_program, changes = build_adapted_program(program, db.list_workouts(user_id), profile)
+    if new_program["week_number"] > program["week_number"]:
+        new_program = db.save_program(user_id, new_program["week_number"], new_program)
+    return {"program": new_program, "changes": changes}
 
 
 @app.post("/coach/chat", response_model=CoachResponse)
