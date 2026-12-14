@@ -1,3 +1,6 @@
+from copy import deepcopy
+from unittest.mock import Mock
+
 import pytest
 
 from app import generator, llm
@@ -112,3 +115,136 @@ def test_api_placeholders_keep_contract(client):
     adapt = client.post(f"/users/{uid}/programs/adapt").json()
     assert "program" in adapt and "changes" in adapt
     assert client.post("/coach/chat", json={"user_id": uid, "message": "hi"}).status_code == 200
+
+
+def test_sparse_focus_refuses_without_model_or_save(client, monkeypatch):
+    chat = Mock(side_effect=AssertionError("not enough push exercises"))
+    monkeypatch.setattr(llm, "chat_json", chat)
+    data = make_profile(level="beginner", days_per_week=6, equipment=["body only"],
+                        injuries=["wrist", "elbow"])
+    uid = client.post("/users", json=data).json()["user_id"]
+    path = f"/users/{uid}/programs"
+    assert client.post(f"{path}/generate").json()["refused"] is True
+    assert client.get(f"{path}/current").status_code == 404
+    chat.assert_not_called()
+
+
+@pytest.mark.parametrize("bad", [{"days": None}, {"days": [{"exercises": None}]}, {"days": 2}])
+def test_malformed_lists_can_be_corrected(monkeypatch, bad):
+    p = profile()
+    good = generator.fallback_raw(p, retrieve_candidates(p))
+    monkeypatch.setattr(llm, "chat_json", Mock(side_effect=[bad, good]))
+    result, trace = generate_program(p, 1)
+    assert result["generated_by"] == "llm_retry"
+    assert trace["attempts"][0]["raw_ids"] == []
+    assert trace["attempts"][0]["errors"]
+
+
+@pytest.mark.parametrize("problem", ["schema", "business rule"])
+def test_invalid_backup_is_refused(monkeypatch, problem):
+    p = profile()
+    bad = generator.fallback_raw(p, retrieve_candidates(p))
+    if problem == "schema":
+        bad["days"][0]["exercises"][0]["sets"] = 99
+    else:
+        bad["days"][0]["exercises"][0]["exercise_id"] = "Invented"
+    chat = Mock(side_effect=llm.LLMError("network down"))
+    monkeypatch.setattr(llm, "chat_json", chat)
+    monkeypatch.setattr(generator, "fallback_raw", lambda *_: bad)
+    result, trace = generate_program(p, 1)
+    assert result["refused"] and result["reason"]
+    assert trace["llm_error"] == "network down"
+    chat.assert_called_once()
+
+
+@pytest.mark.parametrize("problem", ["wrong order", "unknown focus", "wrong muscle", "too short"])
+def test_plan_must_match_each_day(monkeypatch, problem):
+    p = profile()
+    good = generator.fallback_raw(p, retrieve_candidates(p))
+    bad = deepcopy(good)
+    day = bad["days"][0]
+    if problem == "wrong order":
+        bad["days"].reverse()
+    elif problem == "unknown focus":
+        day["focus"] = "anything"
+    elif problem == "wrong muscle":
+        day["exercises"][0] = bad["days"][2]["exercises"][0]
+    else:
+        day["exercises"] = day["exercises"][:3]
+    monkeypatch.setattr(llm, "chat_json", Mock(side_effect=[bad, good]))
+    result, trace = generate_program(p, 1)
+    assert result["generated_by"] == "llm_retry"
+    assert trace["attempts"][0]["errors"]
+    assert check_program(result, p) == []
+
+
+def test_limited_equipment_uses_feasible_targets_in_prompt_and_backup(monkeypatch):
+    p = profile(equipment=["body only"])
+    chat = Mock(side_effect=llm.LLMError("offline"))
+    monkeypatch.setattr(llm, "chat_json", chat)
+    result, trace = generate_program(p, 1)
+    assert result["generated_by"] == "fallback"
+    assert [len(d["exercises"]) for d in result["days"]] == [6, 5, 6]
+    prompt = chat.call_args.args[1].lower()
+    assert "day 2: pull, 5 exercises" in prompt
+    assert "partial" in prompt
+    assert check_program(result, p, set(trace["candidate_ids"])) == []
+
+
+@pytest.mark.parametrize("second_valid", [True, False])
+def test_parse_error_uses_one_correction_attempt(monkeypatch, second_valid):
+    p = profile()
+    good = generator.fallback_raw(p, retrieve_candidates(p))
+    error = llm.LLMOutputError("invalid JSON")
+    chat = Mock(side_effect=[error, good if second_valid else error])
+    monkeypatch.setattr(llm, "chat_json", chat)
+    result, trace = generate_program(p, 1)
+    assert result["generated_by"] == ("llm_retry" if second_valid else "fallback")
+    assert len(trace["attempts"]) == chat.call_count == 2
+    assert trace["attempts"][0]["raw_ids"] == []
+    assert "JSON" in chat.call_args.args[1]
+    assert trace["attempts"][0]["errors"][0] in chat.call_args.args[1]
+
+
+def test_private_text_stays_out_of_prompts_trace_and_program(monkeypatch):
+    p = profile(notes="PRIVATE_NOTE")
+    good = generator.fallback_raw(p, retrieve_candidates(p))
+    good["rationale"] = "PRIVATE_RATIONALE"
+    good["days"][0]["name"] = "PRIVATE_TITLE"
+    good["days"][0]["exercises"][0].update(notes="PRIVATE_TIP", weight_kg=999)
+    bad = deepcopy(good)
+    bad["days"][0]["exercises"][0]["sets"] = "PRIVATE_VALUE"
+    chat = Mock(side_effect=[bad, good])
+    monkeypatch.setattr(llm, "chat_json", chat)
+    result, trace = generate_program(p, 1)
+    assert result["generated_by"] == "llm_retry"
+    for call in chat.call_args_list:
+        assert "PRIVATE" not in call.args[1]
+    assert "PRIVATE" not in str((trace, result))
+    assert "sets" in chat.call_args.args[1]
+    assert result["rationale"].count(generator.DISCLAIMER) == 1
+    assert result["days"][0]["name"] == "Day 1 - Push"
+    exercise = result["days"][0]["exercises"][0]
+    assert exercise["notes"] == "" and exercise["weight_kg"] is None
+
+
+def test_correction_does_not_echo_untrusted_ids_or_unbounded_errors(monkeypatch):
+    p = profile()
+    good = generator.fallback_raw(p, retrieve_candidates(p))
+    bad = deepcopy(good)
+    bad["days"][0]["exercises"] = [dict(bad["days"][0]["exercises"][0],
+                                        exercise_id="PRIVATE_INSTRUCTION " * 100)] * 100
+    chat = Mock(side_effect=[bad, good])
+    monkeypatch.setattr(llm, "chat_json", chat)
+    result, trace = generate_program(p, 1)
+    assert result["generated_by"] == "llm_retry"
+    first, second = [call.args[1] for call in chat.call_args_list]
+    assert "PRIVATE" not in second
+    assert "PRIVATE" not in str(trace)
+    assert len(second) - len(first) < 1500
+
+
+def test_local_safety_still_sees_notes_before_retrieval(monkeypatch):
+    monkeypatch.setattr(generator, "retrieve_candidates", Mock(side_effect=AssertionError))
+    result, _ = generate_program(profile(notes="chest pain"), 1)
+    assert result["refused"] is True
