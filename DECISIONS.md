@@ -92,3 +92,30 @@ The error line in docs/contract.md was updated to list the 400 case. The respons
 Why: a workout log must match the program it belongs to, or the adaptation step (/adapt) would learn
 from data that does not match any real session.
 Tests: backend/tests/test_workouts.py has one test per case, and checks that a rejected log is not saved.
+
+## 2026-12-14 — [agent error] Negation hid a later red flag (Kamil)
+What happened: `find_red_flags` looked only at the first place where a flag appears. The note
+"I had no chest pain before, but now chest pain when I run" passed, because the first "chest pain"
+has "no" before it. Noticed in my review of safety.py with a hand-written list of phrases.
+Fix: every occurrence is checked; the flag counts if at least one is not negated. The negation
+word must now be a whole word ("piano chest pain" is not a negation).
+Tests: backend/tests/test_red_flags.py, including the labels of all 25 profiles in eval/profiles.json.
+
+## 2026-12-14 — [agent error] Red flags matched inside normal words (Kamil)
+What happened: flags were plain substrings, so normal notes were refused: "a number of exercises"
+(numb), "cooperation" (operation), "операционист" (операци), "от всего сердца" (сердц).
+Fix: every flag is a small pattern that must start and end on a word boundary. Two Russian idioms
+with "сердца" are removed from the text before matching.
+Kept conservative on purpose: "my blood pressure is normal", "давление в норме" and "surgery 10 years
+ago" are still refused. Limitation: "I don't have chest pain" is also refused, because only a
+negation word directly before the flag is understood.
+
+## 2026-12-14 — Red-flag list extended: English, Russian, Kazakh (Kamil)
+Context: I wrote 65 dangerous phrases by hand to test the old list; 62 of them passed without a
+refusal (for example "my chest hurts", "I passed out", "боли в груди", "кружится голова").
+Decision: added this wording as patterns (chest and heart, fainting, breathing, fractures and
+surgery, strong or unexplained pain, numbness, blood pressure, pregnancy). Added five Kazakh phrases:
+"кеуде ауырады", "басым айналады", "есімнен танып", "сынық", "жүкті".
+Open: the Kazakh wording must be verified by a teammate who speaks Kazakh. Transliterated text
+("golovokruzhenie") and other Kazakh wording are not covered. It is still keyword matching: a safety
+net, not a diagnosis. The phrases are my own test list, not a sample of real users.
