@@ -11,6 +11,7 @@ def provider(monkeypatch):
     monkeypatch.setenv("LLM_BASE_URL", "https://example.invalid/v1/")
     monkeypatch.setenv("LLM_MODEL", "test-model")
     monkeypatch.delenv("LLM_API_KEY", raising=False)
+    monkeypatch.delenv("LLM_READ_TIMEOUT", raising=False)
     monkeypatch.setenv("LLM_TEMPERATURE", "0.2")
     calls, replies = [], []
 
@@ -30,7 +31,35 @@ def answer(text):
 def test_mock_never_posts(provider, monkeypatch):
     calls, _ = provider
     monkeypatch.setenv("LLM_MODE", "mock")
+    monkeypatch.setenv("LLM_READ_TIMEOUT", "invalid")
     assert llm.chat_json("s", "u", mock=lambda: {"ok": True}) == {"ok": True}
+    assert not calls
+
+
+@pytest.mark.parametrize("setting, expected", [(None, 300), ("", 300), ("450.5", 450.5)])
+def test_read_timeout_on_initial_request_and_format_retry(provider, monkeypatch, setting, expected):
+    _, replies = provider
+    replies.extend([(400, {"error": "response_format unsupported"}), (200, answer('{"ok":true}'))])
+    if setting is not None:
+        monkeypatch.setenv("LLM_READ_TIMEOUT", setting)
+    timeouts = []
+    post = llm.httpx.post
+
+    def record_timeout(*args, **kwargs):
+        timeouts.append(kwargs["timeout"])
+        return post(*args, **kwargs)
+
+    monkeypatch.setattr(llm.httpx, "post", record_timeout)
+    assert llm.chat_json("s", "u") == {"ok": True}
+    assert timeouts == [httpx.Timeout(90, read=expected)] * 2
+
+
+@pytest.mark.parametrize("bad", ["invalid", "nan", "inf", "-1", "0"])
+def test_bad_read_timeout_stops_before_http(provider, monkeypatch, bad):
+    calls, _ = provider
+    monkeypatch.setenv("LLM_READ_TIMEOUT", bad)
+    with pytest.raises(llm.LLMError, match="LLM_READ_TIMEOUT"):
+        llm.chat_json("s", "u")
     assert not calls
 
 
