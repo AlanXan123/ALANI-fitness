@@ -68,6 +68,17 @@ def _unsupported_format(response: httpx.Response) -> bool:
     return mentions_format and unsupported
 
 
+def _request_timeout() -> httpx.Timeout:
+    """Allow slow local models more time to generate the first response bytes."""
+    try:
+        read = float(os.getenv("LLM_READ_TIMEOUT", "").strip() or "300")
+    except ValueError:
+        raise LLMError("LLM_READ_TIMEOUT must be a number in seconds.") from None
+    if not math.isfinite(read) or read <= 0:
+        raise LLMError("LLM_READ_TIMEOUT must be finite and positive.")
+    return httpx.Timeout(90.0, read=read)
+
+
 def chat_json(system: str, user: str, mock: Optional[Callable[[], dict]] = None,
               temperature: Optional[float] = None) -> dict:
     """Send one system + user message, return the answer parsed as a JSON object."""
@@ -95,11 +106,12 @@ def chat_json(system: str, user: str, mock: Optional[Callable[[], dict]] = None,
     }
     headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
     url = f"{base_url}/chat/completions"
+    timeout = _request_timeout()
     try:
-        resp = httpx.post(url, json=body, headers=headers, timeout=90)
+        resp = httpx.post(url, json=body, headers=headers, timeout=timeout)
         if _unsupported_format(resp):
             body.pop("response_format")
-            resp = httpx.post(url, json=body, headers=headers, timeout=90)
+            resp = httpx.post(url, json=body, headers=headers, timeout=timeout)
         resp.raise_for_status()
     except httpx.HTTPStatusError as exc:
         raise LLMError(f"LLM request failed (HTTP {exc.response.status_code}).") from None
