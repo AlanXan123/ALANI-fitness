@@ -67,6 +67,7 @@ def _suggestions(
     profile: dict,
     baseline_changes: Sequence[Change],
     candidates: dict[str, dict],
+    trace: dict | None = None,
 ) -> dict[str, Change]:
     current_ids = {change.exercise_id for change in baseline_changes}
     payload = {
@@ -88,9 +89,13 @@ def _suggestions(
             SYSTEM_PROMPT, json.dumps(payload),
             mock=lambda: {"changes": [change.model_dump() for change in baseline_changes]},
         )
-    except llm.LLMError:
+    except llm.LLMError as exc:
+        if trace is not None:
+            trace["llm_error"] = str(exc)
         return {}
 
+    if trace is not None:
+        trace["raw_response"] = answer
     if not isinstance(answer, dict) or answer.keys() != {"changes"} or not isinstance(answer["changes"], list):
         return {}
 
@@ -196,8 +201,13 @@ def _apply_change(exercise: PlannedExercise, change: Change) -> PlannedExercise:
     return exercise
 
 
-def adapt(program: dict, logs: Sequence[dict], profile: dict) -> tuple[dict, list[Change]]:
-    """Build the next program. The endpoint saves the returned program."""
+def adapt(
+    program: dict, logs: Sequence[dict], profile: dict, *,
+    history: dict[str, Sequence[bool]] | None = None, trace: dict | None = None,
+) -> tuple[dict, list[Change]]:
+    """Build the next week. Offline evaluation can supply history and collect diagnostics."""
+    if trace is not None:
+        trace.update(raw_response=None, llm_error=None, clipped_ids=[])
     current = Program.model_validate(program)
     ok, reason = check_profile(profile)
     if not ok:
@@ -210,7 +220,8 @@ def adapt(program: dict, logs: Sequence[dict], profile: dict) -> tuple[dict, lis
         (log for log in workout_logs if log.program_id == current.id),
         key=lambda log: (log.date, log.id or 0),
     )
-    history = _exercise_history(current, workout_logs)
+    if history is None:
+        history = _exercise_history(current, workout_logs)
     sets_by_slot = defaultdict(list)
     for log in current_logs:
         for entry in log.sets:
@@ -223,7 +234,7 @@ def adapt(program: dict, logs: Sequence[dict], profile: dict) -> tuple[dict, lis
 
     candidates = {candidate["id"]: candidate for candidate in rag.retrieve_candidates(profile)}
     suggestions = _suggestions(current, current_logs, profile,
-                               [change for day in baselines for change in day], candidates)
+                               [change for day in baselines for change in day], candidates, trace)
     changes = []
     days = []
     used_suggestion = False
@@ -234,6 +245,9 @@ def adapt(program: dict, logs: Sequence[dict], profile: dict) -> tuple[dict, lis
             options = _swap_options(entry.exercise_id, candidates, occupied)
             proposal = _validated_suggestion(suggestions.get(entry.exercise_id), entry,
                                              sets_by_slot[day.day_index, entry.exercise_id], options)
+            if (trace is not None and proposal is not None
+                    and proposal.new_weight_kg != suggestions[entry.exercise_id].new_weight_kg):
+                trace["clipped_ids"].append(entry.exercise_id)
             used_suggestion |= proposal is not None
             change = proposal if proposal is not None else _resolve_baseline(baseline_change, options)
             new_entry = _apply_change(entry, change)
