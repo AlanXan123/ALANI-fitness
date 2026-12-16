@@ -171,11 +171,18 @@ def test_plan_must_match_each_day(monkeypatch, problem):
         day["exercises"][0] = bad["days"][2]["exercises"][0]
     else:
         day["exercises"] = day["exercises"][:3]
-    monkeypatch.setattr(llm, "chat_json", Mock(side_effect=[bad, good]))
+    chat = Mock(side_effect=[bad, good])
+    monkeypatch.setattr(llm, "chat_json", chat)
     result, trace = generate_program(p, 1)
-    assert result["generated_by"] == "llm_retry"
     assert trace["attempts"][0]["errors"]
     assert check_program(result, p) == []
+    if problem in ("wrong muscle", "too short"):
+        # Counts and muscle groups are repaired from the same candidates, so no retry is needed.
+        assert result["generated_by"] == "llm"
+        assert trace["attempts"][0]["repaired_errors"] == []
+        chat.assert_called_once()
+    else:
+        assert result["generated_by"] == "llm_retry"
 
 
 def test_limited_equipment_uses_feasible_targets_in_prompt_and_backup(monkeypatch):

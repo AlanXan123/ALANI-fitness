@@ -19,7 +19,7 @@ from pydantic import ValidationError
 
 from . import llm
 from .exercises import get_by_id
-from .rag import FOCUS_MUSCLES, passes_filters, retrieve_candidates, weekly_split
+from .rag import FOCUS_MUSCLES, passes_filters, repair_program, retrieve_candidates, weekly_split
 from .safety import DISCLAIMER, check_profile
 from .schemas import Program
 
@@ -32,6 +32,9 @@ GOAL_PARAMS = {
 SETS_BY_LEVEL = {"beginner": 3, "intermediate": 3, "advanced": 4}
 MIN_EXERCISES = 3
 MAX_FEEDBACK_ERRORS = 8
+# Errors that repair_program can fix: wrong number of days or exercises, wrong muscle group.
+REPAIRABLE = re.compile(r"^(expected \d+ (days|exercises), got \d+|day \d+: expected \d+ exercises, got \d+"
+                        r"|day \d+, exercise \d+: (primary muscle does not match|repeated exercise))")
 
 
 def exercises_per_day(session_minutes: int) -> int:
@@ -242,7 +245,14 @@ def generate_program(profile: dict, user_id: int) -> tuple[dict, dict]:
             trace["llm_error"] = str(exc)
             break
         program, errors = _to_program(raw, profile, user_id, label, candidate_ids)
-        trace["attempts"].append({"raw_ids": _raw_ids(raw), "errors": errors})
+        attempt = {"raw_ids": _raw_ids(raw), "errors": errors}
+        if program is None and all(REPAIRABLE.search(e) for e in errors):
+            # Only counts and muscle groups are repaired, from the same candidates. Invented ids,
+            # format problems and constraint breaks still go to the retry path.
+            repaired = repair_program(raw, profile, candidates, plan, prescription(profile))
+            program, errors = _to_program(repaired, profile, user_id, label, candidate_ids)
+            attempt["repaired_errors"] = errors
+        trace["attempts"].append(attempt)
         if program is not None:
             return program, trace
 

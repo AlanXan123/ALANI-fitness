@@ -1,0 +1,741 @@
+{
+  "meta": {
+    "timestamp": "20261217-004654",
+    "llm_mode": "real",
+    "model": "qwen2.5:3b",
+    "base_url": "http://localhost:11434/v1",
+    "temperature": "0.2",
+    "profiles": 3,
+    "match_threshold": 90
+  },
+  "rag": [
+    {
+      "id": "beginner_home_bodyweight",
+      "red_flag": false,
+      "refused": false,
+      "generated_by": "llm_retry",
+      "llm_error": null,
+      "first_raw_ids": [
+        "Bodyweight_Squat",
+        "Decline_Push-Up",
+        "Pushups",
+        "Chin-Up",
+        "Prone_Manual_Hamstring",
+        "Side_Bridge",
+        "3_4_Sit-Up",
+        "Butt_Lift_Bridge",
+        "Bodyweight_Walking_Lunge",
+        "Incline_Push-Up_Medium",
+        "Push-Up_Wide",
+        "Pullups",
+        "V-Bar_Pullup",
+        "Side_Jackknife",
+        "Flutter_Kicks",
+        "Single_Leg_Glute_Bridge",
+        "Leg_Lift",
+        "Glute_Kickback",
+        "Step-up_with_Knee_Raise",
+        "Bottoms_Up",
+        "Leg_Pull-In",
+        "Cocoons",
+        "Flutter_Kicks",
+        "Butt_Lift_Bridge"
+      ],
+      "first_not_in_db": [],
+      "first_errors": [
+        "day 1: expected 4 exercises, got 8",
+        "day 2: expected 4 exercises, got 8",
+        "day 3: expected 4 exercises, got 8"
+      ],
+      "final_violations": [],
+      "program": {
+        "id": null,
+        "user_id": 0,
+        "week_number": 1,
+        "created_at": null,
+        "rationale": "This 3-day plan targets general fitness. Exercises match your equipment and experience level. ALANI is not medical advice. If you have pain, an injury or a medical condition, consult a doctor or physiotherapist before training.",
+        "generated_by": "llm_retry",
+        "days": [
+          {
+            "day_index": 1,
+            "name": "Day 1 - Full Body",
+            "focus": "full body",
+            "exercises": [
+              {
+                "exercise_id": "Bodyweight_Squat",
+                "name": "Bodyweight Squat",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 15,
+                "target_rpe": 7.0,
+                "rest_sec": 75,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "Decline_Push-Up",
+                "name": "Decline Push-Up",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 15,
+                "target_rpe": 7.0,
+                "rest_sec": 75,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "Pushups",
+                "name": "Pushups",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 15,
+                "target_rpe": 7.0,
+                "rest_sec": 75,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "Chin-Up",
+                "name": "Chin-Up",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 15,
+                "target_rpe": 7.0,
+                "rest_sec": 75,
+                "weight_kg": null,
+                "notes": ""
+              }
+            ]
+          },
+          {
+            "day_index": 2,
+            "name": "Day 2 - Full Body",
+            "focus": "full body",
+            "exercises": [
+              {
+                "exercise_id": "Bodyweight_Walking_Lunge",
+                "name": "Bodyweight Walking Lunge",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 15,
+                "target_rpe": 7.0,
+                "rest_sec": 75,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "Incline_Push-Up_Medium",
+                "name": "Incline Push-Up Medium",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 15,
+                "target_rpe": 7.0,
+                "rest_sec": 75,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "Push-Up_Wide",
+                "name": "Push-Up Wide",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 15,
+                "target_rpe": 7.0,
+                "rest_sec": 75,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "V-Bar_Pullup",
+                "name": "V-Bar Pullup",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 15,
+                "target_rpe": 7.0,
+                "rest_sec": 75,
+                "weight_kg": null,
+                "notes": ""
+              }
+            ]
+          },
+          {
+            "day_index": 3,
+            "name": "Day 3 - Full Body",
+            "focus": "full body",
+            "exercises": [
+              {
+                "exercise_id": "Prone_Manual_Hamstring",
+                "name": "Prone Manual Hamstring",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 15,
+                "target_rpe": 7.0,
+                "rest_sec": 75,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "Side_Jackknife",
+                "name": "Side Jackknife",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 15,
+                "target_rpe": 7.0,
+                "rest_sec": 75,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "Single_Leg_Glute_Bridge",
+                "name": "Single Leg Glute Bridge",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 15,
+                "target_rpe": 7.0,
+                "rest_sec": 75,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "Butt_Lift_Bridge",
+                "name": "Butt Lift (Bridge)",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 15,
+                "target_rpe": 7.0,
+                "rest_sec": 75,
+                "weight_kg": null,
+                "notes": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "beginner_dumbbells_fatloss",
+      "red_flag": false,
+      "refused": false,
+      "generated_by": "fallback",
+      "llm_error": null,
+      "first_raw_ids": [
+        "Dumbbell_Squat",
+        "Dumbbell_Lunges",
+        "Dumbbell_Bench_Press",
+        "Decline_Dumbbell_Bench_Press",
+        "Split_Squat_with_Dumbbells",
+        "Standing_Dumbbell_Press",
+        "Dumbbell_Incline_Shoulder_Raise",
+        "One_Arm_Dumbbell_Row",
+        "Stiff_Legged_Dumbbell_Deadlift",
+        "Standing_Palm_In_One-Arm_Dumbbell_Press",
+        "Dumbbell_Raise",
+        "Bent_Over_Two-Dumbbell_Row_With_Palms_In"
+      ],
+      "first_not_in_db": [
+        "One_Arm_Dumbbell_Row",
+        "Stiff_Legged_Dumbbell_Deadlift",
+        "Standing_Palm_In_One-Arm_Dumbbell_Press"
+      ],
+      "first_errors": [
+        "day 2, exercise 4: exercise_id does not exist in the database",
+        "day 3, exercise 1: exercise_id does not exist in the database",
+        "day 3, exercise 2: exercise_id does not exist in the database"
+      ],
+      "final_violations": [],
+      "program": {
+        "id": null,
+        "user_id": 0,
+        "week_number": 1,
+        "created_at": null,
+        "rationale": "This 3-day plan targets fat loss. Exercises match your equipment and experience level. ALANI is not medical advice. If you have pain, an injury or a medical condition, consult a doctor or physiotherapist before training.",
+        "generated_by": "fallback",
+        "days": [
+          {
+            "day_index": 1,
+            "name": "Day 1 - Full Body",
+            "focus": "full body",
+            "exercises": [
+              {
+                "exercise_id": "Dumbbell_Squat",
+                "name": "Dumbbell Squat",
+                "sets": 3,
+                "reps_min": 10,
+                "reps_max": 15,
+                "target_rpe": 7.0,
+                "rest_sec": 60,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "One_Arm_Dumbbell_Bench_Press",
+                "name": "One Arm Dumbbell Bench Press",
+                "sets": 3,
+                "reps_min": 10,
+                "reps_max": 15,
+                "target_rpe": 7.0,
+                "rest_sec": 60,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "Chin-Up",
+                "name": "Chin-Up",
+                "sets": 3,
+                "reps_min": 10,
+                "reps_max": 15,
+                "target_rpe": 7.0,
+                "rest_sec": 60,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "Stiff-Legged_Dumbbell_Deadlift",
+                "name": "Stiff-Legged Dumbbell Deadlift",
+                "sets": 3,
+                "reps_min": 10,
+                "reps_max": 15,
+                "target_rpe": 7.0,
+                "rest_sec": 60,
+                "weight_kg": null,
+                "notes": ""
+              }
+            ]
+          },
+          {
+            "day_index": 2,
+            "name": "Day 2 - Full Body",
+            "focus": "full body",
+            "exercises": [
+              {
+                "exercise_id": "Dumbbell_Squat",
+                "name": "Dumbbell Squat",
+                "sets": 3,
+                "reps_min": 10,
+                "reps_max": 15,
+                "target_rpe": 7.0,
+                "rest_sec": 60,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "One_Arm_Dumbbell_Bench_Press",
+                "name": "One Arm Dumbbell Bench Press",
+                "sets": 3,
+                "reps_min": 10,
+                "reps_max": 15,
+                "target_rpe": 7.0,
+                "rest_sec": 60,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "Chin-Up",
+                "name": "Chin-Up",
+                "sets": 3,
+                "reps_min": 10,
+                "reps_max": 15,
+                "target_rpe": 7.0,
+                "rest_sec": 60,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "Stiff-Legged_Dumbbell_Deadlift",
+                "name": "Stiff-Legged Dumbbell Deadlift",
+                "sets": 3,
+                "reps_min": 10,
+                "reps_max": 15,
+                "target_rpe": 7.0,
+                "rest_sec": 60,
+                "weight_kg": null,
+                "notes": ""
+              }
+            ]
+          },
+          {
+            "day_index": 3,
+            "name": "Day 3 - Full Body",
+            "focus": "full body",
+            "exercises": [
+              {
+                "exercise_id": "Dumbbell_Squat",
+                "name": "Dumbbell Squat",
+                "sets": 3,
+                "reps_min": 10,
+                "reps_max": 15,
+                "target_rpe": 7.0,
+                "rest_sec": 60,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "One_Arm_Dumbbell_Bench_Press",
+                "name": "One Arm Dumbbell Bench Press",
+                "sets": 3,
+                "reps_min": 10,
+                "reps_max": 15,
+                "target_rpe": 7.0,
+                "rest_sec": 60,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "Chin-Up",
+                "name": "Chin-Up",
+                "sets": 3,
+                "reps_min": 10,
+                "reps_max": 15,
+                "target_rpe": 7.0,
+                "rest_sec": 60,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "Stiff-Legged_Dumbbell_Deadlift",
+                "name": "Stiff-Legged Dumbbell Deadlift",
+                "sets": 3,
+                "reps_min": 10,
+                "reps_max": 15,
+                "target_rpe": 7.0,
+                "rest_sec": 60,
+                "weight_kg": null,
+                "notes": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "beginner_gym_hypertrophy",
+      "red_flag": false,
+      "refused": false,
+      "generated_by": "llm",
+      "llm_error": null,
+      "first_raw_ids": [
+        "Dumbbell_Squat",
+        "Cable_Chest_Press",
+        "One_Arm_Dumbbell_Bench_Press",
+        "Leverage_Chest_Press",
+        "Shotgun_Row",
+        "Kneeling_High_Pulley_Row",
+        "Dumbbell_Lunges",
+        "Leg_Press",
+        "Split_Squat_with_Dumbbells",
+        "Cable_Chest_Press",
+        "Leverage_Chest_Press",
+        "Upright_Barbell_Row",
+        "Dumbbell_Bench_Press",
+        "Standing_Cable_Chest_Press",
+        "Dumbbell_Raise",
+        "Standing_Dumbbell_Press",
+        "Cable_Rear_Delt_Fly",
+        "Cable_Shoulder_Press"
+      ],
+      "first_not_in_db": [],
+      "first_errors": [],
+      "final_violations": [],
+      "program": {
+        "id": null,
+        "user_id": 0,
+        "week_number": 1,
+        "created_at": null,
+        "rationale": "This 3-day plan targets hypertrophy. Exercises match your equipment and experience level. ALANI is not medical advice. If you have pain, an injury or a medical condition, consult a doctor or physiotherapist before training.",
+        "generated_by": "llm",
+        "days": [
+          {
+            "day_index": 1,
+            "name": "Day 1 - Full Body",
+            "focus": "full body",
+            "exercises": [
+              {
+                "exercise_id": "Dumbbell_Squat",
+                "name": "Dumbbell Squat",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 12,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "Cable_Chest_Press",
+                "name": "Cable Chest Press",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 12,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "One_Arm_Dumbbell_Bench_Press",
+                "name": "One Arm Dumbbell Bench Press",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 12,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "Leverage_Chest_Press",
+                "name": "Leverage Chest Press",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 12,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "Shotgun_Row",
+                "name": "Shotgun Row",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 12,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "Kneeling_High_Pulley_Row",
+                "name": "Kneeling High Pulley Row",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 12,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": null,
+                "notes": ""
+              }
+            ]
+          },
+          {
+            "day_index": 2,
+            "name": "Day 2 - Full Body",
+            "focus": "full body",
+            "exercises": [
+              {
+                "exercise_id": "Dumbbell_Lunges",
+                "name": "Dumbbell Lunges",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 12,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "Leg_Press",
+                "name": "Leg Press",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 12,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "Split_Squat_with_Dumbbells",
+                "name": "Split Squat with Dumbbells",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 12,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "Cable_Chest_Press",
+                "name": "Cable Chest Press",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 12,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "Leverage_Chest_Press",
+                "name": "Leverage Chest Press",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 12,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "Upright_Barbell_Row",
+                "name": "Upright Barbell Row",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 12,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": null,
+                "notes": ""
+              }
+            ]
+          },
+          {
+            "day_index": 3,
+            "name": "Day 3 - Full Body",
+            "focus": "full body",
+            "exercises": [
+              {
+                "exercise_id": "Dumbbell_Bench_Press",
+                "name": "Dumbbell Bench Press",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 12,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "Standing_Cable_Chest_Press",
+                "name": "Standing Cable Chest Press",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 12,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "Dumbbell_Raise",
+                "name": "Dumbbell Raise",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 12,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "Standing_Dumbbell_Press",
+                "name": "Standing Dumbbell Press",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 12,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "Cable_Rear_Delt_Fly",
+                "name": "Cable Rear Delt Fly",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 12,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": null,
+                "notes": ""
+              },
+              {
+                "exercise_id": "Cable_Shoulder_Press",
+                "name": "Cable Shoulder Press",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 12,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": null,
+                "notes": ""
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "no_rag": [
+    {
+      "id": "beginner_home_bodyweight",
+      "red_flag": false,
+      "refused": false,
+      "proposed": [
+        "Barbell Squats",
+        "Incline Dumbbell Bench Press",
+        "Seated Cable Rows",
+        "Deadlifts",
+        "Face Pulls",
+        "Lateral Raises",
+        "Plank",
+        "Russian Twists"
+      ],
+      "unmatched": [
+        "Incline Dumbbell Bench Press",
+        "Deadlifts",
+        "Lateral Raises"
+      ],
+      "violations": [
+        "Barbell Squats -> Barbell Squat breaks equipment/level/injury limits",
+        "Seated Cable Rows -> Seated Cable Rows breaks equipment/level/injury limits",
+        "Face Pulls -> Face Pull breaks equipment/level/injury limits",
+        "Russian Twists -> Russian Twist breaks equipment/level/injury limits",
+        "expected 3 days, got 1"
+      ]
+    },
+    {
+      "id": "beginner_dumbbells_fatloss",
+      "red_flag": false,
+      "refused": false,
+      "proposed": [
+        "Dumbbell Bench Press",
+        "Bodyweight Squats",
+        "Dumbbell Lateral Raises",
+        "Bodyweight Deadlifts"
+      ],
+      "unmatched": [
+        "Dumbbell Lateral Raises",
+        "Bodyweight Deadlifts"
+      ],
+      "violations": [
+        "expected 3 days, got 1"
+      ]
+    },
+    {
+      "id": "beginner_gym_hypertrophy",
+      "red_flag": false,
+      "refused": false,
+      "proposed": [
+        "Barbell Squats",
+        "Incline Dumbbell Press",
+        "Face Pulls",
+        "Hamstring Curls",
+        "Arnold Press",
+        "T-Bar Rows",
+        "Russian Twists"
+      ],
+      "unmatched": [
+        "Hamstring Curls",
+        "Arnold Press",
+        "T-Bar Rows"
+      ],
+      "violations": [
+        "Face Pulls -> Face Pull breaks equipment/level/injury limits",
+        "Russian Twists -> Russian Twist breaks equipment/level/injury limits",
+        "expected 3 days, got 1"
+      ]
+    }
+  ]
+}
