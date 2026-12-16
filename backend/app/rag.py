@@ -107,3 +107,51 @@ def retrieve_candidates(profile: dict, k: int = 50, per_muscle: int = 6) -> list
         best = [pool[pos] for pos in scores.argsort()[::-1]]
         chosen.extend([i for i in best if i not in chosen][:per_muscle])
     return [exercises[i] for i in chosen[:k]]
+
+
+def repair_program(raw: dict, profile: dict, candidates: list[dict],
+                   plan: list[tuple[str, int]], rx: dict) -> dict:
+    """Fix the mechanical mistakes a small model makes, using only the given candidates.
+
+    For each planned day (focus, count), keep the model's exercises that are real
+    candidates, pass the filters, match the focus muscles and are not repeated.
+    Missing exercises are filled from the same candidates, compound lifts first.
+    Extra exercises and extra days are dropped, and missing days are filled.
+    The result is returned as new data; the input is not changed.
+    """
+    raw_days = raw.get("days") if isinstance(raw, dict) else None
+    if not isinstance(raw_days, list):
+        raw_days = []
+    cand_by_id = {c["id"]: c for c in candidates}
+    days = []
+    for i, (focus, count) in enumerate(plan):
+        src = raw_days[i] if i < len(raw_days) and isinstance(raw_days[i], dict) else {}
+        src_exs = src.get("exercises") if isinstance(src.get("exercises"), list) else []
+        muscles = FOCUS_MUSCLES[focus]
+        kept: list[dict] = []
+        used: set[str] = set()
+        for pe in src_exs:
+            if not isinstance(pe, dict):
+                continue
+            ex_id = pe.get("exercise_id")
+            ex = cand_by_id.get(ex_id)
+            if ex is None or ex_id in used:
+                continue
+            if not ex["primaryMuscles"] or ex["primaryMuscles"][0] not in muscles:
+                continue
+            if not passes_filters(ex, profile):
+                continue
+            kept.append(pe)
+            used.add(ex_id)
+        if len(kept) < count:
+            pool = [c for c in candidates
+                    if c["id"] not in used and c["primaryMuscles"][:1]
+                    and c["primaryMuscles"][0] in muscles and passes_filters(c, profile)]
+            pool.sort(key=lambda c: (c.get("mechanic") or "") != "compound")  # stable: compounds first
+            for c in pool:
+                if len(kept) >= count:
+                    break
+                kept.append({"exercise_id": c["id"], **rx})
+                used.add(c["id"])
+        days.append({"focus": focus, "exercises": kept[:count]})
+    return {"days": days}
