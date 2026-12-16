@@ -1,0 +1,200 @@
+[
+  {
+    "id": "S01",
+    "planned_exercise": {"exercise_id":"Dumbbell_Bench_Press","name":"Dumbbell Bench Press","sets":3,"reps_min":8,"reps_max":12,"target_rpe":8,"rest_sec":90,"weight_kg":20},
+    "logged_sets": [
+      {"exercise_id":"Dumbbell_Bench_Press","set_no":1,"reps":12,"weight_kg":20,"rpe":7},
+      {"exercise_id":"Dumbbell_Bench_Press","set_no":2,"reps":12,"weight_kg":20,"rpe":7.5},
+      {"exercise_id":"Dumbbell_Bench_Press","set_no":3,"reps":12,"weight_kg":20,"rpe":8}
+    ],
+    "history": [true, true, true],
+    "expected_action": "increase"
+  },
+  {
+    "id": "S02",
+    "planned_exercise": {"exercise_id":"Barbell_Squat","name":"Barbell Squat","sets":3,"reps_min":6,"reps_max":8,"target_rpe":8,"rest_sec":90,"weight_kg":80},
+    "logged_sets": [
+      {"exercise_id":"Barbell_Squat","set_no":1,"reps":8,"weight_kg":80,"rpe":8},
+      {"exercise_id":"Barbell_Squat","set_no":2,"reps":8,"weight_kg":80,"rpe":9},
+      {"exercise_id":"Barbell_Squat","set_no":3,"reps":8,"weight_kg":80,"rpe":9.5}
+    ],
+    "history": [true, true, true],
+    "expected_action": "decrease"
+  },
+  {
+    "id": "S03",
+    "planned_exercise": {"exercise_id":"Seated_Cable_Rows","name":"Seated Cable Rows","sets":3,"reps_min":8,"reps_max":12,"target_rpe":8,"rest_sec":90,"weight_kg":45},
+    "logged_sets": [
+      {"exercise_id":"Seated_Cable_Rows","set_no":1,"reps":11,"weight_kg":45,"rpe":7},
+      {"exercise_id":"Seated_Cable_Rows","set_no":2,"reps":10,"weight_kg":45,"rpe":8},
+      {"exercise_id":"Seated_Cable_Rows","set_no":3,"reps":9,"weight_kg":45,"rpe":8.5}
+    ],
+    "history": [true, false, true],
+    "expected_action": "keep"
+  },
+  {
+    "id": "S04",
+    "planned_exercise": {"exercise_id":"Leg_Press","name":"Leg Press","sets":3,"reps_min":10,"reps_max":12,"target_rpe":8,"rest_sec":90,"weight_kg":120},
+    "logged_sets": [],
+    "history": [true, true, false],
+    "expected_action": "decrease"
+  },
+  {
+    "id": "S05",
+    "planned_exercise": {"exercise_id":"Dumbbell_Shoulder_Press","name":"Dumbbell Shoulder Press","sets":3,"reps_min":8,"reps_max":10,"target_rpe":8,"rest_sec":90,"weight_kg":15},
+    "logged_sets": [
+      {"exercise_id":"Dumbbell_Shoulder_Press","set_no":1,"reps":10,"weight_kg":15,"rpe":7},
+      {"exercise_id":"Dumbbell_Shoulder_Press","set_no":2,"reps":7,"weight_kg":15,"rpe":8.5},
+      {"exercise_id":"Dumbbell_Shoulder_Press","set_no":3,"reps":10,"weight_kg":15,"rpe":8}
+    ],
+    "history": [true, true, true],
+    "expected_action": "keep"
+  },
+  {
+    "id": "S06",
+    "planned_exercise": {"exercise_id":"Pushups","name":"Pushups","sets":3,"reps_min":10,"reps_max":15,"target_rpe":8,"rest_sec":90,"weight_kg":null},
+    "logged_sets": [
+      {"exercise_id":"Pushups","set_no":1,"reps":16,"weight_kg":0,"rpe":7},
+      {"exercise_id":"Pushups","set_no":2,"reps":15,"weight_kg":0,"rpe":7.5},
+      {"exercise_id":"Pushups","set_no":3,"reps":15,"weight_kg":0,"rpe":8}
+    ],
+    "history": [false, true, true],
+    "expected_action": "decrease"
+  },
+  {
+    "id": "S07",
+    "planned_exercise": {"exercise_id":"Lying_Leg_Curls","name":"Lying Leg Curls","sets":3,"reps_min":10,"reps_max":12,"target_rpe":8,"rest_sec":90,"weight_kg":35},
+    "logged_sets": [],
+    "history": [true, false, false],
+    "expected_action": "keep"
+  },
+  {
+    "id": "S08",
+    "planned_exercise": {"exercise_id":"Barbell_Bench_Press_-_Medium_Grip","name":"Barbell Bench Press - Medium Grip","sets":3,"reps_min":6,"reps_max":8,"target_rpe":8,"rest_sec":90,"weight_kg":60},
+    "logged_sets": [
+      {"exercise_id":"Barbell_Bench_Press_-_Medium_Grip","set_no":1,"reps":8,"weight_kg":60,"rpe":7},
+      {"exercise_id":"Barbell_Bench_Press_-_Medium_Grip","set_no":2,"reps":8,"weight_kg":60,"rpe":8},
+      {"exercise_id":"Barbell_Bench_Press_-_Medium_Grip","set_no":3,"reps":8,"weight_kg":60,"rpe":8.5}
+    ],
+    "history": [true, true, true],
+    "expected_action": "increase"
+  },
+  {
+    "id": "S09",
+    "planned_exercise": {"exercise_id":"Barbell_Squat","name":"Barbell Squat","sets":3,"reps_min":8,"reps_max":10,"target_rpe":8,"rest_sec":90,"weight_kg":40},
+    "logged_sets": [
+      {"exercise_id":"Barbell_Squat","set_no":1,"reps":10,"weight_kg":40,"rpe":6.5},
+      {"exercise_id":"Barbell_Squat","set_no":2,"reps":11,"weight_kg":40,"rpe":7},
+      {"exercise_id":"Barbell_Squat","set_no":3,"reps":10,"weight_kg":40,"rpe":7.5}
+    ],
+    "history": [true, false, true],
+    "expected_action": "increase"
+  },
+  {
+    "id": "S10",
+    "planned_exercise": {"exercise_id":"Pullups","name":"Pullups","sets":3,"reps_min":5,"reps_max":8,"target_rpe":8,"rest_sec":90,"weight_kg":null},
+    "logged_sets": [
+      {"exercise_id":"Pullups","set_no":1,"reps":7,"weight_kg":0,"rpe":8},
+      {"exercise_id":"Pullups","set_no":2,"reps":5,"weight_kg":0,"rpe":9},
+      {"exercise_id":"Pullups","set_no":3,"reps":4,"weight_kg":0,"rpe":10}
+    ],
+    "history": [true, true, true],
+    "expected_action": "keep"
+  },
+  {
+    "id": "S11",
+    "planned_exercise": {"exercise_id":"Dumbbell_Bicep_Curl","name":"Dumbbell Bicep Curl","sets":3,"reps_min":8,"reps_max":12,"target_rpe":8,"rest_sec":90,"weight_kg":10},
+    "logged_sets": [],
+    "history": [false],
+    "expected_action": "increase"
+  },
+  {
+    "id": "S12",
+    "planned_exercise": {"exercise_id":"Romanian_Deadlift","name":"Romanian Deadlift","sets":3,"reps_min":6,"reps_max":10,"target_rpe":8,"rest_sec":90,"weight_kg":70},
+    "logged_sets": [
+      {"exercise_id":"Romanian_Deadlift","set_no":1,"reps":10,"weight_kg":70,"rpe":8},
+      {"exercise_id":"Romanian_Deadlift","set_no":2,"reps":10,"weight_kg":70,"rpe":8.5},
+      {"exercise_id":"Romanian_Deadlift","set_no":3,"reps":10,"weight_kg":70,"rpe":9}
+    ],
+    "history": [true, true, true],
+    "expected_action": "decrease"
+  },
+  {
+    "id": "S13",
+    "planned_exercise": {"exercise_id":"One-Arm_Dumbbell_Row","name":"One-Arm Dumbbell Row","sets":3,"reps_min":8,"reps_max":12,"target_rpe":8,"rest_sec":90,"weight_kg":null},
+    "logged_sets": [
+      {"exercise_id":"One-Arm_Dumbbell_Row","set_no":1,"reps":12,"weight_kg":18,"rpe":7},
+      {"exercise_id":"One-Arm_Dumbbell_Row","set_no":2,"reps":12,"weight_kg":20,"rpe":7.5},
+      {"exercise_id":"One-Arm_Dumbbell_Row","set_no":3,"reps":12,"weight_kg":20,"rpe":8}
+    ],
+    "history": [false, true, true],
+    "expected_action": "keep"
+  },
+  {
+    "id": "S14",
+    "planned_exercise": {"exercise_id":"Dumbbell_Lunges","name":"Dumbbell Lunges","sets":3,"reps_min":8,"reps_max":10,"target_rpe":8,"rest_sec":90,"weight_kg":12},
+    "logged_sets": [
+      {"exercise_id":"Dumbbell_Lunges","set_no":1,"reps":8,"weight_kg":12,"rpe":7},
+      {"exercise_id":"Dumbbell_Lunges","set_no":2,"reps":8,"weight_kg":12,"rpe":7.5},
+      {"exercise_id":"Dumbbell_Lunges","set_no":3,"reps":8,"weight_kg":12,"rpe":8}
+    ],
+    "history": [true, true, true],
+    "expected_action": "keep"
+  },
+  {
+    "id": "S15",
+    "planned_exercise": {"exercise_id":"Seated_Cable_Rows","name":"Seated Cable Rows","sets":3,"reps_min":10,"reps_max":12,"target_rpe":8,"rest_sec":90,"weight_kg":40},
+    "logged_sets": [],
+    "history": [false, false],
+    "expected_action": "keep"
+  },
+  {
+    "id": "S16",
+    "planned_exercise": {"exercise_id":"Side_Lateral_Raise","name":"Side Lateral Raise","sets":3,"reps_min":12,"reps_max":15,"target_rpe":8,"rest_sec":90,"weight_kg":5},
+    "logged_sets": [
+      {"exercise_id":"Side_Lateral_Raise","set_no":1,"reps":15,"weight_kg":5,"rpe":7},
+      {"exercise_id":"Side_Lateral_Raise","set_no":2,"reps":15,"weight_kg":5,"rpe":8},
+      {"exercise_id":"Side_Lateral_Raise","set_no":3,"reps":15,"weight_kg":5,"rpe":8}
+    ],
+    "history": [true, true, true],
+    "expected_action": "swap"
+  },
+  {
+    "id": "S17",
+    "planned_exercise": {"exercise_id":"Bodyweight_Squat","name":"Bodyweight Squat","sets":3,"reps_min":25,"reps_max":30,"target_rpe":8,"rest_sec":90,"weight_kg":null},
+    "logged_sets": [
+      {"exercise_id":"Bodyweight_Squat","set_no":1,"reps":30,"weight_kg":0,"rpe":6},
+      {"exercise_id":"Bodyweight_Squat","set_no":2,"reps":30,"weight_kg":0,"rpe":6.5},
+      {"exercise_id":"Bodyweight_Squat","set_no":3,"reps":30,"weight_kg":0,"rpe":7}
+    ],
+    "history": [true, true, true],
+    "expected_action": "increase"
+  },
+  {
+    "id": "S18",
+    "planned_exercise": {"exercise_id":"Barbell_Curl","name":"Barbell Curl","sets":3,"reps_min":8,"reps_max":12,"target_rpe":8,"rest_sec":90,"weight_kg":25},
+    "logged_sets": [
+      {"exercise_id":"Barbell_Curl","set_no":1,"reps":12,"weight_kg":25,"rpe":7}
+    ],
+    "history": [true, false, true],
+    "expected_action": "swap"
+  },
+  {
+    "id": "S19",
+    "planned_exercise": {"exercise_id":"Leg_Press","name":"Leg Press","sets":3,"reps_min":8,"reps_max":10,"target_rpe":8,"rest_sec":90,"weight_kg":100},
+    "logged_sets": [
+      {"exercise_id":"Leg_Press","set_no":1,"reps":10,"weight_kg":100,"rpe":7},
+      {"exercise_id":"Leg_Press","set_no":2,"reps":10,"weight_kg":100,"rpe":8},
+      {"exercise_id":"Leg_Press","set_no":3,"reps":9,"weight_kg":100,"rpe":9.5}
+    ],
+    "history": [false, false, true],
+    "expected_action": "decrease"
+  },
+  {
+    "id": "S20",
+    "planned_exercise": {"exercise_id":"Pushups","name":"Pushups","sets":3,"reps_min":8,"reps_max":12,"target_rpe":8,"rest_sec":90,"weight_kg":null},
+    "logged_sets": [],
+    "history": [true, false, false],
+    "expected_action": "keep"
+  }
+]
