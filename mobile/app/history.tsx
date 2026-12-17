@@ -1,13 +1,31 @@
-// Past workouts, newest first.
+// Every saved workout, newest first: week, day, and each set with reps, weight and RPE.
 import { useCallback, useEffect, useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 
-import { listWorkouts, type WorkoutLog } from "../src/api";
-import { errorMessage, requireUserId } from "../src/data";
+import { listPrograms, listWorkouts, type LoggedSet, type Program, type WorkoutLog } from "../src/api";
+import { errorMessage, exerciseNames, nameOf, requireUserId } from "../src/data";
 import { StatusView } from "../src/ui";
 
+type Entry = {
+  workout: WorkoutLog;
+  week: number | null;
+  dayName: string | null;
+};
+
+// Sets of one exercise, in set order.
+function setsByExercise(sets: LoggedSet[]): { exerciseId: string; sets: LoggedSet[] }[] {
+  const groups: { exerciseId: string; sets: LoggedSet[] }[] = [];
+  for (const s of [...sets].sort((a, b) => a.set_no - b.set_no)) {
+    const group = groups.find((g) => g.exerciseId === s.exercise_id);
+    if (group) group.sets.push(s);
+    else groups.push({ exerciseId: s.exercise_id, sets: [s] });
+  }
+  return groups;
+}
+
 export default function HistoryScreen() {
-  const [workouts, setWorkouts] = useState<WorkoutLog[]>([]);
+  const [entries, setEntries] = useState<Entry[]>([]);
+  const [names, setNames] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -16,9 +34,20 @@ export default function HistoryScreen() {
     setError(null);
     try {
       const userId = await requireUserId();
-      const list = await listWorkouts(userId);
-      // The backend sends newest first; sort again here so the order never depends on it.
-      setWorkouts([...list].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : (b.id ?? 0) - (a.id ?? 0))));
+      const [workouts, weeks] = await Promise.all([listWorkouts(userId), listPrograms(userId)]);
+      const byId = new Map<number, Program>(weeks.map((w) => [w.id, w]));
+      // Newest first, the same order as the backend (date, then id).
+      const sorted = [...workouts].sort(
+        (a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : (b.id ?? 0) - (a.id ?? 0)),
+      );
+      setEntries(
+        sorted.map((workout) => {
+          const week = byId.get(workout.program_id);
+          const day = week?.days.find((d) => d.day_index === workout.day_index);
+          return { workout, week: week?.week_number ?? null, dayName: day?.name ?? null };
+        }),
+      );
+      setNames(exerciseNames(weeks));
     } catch (e) {
       setError(errorMessage(e, "Could not load your history."));
     } finally {
@@ -34,7 +63,7 @@ export default function HistoryScreen() {
     return <StatusView loading={loading} error={error} onRetry={load} loadingText="Loading your history..." />;
   }
 
-  if (workouts.length === 0) {
+  if (entries.length === 0) {
     return (
       <View style={styles.center}>
         <Text style={styles.meta}>No workouts logged yet.</Text>
@@ -44,14 +73,28 @@ export default function HistoryScreen() {
 
   return (
     <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.container}>
-      {workouts.map((w, index) => {
-        const exercises = new Set(w.sets.map((s) => s.exercise_id)).size;
+      {entries.map(({ workout, week, dayName }, index) => {
+        const exerciseCount = new Set(workout.sets.map((s) => s.exercise_id)).size;
         return (
-          <View key={w.id ?? `${w.date}-${index}`} style={styles.card}>
-            <Text style={styles.date}>{w.date}</Text>
-            <Text style={styles.detail}>
-              Day {w.day_index} · {exercises} exercises · {w.sets.length} sets
+          <View key={workout.id ?? `${workout.date}-${index}`} style={styles.card}>
+            <Text style={styles.date}>
+              {workout.date} · {week !== null ? `Week ${week}` : "Week ?"} · Day {workout.day_index}
+              {dayName ? `: ${dayName}` : ""}
             </Text>
+            <Text style={styles.meta}>
+              {exerciseCount} exercises · {workout.sets.length} sets
+            </Text>
+
+            {setsByExercise(workout.sets).map((group) => (
+              <View key={group.exerciseId} style={styles.exercise}>
+                <Text style={styles.exerciseName}>{nameOf(names, group.exerciseId)}</Text>
+                {group.sets.map((s) => (
+                  <Text key={s.set_no} style={styles.setLine}>
+                    Set {s.set_no}: {s.reps} reps · {s.weight_kg} kg · RPE {s.rpe}
+                  </Text>
+                ))}
+              </View>
+            ))}
           </View>
         );
       })}
@@ -60,10 +103,12 @@ export default function HistoryScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { padding: 20, paddingBottom: 40, gap: 10 },
+  container: { padding: 20, paddingBottom: 40, gap: 12 },
   center: { flex: 1, alignItems: "center", justifyContent: "center", padding: 20 },
-  meta: { color: "#666", fontSize: 15 },
-  card: { borderWidth: 1, borderColor: "#ddd", borderRadius: 10, padding: 12, gap: 2 },
-  date: { fontWeight: "700", fontSize: 16 },
-  detail: { color: "#333" },
+  meta: { color: "#666", fontSize: 13 },
+  card: { borderWidth: 1, borderColor: "#ddd", borderRadius: 12, padding: 14, gap: 6, backgroundColor: "#fff" },
+  date: { fontWeight: "700", fontSize: 15 },
+  exercise: { gap: 2, borderTopWidth: 1, borderTopColor: "#eee", paddingTop: 8, marginTop: 4 },
+  exerciseName: { fontWeight: "600" },
+  setLine: { color: "#333", fontSize: 14 },
 });

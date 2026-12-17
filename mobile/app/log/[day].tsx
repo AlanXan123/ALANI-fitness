@@ -3,7 +3,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 
-import { logWorkout, type Day, type LoggedSet, type Program } from "../../src/api";
+import { listWorkouts, logWorkout, type Day, type LoggedSet, type Program } from "../../src/api";
 import { errorMessage, loadWeeks } from "../../src/data";
 import { todayIso } from "../../src/format";
 import { PrimaryButton, StatusView } from "../../src/ui";
@@ -22,6 +22,32 @@ function prefill(day: Day): Record<string, SetRow[]> {
     }));
   }
   return rows;
+}
+
+// Rows from the newest save for this week and day. Exercises with nothing saved keep the plan values.
+async function rowsFromLastSave(
+  program: Program,
+  day: Day,
+): Promise<{ rows: Record<string, SetRow[]>; savedDate: string | null }> {
+  const rows = prefill(day);
+  // The backend returns the newest workout first.
+  const saved = (await listWorkouts(program.user_id)).find(
+    (w) => w.program_id === program.id && w.day_index === day.day_index,
+  );
+  if (!saved) return { rows, savedDate: null };
+  for (const ex of day.exercises) {
+    const sets = saved.sets
+      .filter((s) => s.exercise_id === ex.exercise_id)
+      .sort((a, b) => a.set_no - b.set_no);
+    if (sets.length > 0) {
+      rows[ex.exercise_id] = sets.map((s) => ({
+        reps: String(s.reps),
+        weight: String(s.weight_kg),
+        rpe: String(s.rpe),
+      }));
+    }
+  }
+  return { rows, savedDate: saved.date };
 }
 
 // Returns the checked sets, or an error message for the first bad value.
@@ -66,6 +92,7 @@ export default function LogDayScreen() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [savedDate, setSavedDate] = useState<string | null>(null);
 
   const day = program?.days.find((d) => String(d.day_index) === dayParam) ?? null;
 
@@ -77,8 +104,10 @@ export default function LogDayScreen() {
       const current = weeks.find((w) => String(w.id) === programIdParam) ?? weeks[weeks.length - 1];
       const planned = current.days.find((d) => String(d.day_index) === dayParam);
       if (!planned) throw new Error(`Day ${dayParam} is not in your program.`);
+      const { rows: startRows, savedDate: lastDate } = await rowsFromLastSave(current, planned);
       setProgram(current);
-      setRows(prefill(planned));
+      setRows(startRows);
+      setSavedDate(lastDate);
     } catch (e) {
       setLoadError(errorMessage(e, "Could not load this day."));
     } finally {
@@ -140,6 +169,11 @@ export default function LogDayScreen() {
         Day {day.day_index}: {day.name}
       </Text>
       <Text style={styles.meta}>Check the numbers and change anything that differs from what you did.</Text>
+      <Text style={styles.meta}>
+        {savedDate
+          ? `Showing your last save for this day (${savedDate}). Saving again adds a new entry to history.`
+          : "Nothing saved for this day yet: showing the plan."}
+      </Text>
 
       {day.exercises.map((ex) => (
         <View key={ex.exercise_id} style={styles.exercise}>
