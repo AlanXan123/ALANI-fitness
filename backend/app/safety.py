@@ -111,6 +111,14 @@ def check_profile(profile: dict) -> tuple[bool, str]:
     return True, ""
 
 
+@lru_cache(maxsize=None)
+def _keyword_res(injury: str) -> tuple:
+    # Each keyword is a regex. It must start on a word boundary and end on one, so "jump\w*"
+    # matches "Jump" and "Jumping" but not "Bodyjump". "(\w+ )*" lets words sit in between.
+    return tuple(re.compile(r"(?<!\w)(?:" + k + r")(?!\w)")
+                 for k in contraindications()[injury]["keywords"])
+
+
 def is_contraindicated(exercise: dict, injuries: list[str]) -> bool:
     rules = contraindications()
     name = exercise["name"].lower()
@@ -120,7 +128,7 @@ def is_contraindicated(exercise: dict, injuries: list[str]) -> bool:
             continue
         if any(m in rule["muscles"] for m in exercise.get("primaryMuscles", [])):
             return True
-        if any(k in name for k in rule["keywords"]):
+        if any(r.search(name) for r in _keyword_res(injury)):
             return True
         if exercise.get("category") in rule["categories"]:
             return True

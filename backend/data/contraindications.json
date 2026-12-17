@@ -1,23 +1,22 @@
 {
-  "_note": "Hand-made by the ALANI team, NOT medical advice. An exercise is excluded for an injury if its primary muscle is listed in 'muscles', or its name contains one of 'keywords' (case-insensitive), or its category is in 'categories'. Conservative on purpose: when unsure, we exclude. Must be reviewed by a team member before the defense (see DECISIONS.md).",
+  "_note": "Hand-made by the ALANI team, NOT medical advice. An exercise is excluded for an injury if its primary muscle is listed in 'muscles', or its name matches one of 'keywords' (case-insensitive regex, whole words: each keyword must start and end on a word boundary; write \\w* for word endings like 'jump\\w*', and (\\w+ )* for words in between like 'front (\\w+ )*squat\\w*'), or its category is in 'categories'. Conservative on purpose: when unsure, we exclude. Must be reviewed by a team member before the defense (see DECISIONS.md).",
   "shoulder": {
     "muscles": [
       "shoulders"
     ],
     "keywords": [
-      "overhead",
-      "military",
-      "behind the neck",
-      "behind-the-neck",
-      "snatch",
-      "jerk",
-      "handstand",
-      "arnold",
-      "push press",
-      "dip",
-      "bent press",
-      "guillotine",
-      "upright"
+      "overhead\\w*",
+      "military\\w*",
+      "behind[ -]the[ -]neck\\w*",
+      "snatch\\w*",
+      "jerk\\w*",
+      "handstand\\w*",
+      "arnold\\w*",
+      "push[ -]press\\w*",
+      "dip\\w*",
+      "bent[ -]press\\w*",
+      "guillotine\\w*",
+      "upright\\w*"
     ],
     "categories": [
       "olympic weightlifting"
@@ -26,18 +25,17 @@
   "knee": {
     "muscles": [],
     "keywords": [
-      "jump",
-      "lunge",
-      "pistol",
-      "sissy",
-      "split squat",
-      "leg extension",
-      "hop",
-      "bound",
-      "step-up",
-      "step up",
-      "full squat",
-      "jefferson"
+      "jump\\w*",
+      "lunge\\w*",
+      "pistol\\w*",
+      "sissy\\w*",
+      "split[ -]squat\\w*",
+      "leg[ -]extension\\w*",
+      "hop\\w*",
+      "bound\\w*",
+      "step[ -]?up\\w*",
+      "full (\\w+ )*squat\\w*",
+      "jefferson\\w*"
     ],
     "categories": [
       "plyometrics",
@@ -49,22 +47,21 @@
       "lower back"
     ],
     "keywords": [
-      "deadlift",
-      "good morning",
-      "hyperextension",
-      "clean",
-      "snatch",
-      "bent over",
-      "bent-over",
-      "t-bar",
-      "back squat",
-      "barbell squat",
-      "front squat",
-      "jefferson",
-      "superman",
-      "atlas",
-      "keg",
-      "yoke"
+      "deadlift\\w*",
+      "good[ -]morning\\w*",
+      "hyperextension\\w*",
+      "clean\\w*",
+      "snatch\\w*",
+      "bent[ -]over\\w*",
+      "t-bar\\w*",
+      "back (\\w+ )*squat\\w*",
+      "barbell (\\w+ )*squat\\w*",
+      "front (\\w+ )*squat\\w*",
+      "jefferson\\w*",
+      "superman\\w*",
+      "atlas\\w*",
+      "keg\\w*",
+      "yoke\\w*"
     ],
     "categories": [
       "olympic weightlifting",
@@ -76,15 +73,13 @@
       "forearms"
     ],
     "keywords": [
-      "wrist",
-      "push-up",
-      "pushup",
-      "push up",
-      "handstand",
-      "front squat",
-      "clean",
-      "plank",
-      "dip"
+      "wrist\\w*",
+      "push[ -]?up\\w*",
+      "handstand\\w*",
+      "front (\\w+ )*squat\\w*",
+      "clean\\w*",
+      "plank\\w*",
+      "dip\\w*"
     ],
     "categories": [
       "olympic weightlifting"
@@ -93,15 +88,13 @@
   "elbow": {
     "muscles": [],
     "keywords": [
-      "skull",
-      "french press",
-      "close-grip",
-      "close grip",
-      "dip",
-      "lying triceps",
-      "triceps extension",
-      "tricep extension",
-      "preacher"
+      "skull\\w*",
+      "french[ -]press\\w*",
+      "close[ -]grip\\w*",
+      "dip\\w*",
+      "lying[ -]triceps\\w*",
+      "triceps?[ -]extension\\w*",
+      "preacher\\w*"
     ],
     "categories": []
   },
@@ -111,12 +104,12 @@
       "abductors"
     ],
     "keywords": [
-      "sumo",
-      "lunge",
-      "split squat",
-      "pistol",
-      "full squat",
-      "fire hydrant"
+      "sumo\\w*",
+      "lunge\\w*",
+      "split[ -]squat\\w*",
+      "pistol\\w*",
+      "full (\\w+ )*squat\\w*",
+      "fire[ -]hydrant\\w*"
     ],
     "categories": [
       "plyometrics"
@@ -127,15 +120,14 @@
       "calves"
     ],
     "keywords": [
-      "jump",
-      "hop",
-      "skip",
-      "box",
-      "calf raise",
-      "sprint",
-      "bound",
-      "step-up",
-      "step up"
+      "jump\\w*",
+      "hop\\w*",
+      "skip\\w*",
+      "box\\w*",
+      "calf[ -]raise\\w*",
+      "sprint\\w*",
+      "bound\\w*",
+      "step[ -]?up\\w*"
     ],
     "categories": [
       "plyometrics"
