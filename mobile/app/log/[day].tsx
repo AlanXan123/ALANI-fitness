@@ -1,0 +1,185 @@
+// Log one day of the program. Each set row is prefilled from the plan; the user edits and submits.
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useCallback, useEffect, useState } from "react";
+import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+
+import { logWorkout, type Day, type LoggedSet, type Program } from "../../src/api";
+import { errorMessage, loadCurrentProgram } from "../../src/data";
+import { todayIso } from "../../src/format";
+import { PrimaryButton, StatusView } from "../../src/ui";
+
+// One row in the form. Text values, because TextInput gives strings.
+type SetRow = { reps: string; weight: string; rpe: string };
+
+// Build the starting rows from the plan: one row per planned set.
+function prefill(day: Day): Record<string, SetRow[]> {
+  const rows: Record<string, SetRow[]> = {};
+  for (const ex of day.exercises) {
+    rows[ex.exercise_id] = Array.from({ length: ex.sets }, () => ({
+      reps: String(ex.reps_min),
+      weight: ex.weight_kg !== null ? String(ex.weight_kg) : "0",
+      rpe: String(ex.target_rpe),
+    }));
+  }
+  return rows;
+}
+
+// Returns the checked sets, or an error message for the first bad value.
+function toLoggedSets(day: Day, rows: Record<string, SetRow[]>): LoggedSet[] | string {
+  const sets: LoggedSet[] = [];
+  for (const ex of day.exercises) {
+    (rows[ex.exercise_id] ?? []).forEach((row, index) => {
+      sets.push({
+        exercise_id: ex.exercise_id,
+        set_no: index + 1,
+        reps: Number(row.reps),
+        weight_kg: Number(row.weight),
+        rpe: Number(row.rpe),
+      });
+    });
+  }
+  for (const s of sets) {
+    if (!Number.isInteger(s.reps) || s.reps < 0) return "Reps must be a whole number, 0 or more.";
+    if (!Number.isFinite(s.weight_kg) || s.weight_kg < 0) return "Weight must be a number, 0 or more.";
+    if (!Number.isFinite(s.rpe) || s.rpe < 1 || s.rpe > 10) return "RPE must be a number from 1 to 10.";
+  }
+  return sets;
+}
+
+function SetField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
+  return (
+    <View style={styles.field}>
+      <Text style={styles.fieldLabel}>{label}</Text>
+      <TextInput style={styles.input} keyboardType="decimal-pad" value={value} onChangeText={onChange} />
+    </View>
+  );
+}
+
+export default function LogDayScreen() {
+  const { day: dayParam } = useLocalSearchParams<{ day: string }>();
+  const router = useRouter();
+
+  const [program, setProgram] = useState<Program | null>(null);
+  const [rows, setRows] = useState<Record<string, SetRow[]>>({});
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+
+  const day = program?.days.find((d) => String(d.day_index) === dayParam) ?? null;
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setLoadError(null);
+    try {
+      const current = await loadCurrentProgram();
+      const planned = current.days.find((d) => String(d.day_index) === dayParam);
+      if (!planned) throw new Error(`Day ${dayParam} is not in your program.`);
+      setProgram(current);
+      setRows(prefill(planned));
+    } catch (e) {
+      setLoadError(errorMessage(e, "Could not load this day."));
+    } finally {
+      setLoading(false);
+    }
+  }, [dayParam]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  function updateRow(exerciseId: string, index: number, field: keyof SetRow, value: string) {
+    setRows((prev) => ({
+      ...prev,
+      [exerciseId]: prev[exerciseId].map((row, i) => (i === index ? { ...row, [field]: value } : row)),
+    }));
+  }
+
+  async function onSave() {
+    if (program === null || day === null) return;
+    setSaveError(null);
+    const sets = toLoggedSets(day, rows);
+    if (typeof sets === "string") {
+      setSaveError(sets);
+      return;
+    }
+    setSaving(true);
+    try {
+      await logWorkout({
+        user_id: program.user_id,
+        program_id: program.id,
+        day_index: day.day_index,
+        date: todayIso(),
+        sets,
+      });
+      router.back();
+    } catch (e) {
+      // The backend's 400 message says why the log does not match the program.
+      setSaveError(errorMessage(e, "Could not save the workout."));
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  if (loading || loadError !== null || day === null) {
+    return (
+      <StatusView
+        loading={loading}
+        error={loadError ?? (day === null ? "Day not found." : null)}
+        onRetry={load}
+        loadingText="Loading the day..."
+      />
+    );
+  }
+
+  return (
+    <ScrollView contentContainerStyle={styles.container}>
+      <Text style={styles.title}>
+        Day {day.day_index}: {day.name}
+      </Text>
+      <Text style={styles.meta}>Check the numbers and change anything that differs from what you did.</Text>
+
+      {day.exercises.map((ex) => (
+        <View key={ex.exercise_id} style={styles.exercise}>
+          <Text style={styles.exerciseName}>{ex.name}</Text>
+          <Text style={styles.meta}>Plan: {ex.sets} x {ex.reps_min}-{ex.reps_max} reps, rest {ex.rest_sec}s</Text>
+          {(rows[ex.exercise_id] ?? []).map((row, index) => (
+            <View key={index} style={styles.setRow}>
+              <Text style={styles.setNumber}>Set {index + 1}</Text>
+              <SetField label="Reps" value={row.reps} onChange={(v) => updateRow(ex.exercise_id, index, "reps", v)} />
+              <SetField label="kg" value={row.weight} onChange={(v) => updateRow(ex.exercise_id, index, "weight", v)} />
+              <SetField label="RPE" value={row.rpe} onChange={(v) => updateRow(ex.exercise_id, index, "rpe", v)} />
+            </View>
+          ))}
+        </View>
+      ))}
+
+      {saveError !== null && (
+        <View style={styles.errorBox}>
+          <Text style={styles.errorText}>{saveError}</Text>
+        </View>
+      )}
+
+      <PrimaryButton
+        label={saving ? "Saving..." : "Save workout"}
+        onPress={onSave}
+        disabled={saving}
+      />
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { padding: 20, paddingBottom: 40, gap: 14 },
+  title: { fontSize: 20, fontWeight: "700" },
+  meta: { color: "#666", fontSize: 13 },
+  exercise: { gap: 8, borderWidth: 1, borderColor: "#ddd", borderRadius: 10, padding: 12 },
+  exerciseName: { fontWeight: "600", fontSize: 16 },
+  setRow: { flexDirection: "row", alignItems: "flex-end", gap: 8 },
+  setNumber: { width: 48, fontWeight: "500", paddingBottom: 10 },
+  field: { flex: 1, gap: 2 },
+  fieldLabel: { fontSize: 12, color: "#666" },
+  input: { borderWidth: 1, borderColor: "#999", borderRadius: 8, padding: 8, fontSize: 16 },
+  errorBox: { backgroundColor: "#fdecea", borderRadius: 8, padding: 12 },
+  errorText: { color: "#8a1c1c" },
+});
