@@ -133,7 +133,7 @@ export default function LogDayScreen() {
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.container}>
       <Text style={styles.title}>
         Day {day.day_index}: {day.name}
       </Text>

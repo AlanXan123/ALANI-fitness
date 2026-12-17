@@ -70,7 +70,12 @@ def current_program(user_id: int) -> dict:
     program = db.get_current_program(user_id)
     if program is None:
         raise HTTPException(404, "no program yet: call /programs/generate first")
-    return program
+    return _public_program(program)
+
+
+def _public_program(program: dict) -> dict:
+    """Remove storage-only fields (not in docs/contract.md) before returning a program."""
+    return {k: v for k, v in program.items() if k != "adapted_from_program_id"}
 
 
 # ---------------------------------------------------------------------------
@@ -111,10 +116,19 @@ def adapt(user_id: int) -> dict:
     program = db.get_current_program(user_id)
     if program is None:
         raise HTTPException(404, "no program yet")
-    new_program, changes = build_adapted_program(program, db.list_workouts(user_id), profile)
+    workouts = db.list_workouts(user_id)
+    # A week that came from adaptation may only be adapted again after a workout was logged for it.
+    # Otherwise the same logs would be applied again and again (weights drop by 10% per press).
+    if program.get("adapted_from_program_id") is not None and not any(
+        w["program_id"] == program["id"] for w in workouts
+    ):
+        raise HTTPException(409, "This week was already adapted. Log a workout for it before adapting again.")
+    new_program, changes = build_adapted_program(program, workouts, profile)
     if new_program["week_number"] > program["week_number"]:
-        new_program = db.save_program(user_id, new_program["week_number"], new_program)
-    return {"program": new_program, "changes": changes}
+        new_program = db.save_program(
+            user_id, new_program["week_number"], {**new_program, "adapted_from_program_id": program["id"]}
+        )
+    return {"program": _public_program(new_program), "changes": changes}
 
 
 @app.post("/coach/chat", response_model=CoachResponse)

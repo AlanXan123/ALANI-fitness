@@ -43,7 +43,7 @@ export default function HistoryScreen() {
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.container}>
       {workouts.map((w, index) => {
         const exercises = new Set(w.sets.map((s) => s.exercise_id)).size;
         return (

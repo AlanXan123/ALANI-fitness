@@ -84,7 +84,7 @@ export default function OnboardingScreen() {
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
       <View style={styles.disclaimer}>
         <Text style={styles.disclaimerText}>{DISCLAIMER}</Text>
       </View>

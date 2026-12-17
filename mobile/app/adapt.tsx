@@ -32,7 +32,7 @@ export default function AdaptScreen() {
 
   if (result === null) {
     return (
-      <ScrollView contentContainerStyle={styles.container}>
+      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.container}>
         <Text style={styles.meta}>
           ALANI reads your logged workouts and builds next week. Weight changes are capped at 10% per week.
         </Text>
@@ -49,7 +49,7 @@ export default function AdaptScreen() {
   const { program, changes } = result;
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.container}>
       <Text style={styles.title}>Changes</Text>
       {changes.length === 0 ? (
         <Text style={styles.meta}>No changes. Keep the same exercises and weights.</Text>

@@ -236,3 +236,29 @@ def test_red_flag_stops_before_model_and_preserves_saved_week(client, monkeypatc
     assert result.json()["program"]["week_number"] == 1
     assert "doctor" in result.json()["changes"][0]["reason"].lower()
     assert db.get_current_program(user_id) == saved
+
+
+def test_second_adapt_without_new_workout_is_refused(client, profile):
+    user_id = client.post("/users", json=profile).json()["user_id"]
+    saved = db.save_program(user_id, 1, program(exercise(), user_id=user_id))
+    assert client.post("/workouts", json=workout(user_id=user_id, program_id=saved["id"])).status_code == 200
+
+    first = client.post(f"/users/{user_id}/programs/adapt")
+    assert first.status_code == 200
+    assert first.json()["program"]["week_number"] == 2
+
+    second = client.post(f"/users/{user_id}/programs/adapt")
+    assert second.status_code == 409
+    assert client.get(f"/users/{user_id}/programs/current").json()["week_number"] == 2
+
+
+def test_adapt_again_after_logging_the_new_week(client, profile):
+    user_id = client.post("/users", json=profile).json()["user_id"]
+    saved = db.save_program(user_id, 1, program(exercise(), user_id=user_id))
+    assert client.post("/workouts", json=workout(user_id=user_id, program_id=saved["id"])).status_code == 200
+    week2 = client.post(f"/users/{user_id}/programs/adapt").json()["program"]
+
+    assert client.post("/workouts", json=workout(user_id=user_id, program_id=week2["id"])).status_code == 200
+    third = client.post(f"/users/{user_id}/programs/adapt")
+    assert third.status_code == 200
+    assert third.json()["program"]["week_number"] == 3

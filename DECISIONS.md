@@ -198,3 +198,15 @@ Decision: all listed exclusions are kept. Conservative rules (for example should
 by the deltoid rule) are accepted for now.
 Not medical advice: this list is hand-made and conservative. It is not a medical assessment and does
 not replace a doctor or physiotherapist. Open: K1 (Alan's review) is still missing.
+
+## 2026-12-17 — [agent error] Repeated "Adapt next week" saved a new week each time (found on the phone; fixed by the coding agent)
+What happened: on the phone, pressing "Adapt next week" several times created week 2, 3, 4, 5, 6
+from the same logs. Each press applied the decrease again, so a 9 kg exercise kept dropping by 10%.
+Found by the team in the app and checked in the database (`programs` table: weeks 2–6 for one user).
+Fix: a week created by adaptation is marked with `adapted_from_program_id` in the stored JSON. Adapt
+returns 409 while that week has no logged workout. Adapt works again once a workout is logged for it.
+The marker is removed from API responses, so the contract shapes did not change. The 409 is a new
+error status, listed in docs/contract.md. Tests: `test_second_adapt_without_new_workout_is_refused`,
+`test_adapt_again_after_logging_the_new_week`.
+Limitation: the Changes list is not stored, so it is shown only right after adapting. The adapt
+endpoint belongs to Alan's module; the fix was made at the team's request and needs Alan's review.

@@ -44,7 +44,7 @@ export default function ProgramScreen() {
   const badge = BADGE[program.generated_by];
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.container}>
       <View style={styles.header}>
         <Text style={styles.week}>Week {program.week_number}</Text>
         <View style={[styles.badge, { backgroundColor: badge.color }]}>
