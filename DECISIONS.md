@@ -173,3 +173,28 @@ A test marker in a model-written exercise tip reached the returned program. Chec
 exercise ID could not verify the advice. Python now creates the day titles and a short
 explanation, adds the disclaimer once and leaves optional tips empty. This reduces free-text
 personalization while keeping the API fields unchanged.
+
+## 2026-12-15 — [agent error] Injury keywords missed names with a word in between (Kamil)
+What happened: `is_contraindicated` matched plain keywords as substrings. So "Barbell Full Squat"
+passed lower_back and "Front Barbell Squat" passed wrist. The same substring rule also excluded
+"Standing Cable Wood Chop" for knee and ankle because "chop" contains "hop". Found by Kamil on the
+real dataset (backend/data/exercises.json).
+Fix: each keyword is now a whole-word regex in contraindications.json, for example `barbell (\w+ )*squat\w*`
+and `jump\w*`, so words can sit in between and plurals or -ing forms still match. Five exercises are now
+excluded that were not before (Barbell Full Squat, Barbell Hack Squat, Barbell Side Split Squat,
+Front Barbell Squat, Front Barbell Squat To A Bench). Standing Cable Wood Chop is no longer excluded
+for knee and ankle. Regression tests on the real dataset: backend/tests/test_contraindications.py.
+Lesson: as before, keyword rules must be checked against the real dataset output, and the before and
+after lists must be compared for every change.
+Open: K1 from Alan's review was not found in the repository, so it is not covered yet.
+
+## 2026-12-15 — Contraindication list reviewed, sign-off (Kamil)
+What I reviewed: the full list of excluded strength and powerlifting exercises for all seven injuries
+after the change above (shoulder 131, knee 25, lower_back 77, wrist 65, elbow 59, hip 25, ankle 28),
+with the reason for each exclusion (muscle, keyword or category).
+What I changed: the keyword matching (see the entry above). I did not remove or add any single
+exercise by hand; I kept every exclusion as printed.
+Decision: all listed exclusions are kept. Conservative rules (for example shoulder excludes face pulls
+by the deltoid rule) are accepted for now.
+Not medical advice: this list is hand-made and conservative. It is not a medical assessment and does
+not replace a doctor or physiotherapist. Open: K1 (Alan's review) is still missing.
