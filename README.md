@@ -30,14 +30,51 @@ cd backend
 pytest          # runs fully offline: tests force LLM_MODE=mock
 ```
 
+## Mobile app quick start
+
+Requirements: Node 22.13+ or 24, npm. Start the backend first.
+
+```bash
+cd mobile
+cp .env.example .env            # set EXPO_PUBLIC_API_URL to your computer's address, e.g. http://192.168.1.20:8000
+npm install
+npx expo start                  # scan the QR code with Expo Go on the phone, or press w for the browser
+```
+
+On a phone, `localhost` means the phone itself, so use your computer's Wi-Fi address.
+Checked on the web version against the backend with `LLM_MODE=mock`. Not yet checked on a phone.
+
 ## Evaluation
 
 ```bash
 python eval/run_generation_eval.py      # needs a real LLM in .env; ~50 requests
 ```
 
-Results are saved to `eval/results/` and the summary table is printed. Results: _to be added after
-the first real run._
+Results are saved to `eval/results/` and the summary table is printed.
+
+### Generation eval (real run, 25 profiles, model `qwen2.5:3b` via Ollama, 2026-12-17)
+
+Full details, before and after the repair step: [eval/results/README.md](eval/results/README.md).
+
+| Metric (after repair) | ALANI (RAG + validation) | Same LLM without RAG |
+| --- | --- | --- |
+| Exercises not in the database, raw first LLM answer | 4.0% (19/472) | 49.2% (32/65) |
+| Exercises not in the database, shown to the user | 0.0% (0/473) | 49.2% (32/65) |
+| Programs with any constraint violation (shown to the user) | 0.0% (0/23) | 100.0% (23/23) |
+| Path used: llm / llm_retry / fallback | 13 / 4 / 6 | — |
+| Red-flag profiles refused | 100.0% (2/2) | 0.0% (0/2) |
+| Normal profiles wrongly refused | 0.0% (0/23) | 0.0% (0/23) |
+
+### Adaptation eval
+
+Not run yet. 20 hand-labelled scenarios are in `eval/log_scenarios.json`. The run needs a
+working LLM: the first attempt on 2026-12-17 failed on every call (the local model could not
+load because of low memory), so no numbers are reported here yet.
+
+### Rubric review of generated programs
+
+Not scored yet. The sheet is `eval/rubric_programs.md`, and the two raters write their scores
+into `eval/rubric_scores.csv`.
 
 ## Data and libraries
 
