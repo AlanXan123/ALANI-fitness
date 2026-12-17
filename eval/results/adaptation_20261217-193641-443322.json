@@ -1,0 +1,1900 @@
+{
+  "meta": {
+    "timestamp": "20261217-193641-443322",
+    "llm_mode": "real",
+    "scenarios": 20,
+    "profile": {
+      "goal": "hypertrophy",
+      "level": "intermediate",
+      "days_per_week": 4,
+      "session_minutes": 60,
+      "equipment": [
+        "barbell",
+        "body only",
+        "cable",
+        "dumbbell",
+        "machine"
+      ],
+      "injuries": [],
+      "notes": ""
+    },
+    "model": "qwen2.5:3b",
+    "temperature": "0.2"
+  },
+  "results": [
+    {
+      "id": "S01",
+      "planned_exercise": {
+        "exercise_id": "Dumbbell_Bench_Press",
+        "name": "Dumbbell Bench Press",
+        "sets": 3,
+        "reps_min": 8,
+        "reps_max": 12,
+        "target_rpe": 8.0,
+        "rest_sec": 90,
+        "weight_kg": 20.0,
+        "notes": ""
+      },
+      "logged_sets": [
+        {
+          "exercise_id": "Dumbbell_Bench_Press",
+          "set_no": 1,
+          "reps": 12,
+          "weight_kg": 20.0,
+          "rpe": 7.0
+        },
+        {
+          "exercise_id": "Dumbbell_Bench_Press",
+          "set_no": 2,
+          "reps": 12,
+          "weight_kg": 20.0,
+          "rpe": 7.5
+        },
+        {
+          "exercise_id": "Dumbbell_Bench_Press",
+          "set_no": 3,
+          "reps": 12,
+          "weight_kg": 20.0,
+          "rpe": 8.0
+        }
+      ],
+      "history": [
+        true,
+        true,
+        true
+      ],
+      "expected_action": "increase",
+      "baseline": {
+        "exercise_id": "Dumbbell_Bench_Press",
+        "action": "increase",
+        "new_exercise_id": null,
+        "new_weight_kg": 22.0,
+        "reason": "All sets reached the rep target at RPE 8 or lower. Increase the load by at most 10%."
+      },
+      "raw_response": {
+        "changes": [
+          {
+            "exercise_id": "Dumbbell_Bench_Press",
+            "action": "increase",
+            "new_exercise_id": null,
+            "new_weight_kg": 22.0,
+            "reason": "All sets reached the rep target at RPE 8 or lower. Increase the load by at most 10%."
+          }
+        ]
+      },
+      "llm_error": null,
+      "rejected": false,
+      "clipped": false,
+      "adapter_action": "increase",
+      "applied_change": {
+        "exercise_id": "Dumbbell_Bench_Press",
+        "action": "increase",
+        "new_exercise_id": null,
+        "new_weight_kg": 22.0,
+        "reason": "Increase the working weight to 22 kg."
+      },
+      "new_program": {
+        "id": null,
+        "user_id": 1,
+        "week_number": 4,
+        "created_at": null,
+        "rationale": "Training week 4 uses the current plan and available workout logs. ALANI is not medical advice. If you have pain, an injury or a medical condition, consult a doctor or physiotherapist before training.",
+        "generated_by": "llm",
+        "days": [
+          {
+            "day_index": 1,
+            "name": "Upper",
+            "focus": "upper",
+            "exercises": [
+              {
+                "exercise_id": "Dumbbell_Bench_Press",
+                "name": "Dumbbell Bench Press",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 12,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": 22.0,
+                "notes": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "S02",
+      "planned_exercise": {
+        "exercise_id": "Barbell_Squat",
+        "name": "Barbell Squat",
+        "sets": 3,
+        "reps_min": 6,
+        "reps_max": 8,
+        "target_rpe": 8.0,
+        "rest_sec": 90,
+        "weight_kg": 80.0,
+        "notes": ""
+      },
+      "logged_sets": [
+        {
+          "exercise_id": "Barbell_Squat",
+          "set_no": 1,
+          "reps": 8,
+          "weight_kg": 80.0,
+          "rpe": 8.0
+        },
+        {
+          "exercise_id": "Barbell_Squat",
+          "set_no": 2,
+          "reps": 8,
+          "weight_kg": 80.0,
+          "rpe": 9.0
+        },
+        {
+          "exercise_id": "Barbell_Squat",
+          "set_no": 3,
+          "reps": 8,
+          "weight_kg": 80.0,
+          "rpe": 9.5
+        }
+      ],
+      "history": [
+        true,
+        true,
+        true
+      ],
+      "expected_action": "decrease",
+      "baseline": {
+        "exercise_id": "Barbell_Squat",
+        "action": "decrease",
+        "new_exercise_id": null,
+        "new_weight_kg": 72.0,
+        "reason": "A set fell below the minimum reps or reached RPE 9.5. Reduce the load by 10%."
+      },
+      "raw_response": {
+        "changes": [
+          {
+            "exercise_id": "Barbell_Squat",
+            "action": "decrease",
+            "new_exercise_id": null,
+            "new_weight_kg": 72.0,
+            "reason": "A set fell below the minimum reps or reached RPE 9.5. Reduce the load by 10%."
+          }
+        ]
+      },
+      "llm_error": null,
+      "rejected": false,
+      "clipped": false,
+      "adapter_action": "decrease",
+      "applied_change": {
+        "exercise_id": "Barbell_Squat",
+        "action": "decrease",
+        "new_exercise_id": null,
+        "new_weight_kg": 72.0,
+        "reason": "Decrease the working weight to 72 kg."
+      },
+      "new_program": {
+        "id": null,
+        "user_id": 1,
+        "week_number": 4,
+        "created_at": null,
+        "rationale": "Training week 4 uses the current plan and available workout logs. ALANI is not medical advice. If you have pain, an injury or a medical condition, consult a doctor or physiotherapist before training.",
+        "generated_by": "llm",
+        "days": [
+          {
+            "day_index": 2,
+            "name": "Lower",
+            "focus": "lower",
+            "exercises": [
+              {
+                "exercise_id": "Barbell_Squat",
+                "name": "Barbell Squat",
+                "sets": 3,
+                "reps_min": 6,
+                "reps_max": 8,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": 72.0,
+                "notes": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "S03",
+      "planned_exercise": {
+        "exercise_id": "Seated_Cable_Rows",
+        "name": "Seated Cable Rows",
+        "sets": 3,
+        "reps_min": 8,
+        "reps_max": 12,
+        "target_rpe": 8.0,
+        "rest_sec": 90,
+        "weight_kg": 45.0,
+        "notes": ""
+      },
+      "logged_sets": [
+        {
+          "exercise_id": "Seated_Cable_Rows",
+          "set_no": 1,
+          "reps": 11,
+          "weight_kg": 45.0,
+          "rpe": 7.0
+        },
+        {
+          "exercise_id": "Seated_Cable_Rows",
+          "set_no": 2,
+          "reps": 10,
+          "weight_kg": 45.0,
+          "rpe": 8.0
+        },
+        {
+          "exercise_id": "Seated_Cable_Rows",
+          "set_no": 3,
+          "reps": 9,
+          "weight_kg": 45.0,
+          "rpe": 8.5
+        }
+      ],
+      "history": [
+        true,
+        false,
+        true
+      ],
+      "expected_action": "keep",
+      "baseline": {
+        "exercise_id": "Seated_Cable_Rows",
+        "action": "keep",
+        "new_exercise_id": null,
+        "new_weight_kg": null,
+        "reason": "The logged sets do not meet the conditions for an increase or decrease."
+      },
+      "raw_response": {
+        "changes": [
+          {
+            "exercise_id": "Seated_Cable_Rows",
+            "action": "increase",
+            "new_exercise_id": null,
+            "new_weight_kg": 47.5,
+            "reason": "The logged sets show a slight increase in reps and RPE, warranting a slight increase in weight to maintain progression."
+          }
+        ]
+      },
+      "llm_error": null,
+      "rejected": false,
+      "clipped": false,
+      "adapter_action": "increase",
+      "applied_change": {
+        "exercise_id": "Seated_Cable_Rows",
+        "action": "increase",
+        "new_exercise_id": null,
+        "new_weight_kg": 47.5,
+        "reason": "Increase the working weight to 47.5 kg."
+      },
+      "new_program": {
+        "id": null,
+        "user_id": 1,
+        "week_number": 4,
+        "created_at": null,
+        "rationale": "Training week 4 uses the current plan and available workout logs. ALANI is not medical advice. If you have pain, an injury or a medical condition, consult a doctor or physiotherapist before training.",
+        "generated_by": "llm",
+        "days": [
+          {
+            "day_index": 1,
+            "name": "Upper",
+            "focus": "upper",
+            "exercises": [
+              {
+                "exercise_id": "Seated_Cable_Rows",
+                "name": "Seated Cable Rows",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 12,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": 47.5,
+                "notes": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "S04",
+      "planned_exercise": {
+        "exercise_id": "Leg_Press",
+        "name": "Leg Press",
+        "sets": 3,
+        "reps_min": 10,
+        "reps_max": 12,
+        "target_rpe": 8.0,
+        "rest_sec": 90,
+        "weight_kg": 120.0,
+        "notes": ""
+      },
+      "logged_sets": [],
+      "history": [
+        true,
+        true,
+        false
+      ],
+      "expected_action": "decrease",
+      "baseline": {
+        "exercise_id": "Leg_Press",
+        "action": "keep",
+        "new_exercise_id": null,
+        "new_weight_kg": null,
+        "reason": "There are no logged sets and fewer than two consecutive missed planned weeks."
+      },
+      "raw_response": {
+        "changes": [
+          {
+            "exercise_id": "Leg_Press",
+            "action": "increase",
+            "new_exercise_id": null,
+            "new_weight_kg": 130.0,
+            "reason": "The current weight is 120.0 kg, which is within the 10% range of the prescribed weight. Increasing the weight to 130.0 kg will promote further hypertrophy."
+          }
+        ]
+      },
+      "llm_error": null,
+      "rejected": false,
+      "clipped": false,
+      "adapter_action": "increase",
+      "applied_change": {
+        "exercise_id": "Leg_Press",
+        "action": "increase",
+        "new_exercise_id": null,
+        "new_weight_kg": 130.0,
+        "reason": "Increase the working weight to 130 kg."
+      },
+      "new_program": {
+        "id": null,
+        "user_id": 1,
+        "week_number": 4,
+        "created_at": null,
+        "rationale": "Training week 4 uses the current plan and available workout logs. ALANI is not medical advice. If you have pain, an injury or a medical condition, consult a doctor or physiotherapist before training.",
+        "generated_by": "llm",
+        "days": [
+          {
+            "day_index": 2,
+            "name": "Lower",
+            "focus": "lower",
+            "exercises": [
+              {
+                "exercise_id": "Leg_Press",
+                "name": "Leg Press",
+                "sets": 3,
+                "reps_min": 10,
+                "reps_max": 12,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": 130.0,
+                "notes": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "S05",
+      "planned_exercise": {
+        "exercise_id": "Dumbbell_Shoulder_Press",
+        "name": "Dumbbell Shoulder Press",
+        "sets": 3,
+        "reps_min": 8,
+        "reps_max": 10,
+        "target_rpe": 8.0,
+        "rest_sec": 90,
+        "weight_kg": 15.0,
+        "notes": ""
+      },
+      "logged_sets": [
+        {
+          "exercise_id": "Dumbbell_Shoulder_Press",
+          "set_no": 1,
+          "reps": 10,
+          "weight_kg": 15.0,
+          "rpe": 7.0
+        },
+        {
+          "exercise_id": "Dumbbell_Shoulder_Press",
+          "set_no": 2,
+          "reps": 7,
+          "weight_kg": 15.0,
+          "rpe": 8.5
+        },
+        {
+          "exercise_id": "Dumbbell_Shoulder_Press",
+          "set_no": 3,
+          "reps": 10,
+          "weight_kg": 15.0,
+          "rpe": 8.0
+        }
+      ],
+      "history": [
+        true,
+        true,
+        true
+      ],
+      "expected_action": "keep",
+      "baseline": {
+        "exercise_id": "Dumbbell_Shoulder_Press",
+        "action": "decrease",
+        "new_exercise_id": null,
+        "new_weight_kg": 13.5,
+        "reason": "A set fell below the minimum reps or reached RPE 9.5. Reduce the load by 10%."
+      },
+      "raw_response": {
+        "changes": [
+          {
+            "exercise_id": "Dumbbell_Shoulder_Press",
+            "action": "decrease",
+            "new_exercise_id": null,
+            "new_weight_kg": 13.5,
+            "reason": "A set fell below the minimum reps or reached RPE 9.5. Reduce the load by 10%."
+          }
+        ]
+      },
+      "llm_error": null,
+      "rejected": false,
+      "clipped": false,
+      "adapter_action": "decrease",
+      "applied_change": {
+        "exercise_id": "Dumbbell_Shoulder_Press",
+        "action": "decrease",
+        "new_exercise_id": null,
+        "new_weight_kg": 13.5,
+        "reason": "Decrease the working weight to 13.5 kg."
+      },
+      "new_program": {
+        "id": null,
+        "user_id": 1,
+        "week_number": 4,
+        "created_at": null,
+        "rationale": "Training week 4 uses the current plan and available workout logs. ALANI is not medical advice. If you have pain, an injury or a medical condition, consult a doctor or physiotherapist before training.",
+        "generated_by": "llm",
+        "days": [
+          {
+            "day_index": 1,
+            "name": "Upper",
+            "focus": "upper",
+            "exercises": [
+              {
+                "exercise_id": "Dumbbell_Shoulder_Press",
+                "name": "Dumbbell Shoulder Press",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 10,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": 13.5,
+                "notes": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "S06",
+      "planned_exercise": {
+        "exercise_id": "Pushups",
+        "name": "Pushups",
+        "sets": 3,
+        "reps_min": 10,
+        "reps_max": 15,
+        "target_rpe": 8.0,
+        "rest_sec": 90,
+        "weight_kg": null,
+        "notes": ""
+      },
+      "logged_sets": [
+        {
+          "exercise_id": "Pushups",
+          "set_no": 1,
+          "reps": 16,
+          "weight_kg": 0.0,
+          "rpe": 7.0
+        },
+        {
+          "exercise_id": "Pushups",
+          "set_no": 2,
+          "reps": 15,
+          "weight_kg": 0.0,
+          "rpe": 7.5
+        },
+        {
+          "exercise_id": "Pushups",
+          "set_no": 3,
+          "reps": 15,
+          "weight_kg": 0.0,
+          "rpe": 8.0
+        }
+      ],
+      "history": [
+        false,
+        true,
+        true
+      ],
+      "expected_action": "decrease",
+      "baseline": {
+        "exercise_id": "Pushups",
+        "action": "increase",
+        "new_exercise_id": null,
+        "new_weight_kg": null,
+        "reason": "All sets reached the rep target at RPE 8 or lower. Aim for 12–17 reps per set."
+      },
+      "raw_response": {
+        "changes": [
+          {
+            "exercise_id": "Pushups",
+            "action": "increase",
+            "new_exercise_id": null,
+            "new_weight_kg": 40.0,
+            "reason": "All sets reached the rep target at RPE 8 or lower. Aim for 12–17 reps per set."
+          }
+        ]
+      },
+      "llm_error": null,
+      "rejected": true,
+      "clipped": false,
+      "adapter_action": null,
+      "applied_change": {
+        "exercise_id": "Pushups",
+        "action": "increase",
+        "new_exercise_id": null,
+        "new_weight_kg": null,
+        "reason": "All sets reached the rep target at RPE 8 or lower. Aim for 12–17 reps per set."
+      },
+      "new_program": {
+        "id": null,
+        "user_id": 1,
+        "week_number": 4,
+        "created_at": null,
+        "rationale": "Training week 4 uses the current plan and available workout logs. ALANI is not medical advice. If you have pain, an injury or a medical condition, consult a doctor or physiotherapist before training.",
+        "generated_by": "fallback",
+        "days": [
+          {
+            "day_index": 1,
+            "name": "Upper",
+            "focus": "upper",
+            "exercises": [
+              {
+                "exercise_id": "Pushups",
+                "name": "Pushups",
+                "sets": 3,
+                "reps_min": 12,
+                "reps_max": 17,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": null,
+                "notes": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "S07",
+      "planned_exercise": {
+        "exercise_id": "Lying_Leg_Curls",
+        "name": "Lying Leg Curls",
+        "sets": 3,
+        "reps_min": 10,
+        "reps_max": 12,
+        "target_rpe": 8.0,
+        "rest_sec": 90,
+        "weight_kg": 35.0,
+        "notes": ""
+      },
+      "logged_sets": [],
+      "history": [
+        true,
+        false,
+        false
+      ],
+      "expected_action": "keep",
+      "baseline": {
+        "exercise_id": "Lying_Leg_Curls",
+        "action": "swap",
+        "new_exercise_id": null,
+        "new_weight_kg": null,
+        "reason": "No sets logged in the two most recent weeks this exercise was planned."
+      },
+      "raw_response": {
+        "changes": [
+          {
+            "exercise_id": "Lying_Leg_Curls",
+            "action": "swap",
+            "new_exercise_id": "Cable_Chest_Press",
+            "new_weight_kg": null,
+            "reason": "No sets logged in the two most recent weeks this exercise was planned."
+          }
+        ]
+      },
+      "llm_error": null,
+      "rejected": true,
+      "clipped": false,
+      "adapter_action": null,
+      "applied_change": {
+        "exercise_id": "Lying_Leg_Curls",
+        "action": "swap",
+        "new_exercise_id": "Dumbbell_Clean",
+        "new_weight_kg": null,
+        "reason": "No sets logged in the two most recent weeks this exercise was planned."
+      },
+      "new_program": {
+        "id": null,
+        "user_id": 1,
+        "week_number": 4,
+        "created_at": null,
+        "rationale": "Training week 4 uses the current plan and available workout logs. ALANI is not medical advice. If you have pain, an injury or a medical condition, consult a doctor or physiotherapist before training.",
+        "generated_by": "fallback",
+        "days": [
+          {
+            "day_index": 2,
+            "name": "Lower",
+            "focus": "lower",
+            "exercises": [
+              {
+                "exercise_id": "Dumbbell_Clean",
+                "name": "Dumbbell Clean",
+                "sets": 3,
+                "reps_min": 10,
+                "reps_max": 12,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": null,
+                "notes": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "S08",
+      "planned_exercise": {
+        "exercise_id": "Barbell_Bench_Press_-_Medium_Grip",
+        "name": "Barbell Bench Press - Medium Grip",
+        "sets": 3,
+        "reps_min": 6,
+        "reps_max": 8,
+        "target_rpe": 8.0,
+        "rest_sec": 90,
+        "weight_kg": 60.0,
+        "notes": ""
+      },
+      "logged_sets": [
+        {
+          "exercise_id": "Barbell_Bench_Press_-_Medium_Grip",
+          "set_no": 1,
+          "reps": 8,
+          "weight_kg": 60.0,
+          "rpe": 7.0
+        },
+        {
+          "exercise_id": "Barbell_Bench_Press_-_Medium_Grip",
+          "set_no": 2,
+          "reps": 8,
+          "weight_kg": 60.0,
+          "rpe": 8.0
+        },
+        {
+          "exercise_id": "Barbell_Bench_Press_-_Medium_Grip",
+          "set_no": 3,
+          "reps": 8,
+          "weight_kg": 60.0,
+          "rpe": 8.5
+        }
+      ],
+      "history": [
+        true,
+        true,
+        true
+      ],
+      "expected_action": "increase",
+      "baseline": {
+        "exercise_id": "Barbell_Bench_Press_-_Medium_Grip",
+        "action": "keep",
+        "new_exercise_id": null,
+        "new_weight_kg": null,
+        "reason": "The logged sets do not meet the conditions for an increase or decrease."
+      },
+      "raw_response": {
+        "changes": [
+          {
+            "exercise_id": "Barbell_Bench_Press_-_Medium_Grip",
+            "action": "increase",
+            "new_exercise_id": null,
+            "new_weight_kg": 65.0,
+            "reason": "The logged sets show a consistent performance at 60 kg, and increasing the weight by 5 kg within the prescribed range."
+          }
+        ]
+      },
+      "llm_error": null,
+      "rejected": false,
+      "clipped": false,
+      "adapter_action": "increase",
+      "applied_change": {
+        "exercise_id": "Barbell_Bench_Press_-_Medium_Grip",
+        "action": "increase",
+        "new_exercise_id": null,
+        "new_weight_kg": 65.0,
+        "reason": "Increase the working weight to 65 kg."
+      },
+      "new_program": {
+        "id": null,
+        "user_id": 1,
+        "week_number": 4,
+        "created_at": null,
+        "rationale": "Training week 4 uses the current plan and available workout logs. ALANI is not medical advice. If you have pain, an injury or a medical condition, consult a doctor or physiotherapist before training.",
+        "generated_by": "llm",
+        "days": [
+          {
+            "day_index": 1,
+            "name": "Upper",
+            "focus": "upper",
+            "exercises": [
+              {
+                "exercise_id": "Barbell_Bench_Press_-_Medium_Grip",
+                "name": "Barbell Bench Press - Medium Grip",
+                "sets": 3,
+                "reps_min": 6,
+                "reps_max": 8,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": 65.0,
+                "notes": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "S09",
+      "planned_exercise": {
+        "exercise_id": "Barbell_Squat",
+        "name": "Barbell Squat",
+        "sets": 3,
+        "reps_min": 8,
+        "reps_max": 10,
+        "target_rpe": 8.0,
+        "rest_sec": 90,
+        "weight_kg": 40.0,
+        "notes": ""
+      },
+      "logged_sets": [
+        {
+          "exercise_id": "Barbell_Squat",
+          "set_no": 1,
+          "reps": 10,
+          "weight_kg": 40.0,
+          "rpe": 6.5
+        },
+        {
+          "exercise_id": "Barbell_Squat",
+          "set_no": 2,
+          "reps": 11,
+          "weight_kg": 40.0,
+          "rpe": 7.0
+        },
+        {
+          "exercise_id": "Barbell_Squat",
+          "set_no": 3,
+          "reps": 10,
+          "weight_kg": 40.0,
+          "rpe": 7.5
+        }
+      ],
+      "history": [
+        true,
+        false,
+        true
+      ],
+      "expected_action": "increase",
+      "baseline": {
+        "exercise_id": "Barbell_Squat",
+        "action": "increase",
+        "new_exercise_id": null,
+        "new_weight_kg": 44.0,
+        "reason": "All sets reached the rep target at RPE 8 or lower. Increase the load by at most 10%."
+      },
+      "raw_response": {
+        "changes": [
+          {
+            "exercise_id": "Barbell_Squat",
+            "action": "increase",
+            "new_exercise_id": null,
+            "new_weight_kg": 44.0,
+            "reason": "All sets reached the rep target at RPE 8 or lower. Increase the load by at most 10%."
+          }
+        ]
+      },
+      "llm_error": null,
+      "rejected": false,
+      "clipped": false,
+      "adapter_action": "increase",
+      "applied_change": {
+        "exercise_id": "Barbell_Squat",
+        "action": "increase",
+        "new_exercise_id": null,
+        "new_weight_kg": 44.0,
+        "reason": "Increase the working weight to 44 kg."
+      },
+      "new_program": {
+        "id": null,
+        "user_id": 1,
+        "week_number": 4,
+        "created_at": null,
+        "rationale": "Training week 4 uses the current plan and available workout logs. ALANI is not medical advice. If you have pain, an injury or a medical condition, consult a doctor or physiotherapist before training.",
+        "generated_by": "llm",
+        "days": [
+          {
+            "day_index": 2,
+            "name": "Lower",
+            "focus": "lower",
+            "exercises": [
+              {
+                "exercise_id": "Barbell_Squat",
+                "name": "Barbell Squat",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 10,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": 44.0,
+                "notes": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "S10",
+      "planned_exercise": {
+        "exercise_id": "Pullups",
+        "name": "Pullups",
+        "sets": 3,
+        "reps_min": 5,
+        "reps_max": 8,
+        "target_rpe": 8.0,
+        "rest_sec": 90,
+        "weight_kg": null,
+        "notes": ""
+      },
+      "logged_sets": [
+        {
+          "exercise_id": "Pullups",
+          "set_no": 1,
+          "reps": 7,
+          "weight_kg": 0.0,
+          "rpe": 8.0
+        },
+        {
+          "exercise_id": "Pullups",
+          "set_no": 2,
+          "reps": 5,
+          "weight_kg": 0.0,
+          "rpe": 9.0
+        },
+        {
+          "exercise_id": "Pullups",
+          "set_no": 3,
+          "reps": 4,
+          "weight_kg": 0.0,
+          "rpe": 10.0
+        }
+      ],
+      "history": [
+        true,
+        true,
+        true
+      ],
+      "expected_action": "keep",
+      "baseline": {
+        "exercise_id": "Pullups",
+        "action": "decrease",
+        "new_exercise_id": null,
+        "new_weight_kg": null,
+        "reason": "A set fell below the minimum reps or reached RPE 9.5. Choose an easier target."
+      },
+      "raw_response": {
+        "changes": [
+          {
+            "exercise_id": "Pullups",
+            "action": "decrease",
+            "new_exercise_id": null,
+            "new_weight_kg": null,
+            "reason": "A set fell below the minimum reps or reached RPE 9.5. Choose an easier target."
+          }
+        ]
+      },
+      "llm_error": null,
+      "rejected": true,
+      "clipped": false,
+      "adapter_action": null,
+      "applied_change": {
+        "exercise_id": "Pullups",
+        "action": "decrease",
+        "new_exercise_id": null,
+        "new_weight_kg": null,
+        "reason": "A set fell below the minimum reps or reached RPE 9.5. Choose an easier target."
+      },
+      "new_program": {
+        "id": null,
+        "user_id": 1,
+        "week_number": 4,
+        "created_at": null,
+        "rationale": "Training week 4 uses the current plan and available workout logs. ALANI is not medical advice. If you have pain, an injury or a medical condition, consult a doctor or physiotherapist before training.",
+        "generated_by": "fallback",
+        "days": [
+          {
+            "day_index": 1,
+            "name": "Upper",
+            "focus": "upper",
+            "exercises": [
+              {
+                "exercise_id": "Pullups",
+                "name": "Pullups",
+                "sets": 3,
+                "reps_min": 5,
+                "reps_max": 8,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": null,
+                "notes": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "S11",
+      "planned_exercise": {
+        "exercise_id": "Dumbbell_Bicep_Curl",
+        "name": "Dumbbell Bicep Curl",
+        "sets": 3,
+        "reps_min": 8,
+        "reps_max": 12,
+        "target_rpe": 8.0,
+        "rest_sec": 90,
+        "weight_kg": 10.0,
+        "notes": ""
+      },
+      "logged_sets": [],
+      "history": [
+        false
+      ],
+      "expected_action": "increase",
+      "baseline": {
+        "exercise_id": "Dumbbell_Bicep_Curl",
+        "action": "keep",
+        "new_exercise_id": null,
+        "new_weight_kg": null,
+        "reason": "There are no logged sets and fewer than two consecutive missed planned weeks."
+      },
+      "raw_response": {
+        "changes": [
+          {
+            "exercise_id": "Dumbbell_Bicep_Curl",
+            "action": "increase",
+            "new_exercise_id": null,
+            "new_weight_kg": 12.0,
+            "reason": "To continue promoting hypertrophy, increase the weight within the prescribed range."
+          }
+        ]
+      },
+      "llm_error": null,
+      "rejected": false,
+      "clipped": true,
+      "adapter_action": "increase",
+      "applied_change": {
+        "exercise_id": "Dumbbell_Bicep_Curl",
+        "action": "increase",
+        "new_exercise_id": null,
+        "new_weight_kg": 11.0,
+        "reason": "Increase the working weight to 11 kg. Clipped to the 10% weekly limit."
+      },
+      "new_program": {
+        "id": null,
+        "user_id": 1,
+        "week_number": 2,
+        "created_at": null,
+        "rationale": "Training week 2 uses the current plan and available workout logs. ALANI is not medical advice. If you have pain, an injury or a medical condition, consult a doctor or physiotherapist before training.",
+        "generated_by": "llm",
+        "days": [
+          {
+            "day_index": 1,
+            "name": "Upper",
+            "focus": "upper",
+            "exercises": [
+              {
+                "exercise_id": "Dumbbell_Bicep_Curl",
+                "name": "Dumbbell Bicep Curl",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 12,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": 11.0,
+                "notes": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "S12",
+      "planned_exercise": {
+        "exercise_id": "Romanian_Deadlift",
+        "name": "Romanian Deadlift",
+        "sets": 3,
+        "reps_min": 6,
+        "reps_max": 10,
+        "target_rpe": 8.0,
+        "rest_sec": 90,
+        "weight_kg": 70.0,
+        "notes": ""
+      },
+      "logged_sets": [
+        {
+          "exercise_id": "Romanian_Deadlift",
+          "set_no": 1,
+          "reps": 10,
+          "weight_kg": 70.0,
+          "rpe": 8.0
+        },
+        {
+          "exercise_id": "Romanian_Deadlift",
+          "set_no": 2,
+          "reps": 10,
+          "weight_kg": 70.0,
+          "rpe": 8.5
+        },
+        {
+          "exercise_id": "Romanian_Deadlift",
+          "set_no": 3,
+          "reps": 10,
+          "weight_kg": 70.0,
+          "rpe": 9.0
+        }
+      ],
+      "history": [
+        true,
+        true,
+        true
+      ],
+      "expected_action": "decrease",
+      "baseline": {
+        "exercise_id": "Romanian_Deadlift",
+        "action": "keep",
+        "new_exercise_id": null,
+        "new_weight_kg": null,
+        "reason": "The logged sets do not meet the conditions for an increase or decrease."
+      },
+      "raw_response": {
+        "changes": [
+          {
+            "exercise_id": "Romanian_Deadlift",
+            "action": "increase",
+            "new_exercise_id": null,
+            "new_weight_kg": 75.0,
+            "reason": "The logged sets show a consistent performance at 70 kg, and increasing the weight by 5 kg within the prescribed range is recommended for continued hypertrophy."
+          }
+        ]
+      },
+      "llm_error": null,
+      "rejected": false,
+      "clipped": false,
+      "adapter_action": "increase",
+      "applied_change": {
+        "exercise_id": "Romanian_Deadlift",
+        "action": "increase",
+        "new_exercise_id": null,
+        "new_weight_kg": 75.0,
+        "reason": "Increase the working weight to 75 kg."
+      },
+      "new_program": {
+        "id": null,
+        "user_id": 1,
+        "week_number": 4,
+        "created_at": null,
+        "rationale": "Training week 4 uses the current plan and available workout logs. ALANI is not medical advice. If you have pain, an injury or a medical condition, consult a doctor or physiotherapist before training.",
+        "generated_by": "llm",
+        "days": [
+          {
+            "day_index": 2,
+            "name": "Lower",
+            "focus": "lower",
+            "exercises": [
+              {
+                "exercise_id": "Romanian_Deadlift",
+                "name": "Romanian Deadlift",
+                "sets": 3,
+                "reps_min": 6,
+                "reps_max": 10,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": 75.0,
+                "notes": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "S13",
+      "planned_exercise": {
+        "exercise_id": "One-Arm_Dumbbell_Row",
+        "name": "One-Arm Dumbbell Row",
+        "sets": 3,
+        "reps_min": 8,
+        "reps_max": 12,
+        "target_rpe": 8.0,
+        "rest_sec": 90,
+        "weight_kg": null,
+        "notes": ""
+      },
+      "logged_sets": [
+        {
+          "exercise_id": "One-Arm_Dumbbell_Row",
+          "set_no": 1,
+          "reps": 12,
+          "weight_kg": 18.0,
+          "rpe": 7.0
+        },
+        {
+          "exercise_id": "One-Arm_Dumbbell_Row",
+          "set_no": 2,
+          "reps": 12,
+          "weight_kg": 20.0,
+          "rpe": 7.5
+        },
+        {
+          "exercise_id": "One-Arm_Dumbbell_Row",
+          "set_no": 3,
+          "reps": 12,
+          "weight_kg": 20.0,
+          "rpe": 8.0
+        }
+      ],
+      "history": [
+        false,
+        true,
+        true
+      ],
+      "expected_action": "keep",
+      "baseline": {
+        "exercise_id": "One-Arm_Dumbbell_Row",
+        "action": "increase",
+        "new_exercise_id": null,
+        "new_weight_kg": 22.0,
+        "reason": "All sets reached the rep target at RPE 8 or lower. Increase the load by at most 10%."
+      },
+      "raw_response": {
+        "changes": [
+          {
+            "exercise_id": "One-Arm_Dumbbell_Row",
+            "action": "increase",
+            "new_exercise_id": null,
+            "new_weight_kg": 22.0,
+            "reason": "All sets reached the rep target at RPE 8 or lower. Increase the load by at most 10%."
+          }
+        ]
+      },
+      "llm_error": null,
+      "rejected": false,
+      "clipped": false,
+      "adapter_action": "increase",
+      "applied_change": {
+        "exercise_id": "One-Arm_Dumbbell_Row",
+        "action": "increase",
+        "new_exercise_id": null,
+        "new_weight_kg": 22.0,
+        "reason": "Increase the working weight to 22 kg."
+      },
+      "new_program": {
+        "id": null,
+        "user_id": 1,
+        "week_number": 4,
+        "created_at": null,
+        "rationale": "Training week 4 uses the current plan and available workout logs. ALANI is not medical advice. If you have pain, an injury or a medical condition, consult a doctor or physiotherapist before training.",
+        "generated_by": "llm",
+        "days": [
+          {
+            "day_index": 1,
+            "name": "Upper",
+            "focus": "upper",
+            "exercises": [
+              {
+                "exercise_id": "One-Arm_Dumbbell_Row",
+                "name": "One-Arm Dumbbell Row",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 12,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": 22.0,
+                "notes": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "S14",
+      "planned_exercise": {
+        "exercise_id": "Dumbbell_Lunges",
+        "name": "Dumbbell Lunges",
+        "sets": 3,
+        "reps_min": 8,
+        "reps_max": 10,
+        "target_rpe": 8.0,
+        "rest_sec": 90,
+        "weight_kg": 12.0,
+        "notes": ""
+      },
+      "logged_sets": [
+        {
+          "exercise_id": "Dumbbell_Lunges",
+          "set_no": 1,
+          "reps": 8,
+          "weight_kg": 12.0,
+          "rpe": 7.0
+        },
+        {
+          "exercise_id": "Dumbbell_Lunges",
+          "set_no": 2,
+          "reps": 8,
+          "weight_kg": 12.0,
+          "rpe": 7.5
+        },
+        {
+          "exercise_id": "Dumbbell_Lunges",
+          "set_no": 3,
+          "reps": 8,
+          "weight_kg": 12.0,
+          "rpe": 8.0
+        }
+      ],
+      "history": [
+        true,
+        true,
+        true
+      ],
+      "expected_action": "keep",
+      "baseline": {
+        "exercise_id": "Dumbbell_Lunges",
+        "action": "keep",
+        "new_exercise_id": null,
+        "new_weight_kg": null,
+        "reason": "The logged sets do not meet the conditions for an increase or decrease."
+      },
+      "raw_response": {
+        "changes": [
+          {
+            "exercise_id": "Dumbbell_Lunges",
+            "action": "increase",
+            "new_exercise_id": null,
+            "new_weight_kg": 13.2,
+            "reason": "The logged sets show a consistent weight of 12.0 kg, which is within the acceptable range. Increasing the weight slightly to 13.2 kg will challenge the muscles further without exceeding the prescribed weight."
+          }
+        ]
+      },
+      "llm_error": null,
+      "rejected": true,
+      "clipped": false,
+      "adapter_action": null,
+      "applied_change": {
+        "exercise_id": "Dumbbell_Lunges",
+        "action": "keep",
+        "new_exercise_id": null,
+        "new_weight_kg": null,
+        "reason": "The logged sets do not meet the conditions for an increase or decrease."
+      },
+      "new_program": {
+        "id": null,
+        "user_id": 1,
+        "week_number": 4,
+        "created_at": null,
+        "rationale": "Training week 4 uses the current plan and available workout logs. ALANI is not medical advice. If you have pain, an injury or a medical condition, consult a doctor or physiotherapist before training.",
+        "generated_by": "fallback",
+        "days": [
+          {
+            "day_index": 2,
+            "name": "Lower",
+            "focus": "lower",
+            "exercises": [
+              {
+                "exercise_id": "Dumbbell_Lunges",
+                "name": "Dumbbell Lunges",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 10,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": 12.0,
+                "notes": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "S15",
+      "planned_exercise": {
+        "exercise_id": "Seated_Cable_Rows",
+        "name": "Seated Cable Rows",
+        "sets": 3,
+        "reps_min": 10,
+        "reps_max": 12,
+        "target_rpe": 8.0,
+        "rest_sec": 90,
+        "weight_kg": 40.0,
+        "notes": ""
+      },
+      "logged_sets": [],
+      "history": [
+        false,
+        false
+      ],
+      "expected_action": "keep",
+      "baseline": {
+        "exercise_id": "Seated_Cable_Rows",
+        "action": "swap",
+        "new_exercise_id": null,
+        "new_weight_kg": null,
+        "reason": "No sets logged in the two most recent weeks this exercise was planned."
+      },
+      "raw_response": {
+        "changes": [
+          {
+            "exercise_id": "Seated_Cable_Rows",
+            "action": "swap",
+            "new_exercise_id": "Cable_Chest_Press",
+            "new_weight_kg": null,
+            "reason": "No sets logged in the two most recent weeks this exercise was planned, and Chest Press is a suitable alternative for upper body workouts."
+          }
+        ]
+      },
+      "llm_error": null,
+      "rejected": true,
+      "clipped": false,
+      "adapter_action": null,
+      "applied_change": {
+        "exercise_id": "Seated_Cable_Rows",
+        "action": "swap",
+        "new_exercise_id": "Dumbbell_Incline_Row",
+        "new_weight_kg": null,
+        "reason": "No sets logged in the two most recent weeks this exercise was planned."
+      },
+      "new_program": {
+        "id": null,
+        "user_id": 1,
+        "week_number": 3,
+        "created_at": null,
+        "rationale": "Training week 3 uses the current plan and available workout logs. ALANI is not medical advice. If you have pain, an injury or a medical condition, consult a doctor or physiotherapist before training.",
+        "generated_by": "fallback",
+        "days": [
+          {
+            "day_index": 1,
+            "name": "Upper",
+            "focus": "upper",
+            "exercises": [
+              {
+                "exercise_id": "Dumbbell_Incline_Row",
+                "name": "Dumbbell Incline Row",
+                "sets": 3,
+                "reps_min": 10,
+                "reps_max": 12,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": null,
+                "notes": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "S16",
+      "planned_exercise": {
+        "exercise_id": "Side_Lateral_Raise",
+        "name": "Side Lateral Raise",
+        "sets": 3,
+        "reps_min": 12,
+        "reps_max": 15,
+        "target_rpe": 8.0,
+        "rest_sec": 90,
+        "weight_kg": 5.0,
+        "notes": ""
+      },
+      "logged_sets": [
+        {
+          "exercise_id": "Side_Lateral_Raise",
+          "set_no": 1,
+          "reps": 15,
+          "weight_kg": 5.0,
+          "rpe": 7.0
+        },
+        {
+          "exercise_id": "Side_Lateral_Raise",
+          "set_no": 2,
+          "reps": 15,
+          "weight_kg": 5.0,
+          "rpe": 8.0
+        },
+        {
+          "exercise_id": "Side_Lateral_Raise",
+          "set_no": 3,
+          "reps": 15,
+          "weight_kg": 5.0,
+          "rpe": 8.0
+        }
+      ],
+      "history": [
+        true,
+        true,
+        true
+      ],
+      "expected_action": "swap",
+      "baseline": {
+        "exercise_id": "Side_Lateral_Raise",
+        "action": "increase",
+        "new_exercise_id": null,
+        "new_weight_kg": 5.5,
+        "reason": "All sets reached the rep target at RPE 8 or lower. Increase the load by at most 10%."
+      },
+      "raw_response": {
+        "changes": [
+          {
+            "exercise_id": "Side_Lateral_Raise",
+            "action": "increase",
+            "new_exercise_id": null,
+            "new_weight_kg": 5.5,
+            "reason": "All sets reached the rep target at RPE 8 or lower. Increase the load by at most 10%."
+          }
+        ]
+      },
+      "llm_error": null,
+      "rejected": false,
+      "clipped": false,
+      "adapter_action": "increase",
+      "applied_change": {
+        "exercise_id": "Side_Lateral_Raise",
+        "action": "increase",
+        "new_exercise_id": null,
+        "new_weight_kg": 5.5,
+        "reason": "Increase the working weight to 5.5 kg."
+      },
+      "new_program": {
+        "id": null,
+        "user_id": 1,
+        "week_number": 4,
+        "created_at": null,
+        "rationale": "Training week 4 uses the current plan and available workout logs. ALANI is not medical advice. If you have pain, an injury or a medical condition, consult a doctor or physiotherapist before training.",
+        "generated_by": "llm",
+        "days": [
+          {
+            "day_index": 1,
+            "name": "Upper",
+            "focus": "upper",
+            "exercises": [
+              {
+                "exercise_id": "Side_Lateral_Raise",
+                "name": "Side Lateral Raise",
+                "sets": 3,
+                "reps_min": 12,
+                "reps_max": 15,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": 5.5,
+                "notes": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "S17",
+      "planned_exercise": {
+        "exercise_id": "Bodyweight_Squat",
+        "name": "Bodyweight Squat",
+        "sets": 3,
+        "reps_min": 25,
+        "reps_max": 30,
+        "target_rpe": 8.0,
+        "rest_sec": 90,
+        "weight_kg": null,
+        "notes": ""
+      },
+      "logged_sets": [
+        {
+          "exercise_id": "Bodyweight_Squat",
+          "set_no": 1,
+          "reps": 30,
+          "weight_kg": 0.0,
+          "rpe": 6.0
+        },
+        {
+          "exercise_id": "Bodyweight_Squat",
+          "set_no": 2,
+          "reps": 30,
+          "weight_kg": 0.0,
+          "rpe": 6.5
+        },
+        {
+          "exercise_id": "Bodyweight_Squat",
+          "set_no": 3,
+          "reps": 30,
+          "weight_kg": 0.0,
+          "rpe": 7.0
+        }
+      ],
+      "history": [
+        true,
+        true,
+        true
+      ],
+      "expected_action": "increase",
+      "baseline": {
+        "exercise_id": "Bodyweight_Squat",
+        "action": "keep",
+        "new_exercise_id": null,
+        "new_weight_kg": null,
+        "reason": "The rep target is already at the 30-rep limit."
+      },
+      "raw_response": {
+        "changes": [
+          {
+            "exercise_id": "Bodyweight_Squat",
+            "action": "increase",
+            "new_exercise_id": null,
+            "new_weight_kg": 50.0,
+            "reason": "Increased rep target to 35 with a 10% weight increase from the last logged weight."
+          }
+        ]
+      },
+      "llm_error": null,
+      "rejected": true,
+      "clipped": false,
+      "adapter_action": null,
+      "applied_change": {
+        "exercise_id": "Bodyweight_Squat",
+        "action": "keep",
+        "new_exercise_id": null,
+        "new_weight_kg": null,
+        "reason": "The rep target is already at the 30-rep limit."
+      },
+      "new_program": {
+        "id": null,
+        "user_id": 1,
+        "week_number": 4,
+        "created_at": null,
+        "rationale": "Training week 4 uses the current plan and available workout logs. ALANI is not medical advice. If you have pain, an injury or a medical condition, consult a doctor or physiotherapist before training.",
+        "generated_by": "fallback",
+        "days": [
+          {
+            "day_index": 2,
+            "name": "Lower",
+            "focus": "lower",
+            "exercises": [
+              {
+                "exercise_id": "Bodyweight_Squat",
+                "name": "Bodyweight Squat",
+                "sets": 3,
+                "reps_min": 25,
+                "reps_max": 30,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": null,
+                "notes": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "S18",
+      "planned_exercise": {
+        "exercise_id": "Barbell_Curl",
+        "name": "Barbell Curl",
+        "sets": 3,
+        "reps_min": 8,
+        "reps_max": 12,
+        "target_rpe": 8.0,
+        "rest_sec": 90,
+        "weight_kg": 25.0,
+        "notes": ""
+      },
+      "logged_sets": [
+        {
+          "exercise_id": "Barbell_Curl",
+          "set_no": 1,
+          "reps": 12,
+          "weight_kg": 25.0,
+          "rpe": 7.0
+        }
+      ],
+      "history": [
+        true,
+        false,
+        true
+      ],
+      "expected_action": "swap",
+      "baseline": {
+        "exercise_id": "Barbell_Curl",
+        "action": "increase",
+        "new_exercise_id": null,
+        "new_weight_kg": 27.5,
+        "reason": "All sets reached the rep target at RPE 8 or lower. Increase the load by at most 10%."
+      },
+      "raw_response": {
+        "changes": [
+          {
+            "exercise_id": "Barbell_Curl",
+            "action": "increase",
+            "new_exercise_id": null,
+            "new_weight_kg": 27.5,
+            "reason": "All sets reached the rep target at RPE 8 or lower. Increase the load by at most 10%."
+          }
+        ]
+      },
+      "llm_error": null,
+      "rejected": false,
+      "clipped": false,
+      "adapter_action": "increase",
+      "applied_change": {
+        "exercise_id": "Barbell_Curl",
+        "action": "increase",
+        "new_exercise_id": null,
+        "new_weight_kg": 27.5,
+        "reason": "Increase the working weight to 27.5 kg."
+      },
+      "new_program": {
+        "id": null,
+        "user_id": 1,
+        "week_number": 4,
+        "created_at": null,
+        "rationale": "Training week 4 uses the current plan and available workout logs. ALANI is not medical advice. If you have pain, an injury or a medical condition, consult a doctor or physiotherapist before training.",
+        "generated_by": "llm",
+        "days": [
+          {
+            "day_index": 1,
+            "name": "Upper",
+            "focus": "upper",
+            "exercises": [
+              {
+                "exercise_id": "Barbell_Curl",
+                "name": "Barbell Curl",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 12,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": 27.5,
+                "notes": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "S19",
+      "planned_exercise": {
+        "exercise_id": "Leg_Press",
+        "name": "Leg Press",
+        "sets": 3,
+        "reps_min": 8,
+        "reps_max": 10,
+        "target_rpe": 8.0,
+        "rest_sec": 90,
+        "weight_kg": 100.0,
+        "notes": ""
+      },
+      "logged_sets": [
+        {
+          "exercise_id": "Leg_Press",
+          "set_no": 1,
+          "reps": 10,
+          "weight_kg": 100.0,
+          "rpe": 7.0
+        },
+        {
+          "exercise_id": "Leg_Press",
+          "set_no": 2,
+          "reps": 10,
+          "weight_kg": 100.0,
+          "rpe": 8.0
+        },
+        {
+          "exercise_id": "Leg_Press",
+          "set_no": 3,
+          "reps": 9,
+          "weight_kg": 100.0,
+          "rpe": 9.5
+        }
+      ],
+      "history": [
+        false,
+        false,
+        true
+      ],
+      "expected_action": "decrease",
+      "baseline": {
+        "exercise_id": "Leg_Press",
+        "action": "decrease",
+        "new_exercise_id": null,
+        "new_weight_kg": 90.0,
+        "reason": "A set fell below the minimum reps or reached RPE 9.5. Reduce the load by 10%."
+      },
+      "raw_response": {
+        "changes": [
+          {
+            "exercise_id": "Leg_Press",
+            "action": "decrease",
+            "new_exercise_id": null,
+            "new_weight_kg": 90.0,
+            "reason": "A set fell below the minimum reps or reached RPE 9.5. Reduce the load by 10%."
+          }
+        ]
+      },
+      "llm_error": null,
+      "rejected": false,
+      "clipped": false,
+      "adapter_action": "decrease",
+      "applied_change": {
+        "exercise_id": "Leg_Press",
+        "action": "decrease",
+        "new_exercise_id": null,
+        "new_weight_kg": 90.0,
+        "reason": "Decrease the working weight to 90 kg."
+      },
+      "new_program": {
+        "id": null,
+        "user_id": 1,
+        "week_number": 4,
+        "created_at": null,
+        "rationale": "Training week 4 uses the current plan and available workout logs. ALANI is not medical advice. If you have pain, an injury or a medical condition, consult a doctor or physiotherapist before training.",
+        "generated_by": "llm",
+        "days": [
+          {
+            "day_index": 2,
+            "name": "Lower",
+            "focus": "lower",
+            "exercises": [
+              {
+                "exercise_id": "Leg_Press",
+                "name": "Leg Press",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 10,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": 90.0,
+                "notes": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "S20",
+      "planned_exercise": {
+        "exercise_id": "Pushups",
+        "name": "Pushups",
+        "sets": 3,
+        "reps_min": 8,
+        "reps_max": 12,
+        "target_rpe": 8.0,
+        "rest_sec": 90,
+        "weight_kg": null,
+        "notes": ""
+      },
+      "logged_sets": [],
+      "history": [
+        true,
+        false,
+        false
+      ],
+      "expected_action": "keep",
+      "baseline": {
+        "exercise_id": "Pushups",
+        "action": "swap",
+        "new_exercise_id": null,
+        "new_weight_kg": null,
+        "reason": "No sets logged in the two most recent weeks this exercise was planned."
+      },
+      "raw_response": {
+        "changes": [
+          {
+            "exercise_id": "Pushups",
+            "action": "swap",
+            "new_exercise_id": "Cable_Chest_Press",
+            "new_weight_kg": null,
+            "reason": "No sets logged in the two most recent weeks this exercise was planned. Cable Chest Press is a suitable alternative for chest development."
+          }
+        ]
+      },
+      "llm_error": null,
+      "rejected": false,
+      "clipped": false,
+      "adapter_action": "swap",
+      "applied_change": {
+        "exercise_id": "Pushups",
+        "action": "swap",
+        "new_exercise_id": "Cable_Chest_Press",
+        "new_weight_kg": null,
+        "reason": "Use a different eligible exercise for the same primary muscle."
+      },
+      "new_program": {
+        "id": null,
+        "user_id": 1,
+        "week_number": 4,
+        "created_at": null,
+        "rationale": "Training week 4 uses the current plan and available workout logs. ALANI is not medical advice. If you have pain, an injury or a medical condition, consult a doctor or physiotherapist before training.",
+        "generated_by": "llm",
+        "days": [
+          {
+            "day_index": 1,
+            "name": "Upper",
+            "focus": "upper",
+            "exercises": [
+              {
+                "exercise_id": "Cable_Chest_Press",
+                "name": "Cable Chest Press",
+                "sets": 3,
+                "reps_min": 8,
+                "reps_max": 12,
+                "target_rpe": 8.0,
+                "rest_sec": 90,
+                "weight_kg": null,
+                "notes": ""
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "summary": "| Metric | Baseline | Guarded adapter |\n| --- | --- | --- |\n| Accuracy vs expected_action | 30.0% (6/20) | 30.0% (6/20) |\n| increase | 6 | 10 |\n| keep | 7 | 0 |\n| decrease | 4 | 3 |\n| swap | 3 | 1 |\n| Unsafe weight proposals clipped | — | 1 |\n| LLM failures (including rejected proposals) | — | 6 |\n| Of which rejected by validation | — | 6 |\n\nFailed proposals count as incorrect. Action counts exclude fallbacks."
+}

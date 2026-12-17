@@ -67,9 +67,20 @@ Full details, before and after the repair step: [eval/results/README.md](eval/re
 
 ### Adaptation eval
 
-Not run yet. 20 hand-labelled scenarios are in `eval/log_scenarios.json`. The run needs a
-working LLM: the first attempt on 2026-12-17 failed on every call (the local model could not
-load because of low memory), so no numbers are reported here yet.
+Run on 2026-12-17 with `qwen2.5:3b` via Ollama, 20 hand-labelled scenarios
+(`eval/log_scenarios.json`), full output in `eval/results/adaptation_20261217-193641-443322.json`.
+
+| Metric | Rule baseline | Guarded LLM adapter |
+| --- | --- | --- |
+| Accuracy vs expected action | 30.0% (6/20) | 30.0% (6/20) |
+| Actions proposed: increase / keep / decrease / swap | 6 / 7 / 4 / 3 | 10 / 0 / 3 / 1 |
+| Unsafe weight proposals clipped | — | 1 |
+| Proposals rejected by validation (counted as wrong) | — | 6 |
+
+Six LLM answers were rejected by the validator, not by a network error. The adapter counts them as
+incorrect and does not use the baseline for them. Both methods score 30%, so this run does not show
+that the LLM helps. The first attempt the same day failed on every call because the local model could
+not load (low memory); that run is not reported.
 
 ### Rubric review of generated programs
 
