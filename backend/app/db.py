@@ -95,6 +95,15 @@ def get_current_program(user_id: int) -> Optional[dict]:
     return json.loads(row["program_json"]) if row else None
 
 
+def list_programs(user_id: int) -> list[dict]:
+    """All stored programs of a user, oldest first (includes storage-only fields)."""
+    with connect() as conn:
+        rows = conn.execute(
+            "SELECT program_json FROM programs WHERE user_id = ? ORDER BY week_number, id", (user_id,)
+        ).fetchall()
+    return [json.loads(r["program_json"]) for r in rows]
+
+
 def get_program(program_id: int) -> Optional[dict]:
     with connect() as conn:
         row = conn.execute("SELECT program_json FROM programs WHERE id = ?", (program_id,)).fetchone()

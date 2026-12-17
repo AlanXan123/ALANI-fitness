@@ -9,6 +9,16 @@ export const ACTION_ICON: Record<Change["action"], string> = {
   remove: "✕",
 };
 
+// The backend sends one change per exercise per day. Show each exercise once (first reason wins).
+export function uniqueByExercise<T extends { exercise_id: string }>(items: T[]): T[] {
+  const seen = new Set<string>();
+  return items.filter((item) => {
+    if (seen.has(item.exercise_id)) return false;
+    seen.add(item.exercise_id);
+    return true;
+  });
+}
+
 // Today's date in the phone's local time as "YYYY-MM-DD" (the format the backend expects).
 export function todayIso(): string {
   const d = new Date();

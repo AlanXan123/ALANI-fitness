@@ -5,7 +5,7 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, 
 
 import { createUser, generateProgram, isRefusal, type Goal, type Injury, type Level, type Profile } from "../src/api";
 import { DAYS_OPTIONS, EQUIPMENT_OPTIONS, GOALS, INJURY_OPTIONS, LEVELS } from "../src/options";
-import { saveUserId } from "../src/storage";
+import { addUser } from "../src/storage";
 
 const DISCLAIMER = "ALANI is not medical advice. Consult a doctor if you have pain or a medical condition.";
 
@@ -38,6 +38,7 @@ export default function OnboardingScreen() {
   const [equipment, setEquipment] = useState<string[]>(["body only"]);
   const [injuries, setInjuries] = useState<Injury[]>([]);
   const [notes, setNotes] = useState("");
+  const [name, setName] = useState("");
 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -67,7 +68,7 @@ export default function OnboardingScreen() {
     try {
       // 1. Create the user and remember the id on this device.
       const { user_id } = await createUser(profile);
-      await saveUserId(user_id);
+      await addUser({ id: user_id, name: name.trim() || `User ${user_id}` });
       // 2. Ask the backend to build the program (this can take 5-20 seconds).
       const result = await generateProgram(user_id);
       if (isRefusal(result)) {
@@ -88,6 +89,9 @@ export default function OnboardingScreen() {
       <View style={styles.disclaimer}>
         <Text style={styles.disclaimerText}>{DISCLAIMER}</Text>
       </View>
+
+      <Text style={styles.label}>Name</Text>
+      <TextInput style={styles.input} value={name} onChangeText={setName} placeholder="For example: Ali" />
 
       <Text style={styles.label}>Goal</Text>
       <View style={styles.row}>

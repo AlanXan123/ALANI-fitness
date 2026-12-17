@@ -9,6 +9,7 @@ export default function RootLayout() {
       <Stack.Screen name="log/[day]" options={{ title: "Log workout" }} />
       <Stack.Screen name="history" options={{ title: "History" }} />
       <Stack.Screen name="adapt" options={{ title: "Adapt next week" }} />
+      <Stack.Screen name="users" options={{ title: "Users" }} />
     </Stack>
   );
 }

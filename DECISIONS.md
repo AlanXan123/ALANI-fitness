@@ -210,3 +210,14 @@ error status, listed in docs/contract.md. Tests: `test_second_adapt_without_new_
 `test_adapt_again_after_logging_the_new_week`.
 Limitation: the Changes list is not stored, so it is shown only right after adapting. The adapt
 endpoint belongs to Alan's module; the fix was made at the team's request and needs Alan's review.
+
+## 2026-12-17 — Week list and stored changes for the phone (Nurken, Claude)
+Context: the app could show only the latest week and lost the changes after leaving the adapt screen.
+Decision: two new GET endpoints, `/users/{id}/programs` (all weeks, oldest first) and
+`/users/{id}/programs/{program_id}/changes` (the changes that produced an adapted week). The changes are
+stored with the week in the database, not in a new table. `changes` and `adapted_from_program_id` are
+storage-only and never returned in a Program. Existing response shapes did not change.
+Why: the app needs to switch between weeks and show why a week changed. Multiple users are kept on the
+phone (local list of user ids), so the backend needs no user list endpoint.
+Tests: backend/tests/test_adapter.py (`test_list_programs_...`, `test_changes_endpoint_...`,
+`test_changes_of_another_users_program_are_not_found`).

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 
 import { logWorkout, type Day, type LoggedSet, type Program } from "../../src/api";
-import { errorMessage, loadCurrentProgram } from "../../src/data";
+import { errorMessage, loadWeeks } from "../../src/data";
 import { todayIso } from "../../src/format";
 import { PrimaryButton, StatusView } from "../../src/ui";
 
@@ -56,7 +56,8 @@ function SetField({ label, value, onChange }: { label: string; value: string; on
 }
 
 export default function LogDayScreen() {
-  const { day: dayParam } = useLocalSearchParams<{ day: string }>();
+  // The day to log, and the week (program id) it belongs to. Without a week, the newest one is used.
+  const { day: dayParam, programId: programIdParam } = useLocalSearchParams<{ day: string; programId?: string }>();
   const router = useRouter();
 
   const [program, setProgram] = useState<Program | null>(null);
@@ -72,7 +73,8 @@ export default function LogDayScreen() {
     setLoading(true);
     setLoadError(null);
     try {
-      const current = await loadCurrentProgram();
+      const { weeks } = await loadWeeks();
+      const current = weeks.find((w) => String(w.id) === programIdParam) ?? weeks[weeks.length - 1];
       const planned = current.days.find((d) => String(d.day_index) === dayParam);
       if (!planned) throw new Error(`Day ${dayParam} is not in your program.`);
       setProgram(current);
@@ -82,7 +84,7 @@ export default function LogDayScreen() {
     } finally {
       setLoading(false);
     }
-  }, [dayParam]);
+  }, [dayParam, programIdParam]);
 
   useEffect(() => {
     load();

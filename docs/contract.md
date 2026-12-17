@@ -13,6 +13,8 @@ Changes only through Nurken, with an entry in DECISIONS.md.
 | GET | `/exercises` | `?q=&equipment=&muscle=&limit=` | `Exercise[]` | Nurken |
 | POST | `/users/{id}/programs/generate` | — | `Program` or `{refused: true, reason}` | Nurken |
 | GET | `/users/{id}/programs/current` | — | `Program` (404 if none) | Nurken |
+| GET | `/users/{id}/programs` | — | `Program[]`, oldest week first | Nurken |
+| GET | `/users/{id}/programs/{program_id}/changes` | — | `Change[]` that produced an adapted week (empty for a generated week; 404 if the program is not this user's) | Nurken |
 | POST | `/workouts` | `WorkoutLog` | `{workout_id}` | Nurken |
 | GET | `/users/{id}/workouts` | — | `WorkoutLog[]`, newest first | Nurken |
 | POST | `/users/{id}/programs/adapt` | — | `{program: Program, changes: Change[]}` | Alan |

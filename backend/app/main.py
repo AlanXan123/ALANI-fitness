@@ -19,7 +19,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from . import db, llm
 from .exercises import search
 from .generator import generate_program
-from .schemas import AdaptResponse, Change, CoachRequest, CoachResponse, Exercise, Profile, WorkoutLog
+from .schemas import AdaptResponse, Change, CoachRequest, CoachResponse, Exercise, Profile, Program, WorkoutLog
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
@@ -75,7 +75,27 @@ def current_program(user_id: int) -> dict:
 
 def _public_program(program: dict) -> dict:
     """Remove storage-only fields (not in docs/contract.md) before returning a program."""
-    return {k: v for k, v in program.items() if k != "adapted_from_program_id"}
+    return {k: v for k, v in program.items() if k not in STORAGE_ONLY_FIELDS}
+
+
+STORAGE_ONLY_FIELDS = {"adapted_from_program_id", "changes"}
+
+
+@app.get("/users/{user_id}/programs", response_model=list[Program])
+def list_programs(user_id: int) -> list[dict]:
+    """Every week of the user, oldest first, so the app can switch between weeks."""
+    _profile_or_404(user_id)
+    return [_public_program(p) for p in db.list_programs(user_id)]
+
+
+@app.get("/users/{user_id}/programs/{program_id}/changes", response_model=list[Change])
+def program_changes(user_id: int, program_id: int) -> list[dict]:
+    """Changes that produced this week (empty for a week that was generated, not adapted)."""
+    _profile_or_404(user_id)
+    program = db.get_program(program_id)
+    if program is None or program.get("user_id") != user_id:
+        raise HTTPException(404, "program not found for this user")
+    return program.get("changes", [])
 
 
 # ---------------------------------------------------------------------------
@@ -126,7 +146,13 @@ def adapt(user_id: int) -> dict:
     new_program, changes = build_adapted_program(program, workouts, profile)
     if new_program["week_number"] > program["week_number"]:
         new_program = db.save_program(
-            user_id, new_program["week_number"], {**new_program, "adapted_from_program_id": program["id"]}
+            user_id,
+            new_program["week_number"],
+            {
+                **new_program,
+                "adapted_from_program_id": program["id"],
+                "changes": [c.model_dump() if hasattr(c, "model_dump") else c for c in changes],
+            },
         )
     return {"program": _public_program(new_program), "changes": changes}
 

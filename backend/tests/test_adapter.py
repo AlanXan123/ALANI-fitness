@@ -262,3 +262,33 @@ def test_adapt_again_after_logging_the_new_week(client, profile):
     third = client.post(f"/users/{user_id}/programs/adapt")
     assert third.status_code == 200
     assert third.json()["program"]["week_number"] == 3
+
+
+def test_list_programs_returns_all_weeks_without_storage_fields(client, profile):
+    user_id = client.post("/users", json=profile).json()["user_id"]
+    saved = db.save_program(user_id, 1, program(exercise(), user_id=user_id))
+    assert client.post("/workouts", json=workout(user_id=user_id, program_id=saved["id"])).status_code == 200
+    client.post(f"/users/{user_id}/programs/adapt")
+
+    weeks = client.get(f"/users/{user_id}/programs").json()
+    assert [w["week_number"] for w in weeks] == [1, 2]
+    assert all("changes" not in w and "adapted_from_program_id" not in w for w in weeks)
+
+
+def test_changes_endpoint_returns_changes_of_adapted_week(client, profile):
+    user_id = client.post("/users", json=profile).json()["user_id"]
+    saved = db.save_program(user_id, 1, program(exercise(), user_id=user_id))
+    assert client.post("/workouts", json=workout(user_id=user_id, program_id=saved["id"])).status_code == 200
+    week2 = client.post(f"/users/{user_id}/programs/adapt").json()["program"]
+
+    changes = client.get(f"/users/{user_id}/programs/{week2['id']}/changes")
+    assert changes.status_code == 200
+    assert changes.json()[0]["action"] == "increase"
+    assert client.get(f"/users/{user_id}/programs/{saved['id']}/changes").json() == []
+
+
+def test_changes_of_another_users_program_are_not_found(client, profile):
+    owner = client.post("/users", json=profile).json()["user_id"]
+    other = client.post("/users", json=profile).json()["user_id"]
+    saved = db.save_program(owner, 1, program(exercise(), user_id=owner))
+    assert client.get(f"/users/{other}/programs/{saved['id']}/changes").status_code == 404

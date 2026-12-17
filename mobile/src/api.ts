@@ -204,3 +204,13 @@ export function adaptProgram(userId: number) {
 export function coachChat(req: CoachRequest) {
   return request<CoachResponse>("/coach/chat", "POST", req);
 }
+
+/** Every week of the user, oldest first. */
+export function listPrograms(userId: number) {
+  return request<Program[]>(`/users/${userId}/programs`);
+}
+
+/** The changes that produced an adapted week (empty for a generated week). */
+export function getChanges(userId: number, programId: number) {
+  return request<Change[]>(`/users/${userId}/programs/${programId}/changes`);
+}
