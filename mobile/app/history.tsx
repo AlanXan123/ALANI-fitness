@@ -1,6 +1,6 @@
-// Every saved workout, newest first: week, day, and each set with reps, weight and RPE.
+// Every saved workout, newest first. Each card shows a summary; the arrow opens the sets.
 import { useCallback, useEffect, useState } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 import { listPrograms, listWorkouts, type LoggedSet, type Program, type WorkoutLog } from "../src/api";
 import { errorMessage, exerciseNames, nameOf, requireUserId } from "../src/data";
@@ -26,6 +26,7 @@ function setsByExercise(sets: LoggedSet[]): { exerciseId: string; sets: LoggedSe
 export default function HistoryScreen() {
   const [entries, setEntries] = useState<Entry[]>([]);
   const [names, setNames] = useState<Record<string, string>>({});
+  const [openKeys, setOpenKeys] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -59,6 +60,15 @@ export default function HistoryScreen() {
     load();
   }, [load]);
 
+  function toggle(key: string) {
+    setOpenKeys((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  }
+
   if (loading || error !== null) {
     return <StatusView loading={loading} error={error} onRetry={load} loadingText="Loading your history..." />;
   }
@@ -74,27 +84,35 @@ export default function HistoryScreen() {
   return (
     <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.container}>
       {entries.map(({ workout, week, dayName }, index) => {
+        const key = String(workout.id ?? `${workout.date}-${index}`);
+        const isOpen = openKeys.has(key);
         const exerciseCount = new Set(workout.sets.map((s) => s.exercise_id)).size;
         return (
-          <View key={workout.id ?? `${workout.date}-${index}`} style={styles.card}>
-            <Text style={styles.date}>
-              {workout.date} · {week !== null ? `Week ${week}` : "Week ?"} · Day {workout.day_index}
-              {dayName ? `: ${dayName}` : ""}
-            </Text>
-            <Text style={styles.meta}>
-              {exerciseCount} exercises · {workout.sets.length} sets
-            </Text>
-
-            {setsByExercise(workout.sets).map((group) => (
-              <View key={group.exerciseId} style={styles.exercise}>
-                <Text style={styles.exerciseName}>{nameOf(names, group.exerciseId)}</Text>
-                {group.sets.map((s) => (
-                  <Text key={s.set_no} style={styles.setLine}>
-                    Set {s.set_no}: {s.reps} reps · {s.weight_kg} kg · RPE {s.rpe}
-                  </Text>
-                ))}
+          <View key={key} style={styles.card}>
+            <Pressable onPress={() => toggle(key)} style={styles.header}>
+              <View style={styles.headerText}>
+                <Text style={styles.date}>
+                  {workout.date} · {week !== null ? `Week ${week}` : "Week ?"} · Day {workout.day_index}
+                  {dayName ? `: ${dayName}` : ""}
+                </Text>
+                <Text style={styles.meta}>
+                  {exerciseCount} exercises · {workout.sets.length} sets
+                </Text>
               </View>
-            ))}
+              <Text style={styles.arrow}>{isOpen ? "▲" : "▼"}</Text>
+            </Pressable>
+
+            {isOpen &&
+              setsByExercise(workout.sets).map((group) => (
+                <View key={group.exerciseId} style={styles.exercise}>
+                  <Text style={styles.exerciseName}>{nameOf(names, group.exerciseId)}</Text>
+                  {group.sets.map((s) => (
+                    <Text key={s.set_no} style={styles.setLine}>
+                      Set {s.set_no}: {s.reps} reps · {s.weight_kg} kg · RPE {s.rpe}
+                    </Text>
+                  ))}
+                </View>
+              ))}
           </View>
         );
       })}
@@ -103,12 +121,15 @@ export default function HistoryScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { padding: 20, paddingBottom: 40, gap: 12 },
+  container: { padding: 20, paddingBottom: 40, gap: 10 },
   center: { flex: 1, alignItems: "center", justifyContent: "center", padding: 20 },
   meta: { color: "#666", fontSize: 13 },
-  card: { borderWidth: 1, borderColor: "#ddd", borderRadius: 12, padding: 14, gap: 6, backgroundColor: "#fff" },
+  card: { borderWidth: 1, borderColor: "#ddd", borderRadius: 12, padding: 14, backgroundColor: "#fff" },
+  header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
+  headerText: { flex: 1, gap: 2 },
+  arrow: { fontSize: 18, color: "#1f6feb", paddingHorizontal: 6 },
   date: { fontWeight: "700", fontSize: 15 },
-  exercise: { gap: 2, borderTopWidth: 1, borderTopColor: "#eee", paddingTop: 8, marginTop: 4 },
+  exercise: { gap: 2, borderTopWidth: 1, borderTopColor: "#eee", paddingTop: 8, marginTop: 8 },
   exerciseName: { fontWeight: "600" },
   setLine: { color: "#333", fontSize: 14 },
 });
