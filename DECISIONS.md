@@ -221,3 +221,11 @@ Why: the app needs to switch between weeks and show why a week changed. Multiple
 phone (local list of user ids), so the backend needs no user list endpoint.
 Tests: backend/tests/test_adapter.py (`test_list_programs_...`, `test_changes_endpoint_...`,
 `test_changes_of_another_users_program_are_not_found`).
+
+## 2026-12-18 — Limits for logged sets (Nurken, Claude)
+Context: the backend accepted any reps and weight above zero. A typo such as 100 reps or 5000 kg
+was accepted, and adaptation would act on it.
+Decision: reps 0–50, weight 0–200 kg, RPE 1–10 (unchanged). The backend rejects values outside the
+limits with 422, and the log screen shows the same limits before saving. The API shapes did not change.
+Why: 50 reps and 200 kg cover home and gym training; the limits are a guess and can be raised later.
+Test: backend/tests/test_adapter.py (`test_logged_set_limits_reject_typos`).

@@ -65,8 +65,8 @@ function toLoggedSets(day: Day, rows: Record<string, SetRow[]>): LoggedSet[] | s
     });
   }
   for (const s of sets) {
-    if (!Number.isInteger(s.reps) || s.reps < 0) return "Reps must be a whole number, 0 or more.";
-    if (!Number.isFinite(s.weight_kg) || s.weight_kg < 0) return "Weight must be a number, 0 or more.";
+    if (!Number.isInteger(s.reps) || s.reps < 0 || s.reps > 50) return "Reps must be a whole number from 0 to 50.";
+    if (!Number.isFinite(s.weight_kg) || s.weight_kg < 0 || s.weight_kg > 200) return "Weight must be from 0 to 200 kg.";
     if (!Number.isFinite(s.rpe) || s.rpe < 1 || s.rpe > 10) return "RPE must be a number from 1 to 10.";
   }
   return sets;

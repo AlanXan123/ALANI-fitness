@@ -88,8 +88,9 @@ class Refusal(BaseModel):
 class LoggedSet(BaseModel):
     exercise_id: str
     set_no: int = Field(ge=1)
-    reps: int = Field(ge=0)
-    weight_kg: float = Field(ge=0)
+    # Limits for a home or gym workout. A typo like 100 reps or 500 kg must not reach adaptation.
+    reps: int = Field(ge=0, le=50)
+    weight_kg: float = Field(ge=0, le=200)
     rpe: float = Field(ge=1, le=10)
 
 

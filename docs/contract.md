@@ -52,7 +52,7 @@ PlannedExercise
 
 WorkoutLog
   id?, user_id, program_id, day_index, date ("YYYY-MM-DD"),
-  sets: { exercise_id, set_no (>=1), reps (>=0), weight_kg (>=0), rpe (1-10) }[]
+  sets: { exercise_id, set_no (>=1), reps (0-50), weight_kg (0-200), rpe (1-10) }[]
 
 Change
   exercise_id, action: "increase" | "keep" | "decrease" | "swap" | "remove",

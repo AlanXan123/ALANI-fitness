@@ -292,3 +292,15 @@ def test_changes_of_another_users_program_are_not_found(client, profile):
     other = client.post("/users", json=profile).json()["user_id"]
     saved = db.save_program(owner, 1, program(exercise(), user_id=owner))
     assert client.get(f"/users/{other}/programs/{saved['id']}/changes").status_code == 404
+
+
+def test_logged_set_limits_reject_typos():
+    from pydantic import ValidationError
+
+    from app.schemas import LoggedSet
+
+    base = dict(exercise_id="x", set_no=1, reps=8, weight_kg=20, rpe=8)
+    assert LoggedSet(**(base | {"reps": 50, "weight_kg": 200})).reps == 50
+    for bad in ({"reps": 51}, {"reps": -1}, {"weight_kg": 201}, {"weight_kg": -1}, {"rpe": 11}):
+        with pytest.raises(ValidationError):
+            LoggedSet(**(base | bad))
