@@ -87,6 +87,26 @@ not load (low memory); that run is not reported.
 Not scored yet. The sheet is `eval/rubric_programs.md`, and the two raters write their scores
 into `eval/rubric_scores.csv`.
 
+## Project status
+
+Done:
+- Onboarding questionnaire, RAG-based weekly program with a rule-based fallback.
+- Workout logging per week and day (reps, weight, RPE), with limits: reps 0–50, weight 0–200 kg.
+- Weekly adaptation with a reason for every change, one new week per logged week.
+- Users on the phone, week switching, workout history with collapsible sets.
+- Generation and adaptation evaluations (tables above).
+
+Open:
+- Rubric scores of generated programs (two raters, `eval/rubric_scores.csv`).
+- Full check of the mobile app on a phone and a clean-machine run of this README.
+- Coach chat (stretch): `/coach/chat` is a stub.
+- Russian interface: not started.
+
+Known limits:
+- Program and adaptation quality depends on the local model; a fallback is used when the model's answer is invalid.
+- The backend has no login: anyone who can reach it can read its data. Use it only on a trusted network.
+- Local tests run with `LLM_MODE=mock`; the evaluation tables use the real model.
+
 ## Data and libraries
 
 - Exercise database: [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (public domain,
