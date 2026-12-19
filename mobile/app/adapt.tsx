@@ -1,3 +1,4 @@
+import { t } from "../src/i18n";
 // Build the next week from the latest logged week, then show what changed and the new week.
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
@@ -32,14 +33,14 @@ export default function AdaptScreen() {
       setResult(response);
       setNames((prev) => ({ ...prev, ...exerciseNames([response.program]) }));
     } catch (e) {
-      setError(errorMessage(e, "Could not adapt the program."));
+      setError(errorMessage(e, t("Could not adapt the program.")));
     } finally {
       setLoading(false);
     }
   }
 
   if (loading) {
-    return <StatusView loading error={null} loadingText="Adapting your program... (5-20 seconds)" />;
+    return <StatusView loading error={null} loadingText={t("Adapting your program... (5-20 seconds)")} />;
   }
 
   if (result === null) {
@@ -54,8 +55,8 @@ export default function AdaptScreen() {
             <Text style={styles.errorText}>{error}</Text>
           </View>
         )}
-        <PrimaryButton label={error ? "Try again" : "Adapt next week"} onPress={onAdapt} />
-        <PrimaryButton label="Back to program" onPress={() => router.replace("/program")} />
+        <PrimaryButton label={error ? t("Try again") : t("Adapt next week")} onPress={onAdapt} />
+        <PrimaryButton label={t("Back to program")} onPress={() => router.replace("/program")} />
       </ScrollView>
     );
   }
@@ -66,7 +67,7 @@ export default function AdaptScreen() {
     <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.container}>
       <Text style={styles.title}>Week {program.week_number}: what changed</Text>
       {changes.length === 0 ? (
-        <Text style={styles.meta}>No changes. Keep the same exercises and weights.</Text>
+        <Text style={styles.meta}>{t("No changes. Keep the same exercises and weights.")}</Text>
       ) : (
         uniqueByExercise(changes).map((c, index) => (
           <View key={`${c.exercise_id}-${index}`} style={styles.change}>
@@ -100,7 +101,7 @@ export default function AdaptScreen() {
         </View>
       ))}
 
-      <PrimaryButton label="Back to program" onPress={() => router.replace("/program")} />
+      <PrimaryButton label={t("Back to program")} onPress={() => router.replace("/program")} />
     </ScrollView>
   );
 }

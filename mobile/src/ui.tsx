@@ -1,3 +1,4 @@
+import { t } from "./i18n";
 // Shared loading, error and button pieces, so every screen looks the same.
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 
@@ -20,7 +21,7 @@ export function StatusView({ loading, error, onRetry, loadingText }: {
     return (
       <View style={styles.center}>
         <Text style={styles.errorText}>{error}</Text>
-        {onRetry ? <PrimaryButton label="Try again" onPress={onRetry} /> : null}
+        {onRetry ? <PrimaryButton label={t("Try again")} onPress={onRetry} /> : null}
       </View>
     );
   }

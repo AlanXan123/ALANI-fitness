@@ -1,3 +1,4 @@
+import { t } from "../src/i18n";
 // Users kept on this phone. Switch between them, add a new one, or forget them on this phone.
 import { useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
@@ -29,7 +30,7 @@ export default function UsersScreen() {
       setUsers(await loadUsers());
       setActiveId(await loadActiveUserId());
     } catch (e) {
-      setError(errorMessage(e, "Could not read the users on this phone."));
+      setError(errorMessage(e, t("Could not read the users on this phone.")));
     } finally {
       setLoading(false);
     }
@@ -60,17 +61,17 @@ export default function UsersScreen() {
   }
 
   if (loading || error !== null) {
-    return <StatusView loading={loading} error={error} onRetry={load} loadingText="Loading users..." />;
+    return <StatusView loading={loading} error={error} onRetry={load} loadingText={t("Loading users...")} />;
   }
 
   return (
     <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.container}>
-      <Text style={styles.title}>Users on this phone</Text>
+      <Text style={styles.title}>{t("Users on this phone")}</Text>
       <Text style={styles.meta}>
         Each user has its own program and logs on the backend. Removing a user here only forgets it on this phone.
       </Text>
 
-      {users.length === 0 && <Text style={styles.meta}>No users yet.</Text>}
+      {users.length === 0 && <Text style={styles.meta}>{t("No users yet.")}</Text>}
 
       {users.map((u) => {
         const active = u.id === activeId;
@@ -81,21 +82,21 @@ export default function UsersScreen() {
             </Text>
             <Text style={styles.meta}>User id {u.id}</Text>
             <View style={styles.row}>
-              {!active && <PrimaryButton label="Open" onPress={() => onOpen(u.id)} />}
-              <PrimaryButton label="Remove from phone" onPress={() => onRemove(u.id)} />
+              {!active && <PrimaryButton label={t("Open")} onPress={() => onOpen(u.id)} />}
+              <PrimaryButton label={t("Remove from phone")} onPress={() => onRemove(u.id)} />
             </View>
           </View>
         );
       })}
 
-      <PrimaryButton label="New user" onPress={() => router.push("/")} />
+      <PrimaryButton label={t("New user")} onPress={() => router.push("/")} />
 
       <View style={styles.dangerBox}>
         <Text style={styles.dangerText}>
           Forget every user on this phone. Data on the backend stays.
         </Text>
         <PrimaryButton
-          label={confirmClear ? "Tap again to forget all users" : "Forget all users on this phone"}
+          label={confirmClear ? t("Tap again to forget all users") : t("Forget all users on this phone")}
           onPress={onClear}
         />
       </View>

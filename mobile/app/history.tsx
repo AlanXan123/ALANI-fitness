@@ -1,3 +1,4 @@
+import { t } from "../src/i18n";
 // Every saved workout, newest first. Each card shows a summary; the arrow opens the sets.
 import { useCallback, useEffect, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -50,7 +51,7 @@ export default function HistoryScreen() {
       );
       setNames(exerciseNames(weeks));
     } catch (e) {
-      setError(errorMessage(e, "Could not load your history."));
+      setError(errorMessage(e, t("Could not load your history.")));
     } finally {
       setLoading(false);
     }
@@ -70,13 +71,13 @@ export default function HistoryScreen() {
   }
 
   if (loading || error !== null) {
-    return <StatusView loading={loading} error={error} onRetry={load} loadingText="Loading your history..." />;
+    return <StatusView loading={loading} error={error} onRetry={load} loadingText={t("Loading your history...")} />;
   }
 
   if (entries.length === 0) {
     return (
       <View style={styles.center}>
-        <Text style={styles.meta}>No workouts logged yet.</Text>
+        <Text style={styles.meta}>{t("No workouts logged yet.")}</Text>
       </View>
     );
   }
@@ -92,11 +93,11 @@ export default function HistoryScreen() {
             <Pressable onPress={() => toggle(key)} style={styles.header}>
               <View style={styles.headerText}>
                 <Text style={styles.date}>
-                  {workout.date} · {week !== null ? `Week ${week}` : "Week ?"} · Day {workout.day_index}
+                  {workout.date} · {week !== null ? `${t("Week")} ${week}` : t("Week ?")} · {t("Day")} {workout.day_index}
                   {dayName ? `: ${dayName}` : ""}
                 </Text>
                 <Text style={styles.meta}>
-                  {exerciseCount} exercises · {workout.sets.length} sets
+                  {exerciseCount} {t("exercises")} · {workout.sets.length} {t("sets")}
                 </Text>
               </View>
               <Text style={styles.arrow}>{isOpen ? "▲" : "▼"}</Text>
@@ -108,7 +109,7 @@ export default function HistoryScreen() {
                   <Text style={styles.exerciseName}>{nameOf(names, group.exerciseId)}</Text>
                   {group.sets.map((s) => (
                     <Text key={s.set_no} style={styles.setLine}>
-                      Set {s.set_no}: {s.reps} reps · {s.weight_kg} kg · RPE {s.rpe}
+                      {t("Set")} {s.set_no}: {s.reps} {t("reps")} · {s.weight_kg} kg · RPE {s.rpe}
                     </Text>
                   ))}
                 </View>

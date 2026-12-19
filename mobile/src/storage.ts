@@ -1,3 +1,4 @@
+import { t } from "./i18n";
 // Keeps the users of this phone and which one is active. Saved with AsyncStorage (phone and browser).
 // Only ids and names are stored here. Programs, logs and history always come from the backend.
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -16,7 +17,7 @@ export async function loadUsers(): Promise<LocalUser[]> {
   // Migrate the single user from the first version, if there is one.
   const legacy = await AsyncStorage.getItem(LEGACY_KEY);
   if (legacy === null) return [];
-  const users: LocalUser[] = [{ id: Number(legacy), name: `User ${legacy}` }];
+  const users: LocalUser[] = [{ id: Number(legacy), name: `${t("User")} ${legacy}` }];
   await AsyncStorage.setItem(USERS_KEY, JSON.stringify(users));
   await AsyncStorage.setItem(ACTIVE_KEY, legacy);
   await AsyncStorage.removeItem(LEGACY_KEY);

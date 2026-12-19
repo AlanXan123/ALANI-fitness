@@ -1,3 +1,4 @@
+import { t } from "../../src/i18n";
 // Log one day of the program. Each set row is prefilled from the plan; the user edits and submits.
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
@@ -65,8 +66,8 @@ function toLoggedSets(day: Day, rows: Record<string, SetRow[]>): LoggedSet[] | s
     });
   }
   for (const s of sets) {
-    if (!Number.isInteger(s.reps) || s.reps < 0 || s.reps > 50) return "Reps must be a whole number from 0 to 50.";
-    if (!Number.isFinite(s.weight_kg) || s.weight_kg < 0 || s.weight_kg > 200) return "Weight must be from 0 to 200 kg.";
+    if (!Number.isInteger(s.reps) || s.reps < 0 || s.reps > 50) return t("Reps must be a whole number from 0 to 50.");
+    if (!Number.isFinite(s.weight_kg) || s.weight_kg < 0 || s.weight_kg > 200) return t("Weight must be from 0 to 200 kg.");
     if (!Number.isFinite(s.rpe) || s.rpe < 1 || s.rpe > 10) return "RPE must be a number from 1 to 10.";
   }
   return sets;
@@ -103,13 +104,13 @@ export default function LogDayScreen() {
       const { weeks } = await loadWeeks();
       const current = weeks.find((w) => String(w.id) === programIdParam) ?? weeks[weeks.length - 1];
       const planned = current.days.find((d) => String(d.day_index) === dayParam);
-      if (!planned) throw new Error(`Day ${dayParam} is not in your program.`);
+      if (!planned) throw new Error(`${t("Day")} ${dayParam} ${t("is not in your program.")}`);
       const { rows: startRows, savedDate: lastDate } = await rowsFromLastSave(current, planned);
       setProgram(current);
       setRows(startRows);
       setSavedDate(lastDate);
     } catch (e) {
-      setLoadError(errorMessage(e, "Could not load this day."));
+      setLoadError(errorMessage(e, t("Could not load this day.")));
     } finally {
       setLoading(false);
     }
@@ -146,7 +147,7 @@ export default function LogDayScreen() {
       router.back();
     } catch (e) {
       // The backend's 400 message says why the log does not match the program.
-      setSaveError(errorMessage(e, "Could not save the workout."));
+      setSaveError(errorMessage(e, t("Could not save the workout.")));
     } finally {
       setSaving(false);
     }
@@ -156,9 +157,9 @@ export default function LogDayScreen() {
     return (
       <StatusView
         loading={loading}
-        error={loadError ?? (day === null ? "Day not found." : null)}
+        error={loadError ?? (day === null ? t("Day not found.") : null)}
         onRetry={load}
-        loadingText="Loading the day..."
+        loadingText={t("Loading the day...")}
       />
     );
   }
@@ -168,11 +169,11 @@ export default function LogDayScreen() {
       <Text style={styles.title}>
         Day {day.day_index}: {day.name}
       </Text>
-      <Text style={styles.meta}>Check the numbers and change anything that differs from what you did.</Text>
+      <Text style={styles.meta}>{t("Check the numbers and change anything that differs from what you did.")}</Text>
       <Text style={styles.meta}>
         {savedDate
-          ? `Showing your last save for this day (${savedDate}). Saving again adds a new entry to history.`
-          : "Nothing saved for this day yet: showing the plan."}
+          ? `${t("Showing your last save for this day")} (${savedDate}). ${t("Saving again adds a new entry to history.")}`
+          : t("Nothing saved for this day yet: showing the plan.")}
       </Text>
 
       {day.exercises.map((ex) => (
@@ -182,9 +183,9 @@ export default function LogDayScreen() {
           {(rows[ex.exercise_id] ?? []).map((row, index) => (
             <View key={index} style={styles.setRow}>
               <Text style={styles.setNumber}>Set {index + 1}</Text>
-              <SetField label="Reps" value={row.reps} onChange={(v) => updateRow(ex.exercise_id, index, "reps", v)} />
+              <SetField label={t("Reps")} value={row.reps} onChange={(v) => updateRow(ex.exercise_id, index, "reps", v)} />
               <SetField label="kg" value={row.weight} onChange={(v) => updateRow(ex.exercise_id, index, "weight", v)} />
-              <SetField label="RPE" value={row.rpe} onChange={(v) => updateRow(ex.exercise_id, index, "rpe", v)} />
+              <SetField label={t("RPE")} value={row.rpe} onChange={(v) => updateRow(ex.exercise_id, index, "rpe", v)} />
             </View>
           ))}
         </View>
@@ -197,7 +198,7 @@ export default function LogDayScreen() {
       )}
 
       <PrimaryButton
-        label={saving ? "Saving..." : "Save workout"}
+        label={saving ? t("Saving...") : t("Save workout")}
         onPress={onSave}
         disabled={saving}
       />

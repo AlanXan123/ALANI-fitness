@@ -1,3 +1,4 @@
+import { t } from "./i18n";
 // Loads the data that several screens need, so the error messages are the same everywhere.
 import { ApiError, getCurrentProgram, listPrograms, type Program } from "./api";
 import { loadActiveUserId } from "./storage";
@@ -6,7 +7,7 @@ import { loadActiveUserId } from "./storage";
 export async function requireUserId(): Promise<number> {
   const userId = await loadActiveUserId();
   if (userId === null) {
-    throw new Error("No user on this device yet. Create one first.");
+    throw new Error(t("No user on this device yet. Create one first."));
   }
   return userId;
 }
@@ -17,7 +18,7 @@ export async function loadCurrentProgram(): Promise<Program> {
     return await getCurrentProgram(userId);
   } catch (e) {
     if (e instanceof ApiError && e.status === 404) {
-      throw new Error("No program yet. Fill in the form first.");
+      throw new Error(t("No program yet. Fill in the form first."));
     }
     throw e;
   }
@@ -27,7 +28,7 @@ export async function loadCurrentProgram(): Promise<Program> {
 export async function loadWeeks(): Promise<{ userId: number; weeks: Program[] }> {
   const userId = await requireUserId();
   const weeks = await listPrograms(userId);
-  if (weeks.length === 0) throw new Error("No program yet. Fill in the form first.");
+  if (weeks.length === 0) throw new Error(t("No program yet. Fill in the form first."));
   return { userId, weeks };
 }
 

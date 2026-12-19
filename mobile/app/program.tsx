@@ -1,3 +1,4 @@
+import { t } from "../src/i18n";
 // Shows one week of the active user's program, with switching between weeks and the changes that made each week.
 import { useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
@@ -12,7 +13,7 @@ import { PrimaryButton, StatusView } from "../src/ui";
 const BADGE: Record<Program["generated_by"], { label: string; color: string }> = {
   llm: { label: "AI generated", color: "#1f6feb" },
   llm_retry: { label: "AI generated (retry)", color: "#1f6feb" },
-  fallback: { label: "Standard template", color: "#8a6d00" },
+  fallback: { label: t("Standard template"), color: "#8a6d00" },
 };
 
 export default function ProgramScreen() {
@@ -34,7 +35,7 @@ export default function ProgramScreen() {
       setWeeks(loaded.weeks);
       setSelected(loaded.weeks.length - 1); // open the newest week first
     } catch (e) {
-      setError(errorMessage(e, "Could not load the program."));
+      setError(errorMessage(e, t("Could not load the program.")));
     } finally {
       setLoading(false);
     }
@@ -55,7 +56,7 @@ export default function ProgramScreen() {
   }, [userId, weeks, selected]);
 
   if (loading || error !== null || weeks.length === 0) {
-    return <StatusView loading={loading} error={error} onRetry={load} loadingText="Loading your program..." />;
+    return <StatusView loading={loading} error={error} onRetry={load} loadingText={t("Loading your program...")} />;
   }
 
   const program = weeks[selected];
@@ -74,9 +75,9 @@ export default function ProgramScreen() {
           <Text style={styles.arrowText}>‹</Text>
         </Pressable>
         <View style={styles.weekBox}>
-          <Text style={styles.week}>Week {program.week_number}</Text>
+          <Text style={styles.week}>{t("Week")} {program.week_number}</Text>
           <Text style={styles.meta}>
-            {selected + 1} of {weeks.length}
+            {selected + 1} {t("of")} {weeks.length}
           </Text>
         </View>
         <Pressable
@@ -94,7 +95,7 @@ export default function ProgramScreen() {
         </View>
         {changes.length > 0 && (
           <View style={[styles.badge, { backgroundColor: "#2e7d32" }]}>
-            <Text style={styles.badgeText}>Adapted</Text>
+            <Text style={styles.badgeText}>{t("Adapted")}</Text>
           </View>
         )}
       </View>
@@ -102,7 +103,7 @@ export default function ProgramScreen() {
       {changes.length > 0 && (
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>
-            What changed{previous ? ` since week ${previous.week_number}` : ""}
+            {t("What changed")}{previous ? ` ${t("since week")} ${previous.week_number}` : ""}
           </Text>
           {uniqueByExercise(changes).map((c, index) => (
             <View key={`${c.exercise_id}-${index}`} style={styles.change}>
@@ -130,10 +131,10 @@ export default function ProgramScreen() {
           <View key={day.day_index} style={styles.day}>
             <Pressable onPress={() => setOpenDay(isOpen ? null : day.day_index)} style={styles.dayHeader}>
               <Text style={styles.dayTitle}>
-                Day {day.day_index}: {day.name}
+                {t("Day")} {day.day_index}: {day.name}
               </Text>
               <Text style={styles.meta}>
-                {day.focus} · {day.exercises.length} exercises {isOpen ? "▲" : "▼"}
+                {day.focus} · {day.exercises.length} {t("exercises")} {isOpen ? "▲" : "▼"}
               </Text>
             </Pressable>
 
@@ -146,13 +147,13 @@ export default function ProgramScreen() {
                       {ex.sets} x {ex.reps_min}-{ex.reps_max} reps · RPE {ex.target_rpe} · rest {ex.rest_sec}s
                     </Text>
                     <Text style={styles.exerciseDetail}>
-                      {ex.weight_kg !== null ? `${ex.weight_kg} kg` : "Choose a weight"}
+                      {ex.weight_kg !== null ? `${ex.weight_kg} kg` : t("Choose a weight")}
                     </Text>
                     {ex.notes ? <Text style={styles.meta}>{ex.notes}</Text> : null}
                   </View>
                 ))}
                 <PrimaryButton
-                  label={`Log this day (week ${program.week_number})`}
+                  label={`${t("Log this day")} — ${t("Week")} ${program.week_number}`}
                   onPress={() => router.push(`/log/${day.day_index}?programId=${program.id}`)}
                 />
               </View>
@@ -163,11 +164,11 @@ export default function ProgramScreen() {
 
       <View style={styles.actions}>
         <PrimaryButton
-          label={`Adapt: build week ${weeks[weeks.length - 1].week_number + 1} from the latest week`}
+          label={`${t("Adapt: build week")} ${weeks[weeks.length - 1].week_number + 1} ${t("from the latest week")}`}
           onPress={() => router.push("/adapt")}
         />
-        <PrimaryButton label="Workout history" onPress={() => router.push("/history")} />
-        <PrimaryButton label="Users on this phone" onPress={() => router.push("/users")} />
+        <PrimaryButton label={t("Workout history")} onPress={() => router.push("/history")} />
+        <PrimaryButton label={t("Users on this phone")} onPress={() => router.push("/users")} />
       </View>
     </ScrollView>
   );

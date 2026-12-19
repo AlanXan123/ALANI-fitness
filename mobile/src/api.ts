@@ -1,3 +1,4 @@
+import { t } from "./i18n";
 // Types and API calls for the ALANI backend. Copied from docs/contract.md.
 // Do not rename fields: the backend uses these exact names.
 
@@ -118,7 +119,7 @@ function detailText(data: unknown, status: number): string {
   if (Array.isArray(detail)) {
     return detail.map((d) => (d as { msg?: string }).msg ?? "invalid value").join("; ");
   }
-  return `The backend returned an error (status ${status}).`;
+  return `${t("The backend returned an error")} (${t("status")} ${status}).`;
 }
 
 async function request<T>(path: string, method: "GET" | "POST" = "GET", body?: unknown): Promise<T> {
@@ -138,12 +139,12 @@ async function request<T>(path: string, method: "GET" | "POST" = "GET", body?: u
     });
   } catch {
     if (controller.signal.aborted) {
-      throw new ApiError(0, `The backend did not answer within ${TIMEOUT_MS / 1000} seconds. Try again.`);
+      throw new ApiError(0, `${t("The backend did not answer within")} ${TIMEOUT_MS / 1000} ${t("seconds. Try again.")}`);
     }
     throw new ApiError(
       0,
-      `Cannot reach the ALANI backend at ${API_URL}. Check that it is running and that ` +
-        "EXPO_PUBLIC_API_URL is reachable from this device (on a phone, use your computer's Wi-Fi address).",
+      `${t("Cannot reach the ALANI backend at")} ${API_URL}. ${t("Check that it is running and that")} ` +
+        t("EXPO_PUBLIC_API_URL is reachable from this device (on a phone, use your computer's Wi-Fi address)."),
     );
   } finally {
     clearTimeout(timer);

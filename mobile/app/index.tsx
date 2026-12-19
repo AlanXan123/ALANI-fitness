@@ -1,3 +1,4 @@
+import { t } from "../src/i18n";
 // Onboarding: the user answers a short form, then ALANI builds a weekly program.
 import { useRouter } from "expo-router";
 import { useState } from "react";
@@ -7,7 +8,7 @@ import { createUser, generateProgram, isRefusal, type Goal, type Injury, type Le
 import { DAYS_OPTIONS, EQUIPMENT_OPTIONS, GOALS, INJURY_OPTIONS, LEVELS } from "../src/options";
 import { addUser } from "../src/storage";
 
-const DISCLAIMER = "ALANI is not medical advice. Consult a doctor if you have pain or a medical condition.";
+const DISCLAIMER = t("ALANI is not medical advice. Consult a doctor if you have pain or a medical condition.");
 
 // Add the item if it is missing, remove it if it is there.
 function toggle<T>(list: T[], item: T): T[] {
@@ -50,7 +51,7 @@ export default function OnboardingScreen() {
 
     const minutes = Number(minutesText);
     if (!Number.isInteger(minutes) || minutes < 30 || minutes > 120) {
-      setError("Session length must be a whole number of minutes from 30 to 120.");
+      setError(t("Session length must be a whole number of minutes from 30 to 120."));
       return;
     }
 
@@ -68,7 +69,7 @@ export default function OnboardingScreen() {
     try {
       // 1. Create the user and remember the id on this device.
       const { user_id } = await createUser(profile);
-      await addUser({ id: user_id, name: name.trim() || `User ${user_id}` });
+      await addUser({ id: user_id, name: name.trim() || `${t("User")} ${user_id}` });
       // 2. Ask the backend to build the program (this can take 5-20 seconds).
       const result = await generateProgram(user_id);
       if (isRefusal(result)) {
@@ -78,7 +79,7 @@ export default function OnboardingScreen() {
       }
       router.push("/program");
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Something went wrong. Try again.");
+      setError(e instanceof Error ? e.message : t("Something went wrong. Try again."));
     } finally {
       setBusy(false);
     }
@@ -90,31 +91,31 @@ export default function OnboardingScreen() {
         <Text style={styles.disclaimerText}>{DISCLAIMER}</Text>
       </View>
 
-      <Text style={styles.label}>Name</Text>
-      <TextInput style={styles.input} value={name} onChangeText={setName} placeholder="For example: Ali" />
+      <Text style={styles.label}>{t("Name")}</Text>
+      <TextInput style={styles.input} value={name} onChangeText={setName} placeholder={t("For example: Ali")} />
 
-      <Text style={styles.label}>Goal</Text>
+      <Text style={styles.label}>{t("Goal")}</Text>
       <View style={styles.row}>
         {GOALS.map((g) => (
           <Chip key={g.value} label={g.label} selected={goal === g.value} onPress={() => setGoal(g.value)} />
         ))}
       </View>
 
-      <Text style={styles.label}>Level</Text>
+      <Text style={styles.label}>{t("Level")}</Text>
       <View style={styles.row}>
         {LEVELS.map((l) => (
           <Chip key={l.value} label={l.label} selected={level === l.value} onPress={() => setLevel(l.value)} />
         ))}
       </View>
 
-      <Text style={styles.label}>Days per week</Text>
+      <Text style={styles.label}>{t("Days per week")}</Text>
       <View style={styles.row}>
         {DAYS_OPTIONS.map((d) => (
           <Chip key={d} label={String(d)} selected={days === d} onPress={() => setDays(d)} />
         ))}
       </View>
 
-      <Text style={styles.label}>Session length (minutes, 30-120)</Text>
+      <Text style={styles.label}>{t("Session length (minutes, 30-120)")}</Text>
       <TextInput
         style={styles.input}
         keyboardType="number-pad"
@@ -122,12 +123,12 @@ export default function OnboardingScreen() {
         onChangeText={setMinutesText}
       />
 
-      <Text style={styles.label}>Equipment you have</Text>
+      <Text style={styles.label}>{t("Equipment you have")}</Text>
       <View style={styles.row}>
         {EQUIPMENT_OPTIONS.map((item) => (
           <Chip
             key={item}
-            label={item}
+            label={t(item)}
             selected={equipment.includes(item) || item === "body only"}
             disabled={item === "body only"}
             onPress={() => setEquipment(toggle(equipment, item))}
@@ -135,7 +136,7 @@ export default function OnboardingScreen() {
         ))}
       </View>
 
-      <Text style={styles.label}>Injuries or pain areas</Text>
+      <Text style={styles.label}>{t("Injuries or pain areas")}</Text>
       <View style={styles.row}>
         {INJURY_OPTIONS.map((i) => (
           <Chip
@@ -147,13 +148,13 @@ export default function OnboardingScreen() {
         ))}
       </View>
 
-      <Text style={styles.label}>Notes (optional)</Text>
+      <Text style={styles.label}>{t("Notes (optional)")}</Text>
       <TextInput
         style={[styles.input, styles.multiline]}
         multiline
         value={notes}
         onChangeText={setNotes}
-        placeholder="Anything else we should know"
+        placeholder={t("Anything else we should know")}
       />
 
       {error !== null && (
@@ -164,7 +165,7 @@ export default function OnboardingScreen() {
 
       {refusalReason !== null && (
         <View style={styles.refusalBox}>
-          <Text style={styles.refusalTitle}>ALANI cannot build a program from these answers.</Text>
+          <Text style={styles.refusalTitle}>{t("ALANI cannot build a program from these answers.")}</Text>
           <Text style={styles.refusalText}>{refusalReason}</Text>
         </View>
       )}
@@ -173,10 +174,10 @@ export default function OnboardingScreen() {
         {busy ? (
           <View style={styles.busyRow}>
             <ActivityIndicator color="#fff" />
-            <Text style={styles.submitText}>Building your program... (5-20 seconds)</Text>
+            <Text style={styles.submitText}>{t("Building your program... (5-20 seconds)")}</Text>
           </View>
         ) : (
-          <Text style={styles.submitText}>Build my program</Text>
+          <Text style={styles.submitText}>{t("Build my program")}</Text>
         )}
       </Pressable>
     </ScrollView>
