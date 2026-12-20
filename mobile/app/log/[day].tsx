@@ -1,4 +1,4 @@
-import { t } from "../../src/i18n";
+import { t, useLanguage } from "../../src/i18n";
 // Log one day of the program. Each set row is prefilled from the plan; the user edits and submits.
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
@@ -74,6 +74,7 @@ function toLoggedSets(day: Day, rows: Record<string, SetRow[]>): LoggedSet[] | s
 }
 
 function SetField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
+  useLanguage();
   return (
     <View style={styles.field}>
       <Text style={styles.fieldLabel}>{label}</Text>
@@ -83,6 +84,7 @@ function SetField({ label, value, onChange }: { label: string; value: string; on
 }
 
 export default function LogDayScreen() {
+  useLanguage();
   // The day to log, and the week (program id) it belongs to. Without a week, the newest one is used.
   const { day: dayParam, programId: programIdParam } = useLocalSearchParams<{ day: string; programId?: string }>();
   const router = useRouter();
@@ -207,7 +209,7 @@ export default function LogDayScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { padding: 20, paddingBottom: 40, gap: 14 },
+  container: { padding: 20, paddingBottom: 110, gap: 14 },
   title: { fontSize: 20, fontWeight: "700" },
   meta: { color: "#666", fontSize: 13 },
   exercise: { gap: 8, borderWidth: 1, borderColor: "#ddd", borderRadius: 10, padding: 12 },

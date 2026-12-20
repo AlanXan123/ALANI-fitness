@@ -237,3 +237,13 @@ Fix: nothing more was pushed until the user asked. Main was pushed on 2026-12-19
 ## 2026-12-19 — [agent error] Publishing an EAS update changed app.json and package.json without asking (Claude)
 Context: `eas init` and `eas update` added the project id, the update URL, and `expo-updates` to `mobile/app.json` and `mobile/package.json`. The user had not asked for these changes before the publish.
 Fix: the three files were reverted with `git checkout`, and the web export folder was removed. The EAS project and the published `preview` update still exist in the user's Expo account.
+
+## 2026-12-19 — Coach chat, simple version (Kamil, Claude)
+Context: the coach endpoint was a stub. Kamil agreed to a simple version (stretch in PLAN.md).
+Decision: one text answer per question, about the current week only. No tools, no swaps, no program
+changes, so `actions` stays empty. Messages are 1–500 characters. Red-flag messages are refused before
+the model is called. Every answer ends with the medical disclaimer. A model error returns a short text
+instead of an error. The model is the same local one as for generation (via `chat_text` in llm.py).
+Why: a small answer the team can check is safer for a 3B model than an agent that changes the plan.
+Limits: answers can be wrong; the coach does not know the logged sets, only the program.
+Tests: backend/tests/test_coach.py.

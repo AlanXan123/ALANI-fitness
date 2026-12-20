@@ -1,4 +1,4 @@
-import { t } from "./i18n";
+import { t, useLanguage } from "./i18n";
 // Shared loading, error and button pieces, so every screen looks the same.
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 
@@ -9,6 +9,7 @@ export function StatusView({ loading, error, onRetry, loadingText }: {
   onRetry?: () => void;
   loadingText?: string;
 }) {
+  useLanguage();
   if (loading) {
     return (
       <View style={styles.center}>
@@ -31,6 +32,7 @@ export function StatusView({ loading, error, onRetry, loadingText }: {
 export function PrimaryButton({ label, onPress, disabled }: {
   label: string; onPress: () => void; disabled?: boolean;
 }) {
+  useLanguage();
   return (
     <Pressable onPress={onPress} disabled={disabled} style={[styles.button, disabled && styles.disabled]}>
       <Text style={styles.buttonText}>{label}</Text>

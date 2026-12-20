@@ -16,6 +16,7 @@ from typing import Optional
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
+from . import coach as coach_chat
 from . import db, llm
 from .exercises import search
 from .generator import generate_program
@@ -159,6 +160,6 @@ def adapt(user_id: int) -> dict:
 
 @app.post("/coach/chat", response_model=CoachResponse)
 def coach(req: CoachRequest) -> dict:
-    # TODO(Kamil, stretch): coach.py agent loop with tools.
+    # Simple version (Kamil): one text answer about the current week. No tools, no program changes.
     _profile_or_404(req.user_id)
-    return {"reply": "The coach chat is not available yet.", "actions": []}
+    return {"reply": coach_chat.reply(db.get_current_program(req.user_id), req.message), "actions": []}

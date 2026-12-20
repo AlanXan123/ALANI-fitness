@@ -1,4 +1,4 @@
-import { t } from "../src/i18n";
+import { t, useLanguage } from "../src/i18n";
 // Shows one week of the active user's program, with switching between weeks and the changes that made each week.
 import { useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
@@ -17,6 +17,7 @@ const BADGE: Record<Program["generated_by"], { label: string; color: string }> =
 };
 
 export default function ProgramScreen() {
+  useLanguage();
   const router = useRouter();
   const [userId, setUserId] = useState<number | null>(null);
   const [weeks, setWeeks] = useState<Program[]>([]);
@@ -175,7 +176,7 @@ export default function ProgramScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { padding: 20, paddingBottom: 40, gap: 12 },
+  container: { padding: 20, paddingBottom: 110, gap: 12 },
   switcher: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   arrow: { width: 48, height: 48, borderRadius: 24, backgroundColor: "#1f6feb", alignItems: "center", justifyContent: "center" },
   arrowDisabled: { backgroundColor: "#bbb" },

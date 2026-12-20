@@ -215,3 +215,7 @@ export function listPrograms(userId: number) {
 export function getChanges(userId: number, programId: number) {
   return request<Change[]>(`/users/${userId}/programs/${programId}/changes`);
 }
+
+export function askCoach(userId: number, message: string) {
+  return request<CoachResponse>("/coach/chat", "POST", { user_id: userId, message } satisfies CoachRequest);
+}

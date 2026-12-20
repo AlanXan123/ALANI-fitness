@@ -118,7 +118,7 @@ class AdaptResponse(BaseModel):
 
 class CoachRequest(BaseModel):
     user_id: int
-    message: str
+    message: str = Field(min_length=1, max_length=500)
 
 
 class CoachResponse(BaseModel):

@@ -1,4 +1,4 @@
-import { t } from "../src/i18n";
+import { t, useLanguage } from "../src/i18n";
 // Every saved workout, newest first. Each card shows a summary; the arrow opens the sets.
 import { useCallback, useEffect, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -25,6 +25,7 @@ function setsByExercise(sets: LoggedSet[]): { exerciseId: string; sets: LoggedSe
 }
 
 export default function HistoryScreen() {
+  useLanguage();
   const [entries, setEntries] = useState<Entry[]>([]);
   const [names, setNames] = useState<Record<string, string>>({});
   const [openKeys, setOpenKeys] = useState<Set<string>>(new Set());
@@ -122,7 +123,7 @@ export default function HistoryScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { padding: 20, paddingBottom: 40, gap: 10 },
+  container: { padding: 20, paddingBottom: 110, gap: 10 },
   center: { flex: 1, alignItems: "center", justifyContent: "center", padding: 20 },
   meta: { color: "#666", fontSize: 13 },
   card: { borderWidth: 1, borderColor: "#ddd", borderRadius: 12, padding: 14, backgroundColor: "#fff" },

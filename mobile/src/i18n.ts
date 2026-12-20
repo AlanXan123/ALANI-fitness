@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 // User-visible text. Russian is the default. The English text is the key in the code,
 // so a missing translation falls back to English instead of showing nothing.
 // Model output (exercise names, reasons, day titles) is not translated here.
@@ -129,6 +131,22 @@ const RU: Record<string, string> = {
   "exercise ball": "Фитбол",
   "foam roll": "Валик",
 
+  // coach chat
+  Coach: "Тренер",
+  "Ask the coach": "Спросить тренера",
+  "Ask about your program": "Задайте вопрос о программе",
+  Send: "Отправить",
+  Close: "Закрыть",
+  Back: "Назад",
+  "Sending...": "Отправляем...",
+  "The coach is thinking... (up to a minute)": "Тренер думает... (до минуты)",
+  "Message is too long (max 500 characters).": "Сообщение слишком длинное (не более 500 символов).",
+  "Could not reach the coach.": "Не удалось связаться с тренером.",
+  "Coach note": "Тренер отвечает по вашей текущей неделе. Он не меняет программу и не заменяет врача.",
+
+  // language switch
+  Language: "Язык",
+
   // shared
   "Loading...": "Загрузка...",
   "No user on this device yet. Create one first.": "На этом телефоне ещё нет пользователя. Сначала создайте его.",
@@ -137,10 +155,36 @@ const RU: Record<string, string> = {
     "Сервер не ответил за 90 секунд. Попробуйте ещё раз.",
 };
 
-// Only Russian for now; this switch makes it easy to go back to English for a demo.
-const LANG: "ru" | "en" = "ru";
+export type Lang = "ru" | "en";
+
+let current: Lang = "ru";
+const listeners = new Set<() => void>();
+
+export function getLanguage(): Lang {
+  return current;
+}
+
+export function setLanguage(lang: Lang): void {
+  if (lang === current) return;
+  current = lang;
+  listeners.forEach((listener) => listener());
+}
 
 export function t(key: string): string {
-  if (LANG === "en") return key;
+  if (current === "en") return key;
   return RU[key] ?? key;
+}
+
+// Components call this so they re-render when the language changes.
+export function useLanguage(): Lang {
+  const [lang, setLang] = useState<Lang>(current);
+  useEffect(() => {
+    const update = () => setLang(current);
+    listeners.add(update);
+    update();
+    return () => {
+      listeners.delete(update);
+    };
+  }, []);
+  return lang;
 }

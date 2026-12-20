@@ -1,4 +1,4 @@
-import { t } from "../src/i18n";
+import { t, useLanguage } from "../src/i18n";
 // Build the next week from the latest logged week, then show what changed and the new week.
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
@@ -10,6 +10,7 @@ import { ACTION_ICON, uniqueByExercise } from "../src/format";
 import { PrimaryButton, StatusView } from "../src/ui";
 
 export default function AdaptScreen() {
+  useLanguage();
   const router = useRouter();
   const [names, setNames] = useState<Record<string, string>>({});
   const [result, setResult] = useState<AdaptResponse | null>(null);
@@ -107,7 +108,7 @@ export default function AdaptScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { padding: 20, paddingBottom: 40, gap: 12 },
+  container: { padding: 20, paddingBottom: 110, gap: 12 },
   title: { fontSize: 20, fontWeight: "700", marginTop: 8 },
   meta: { color: "#666", fontSize: 14 },
   change: { borderWidth: 1, borderColor: "#ddd", borderRadius: 10, padding: 12, gap: 4, backgroundColor: "#fff" },

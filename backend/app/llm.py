@@ -84,7 +84,18 @@ def chat_json(system: str, user: str, mock: Optional[Callable[[], dict]] = None,
     """Send one system + user message, return the answer parsed as a JSON object."""
     if mode() == "mock":
         return mock() if mock else {}
+    return _parse_json(_complete(system, user, json_mode=True, temperature=temperature))
 
+
+def chat_text(system: str, user: str, mock: Optional[Callable[[], str]] = None,
+              temperature: Optional[float] = None) -> str:
+    """Send one system + user message, return the plain text answer (used by the coach chat)."""
+    if mode() == "mock":
+        return mock() if mock else ""
+    return _complete(system, user, json_mode=False, temperature=temperature)
+
+
+def _complete(system: str, user: str, json_mode: bool, temperature: Optional[float]) -> str:
     base_url = os.getenv("LLM_BASE_URL", "").strip().rstrip("/")
     model = os.getenv("LLM_MODEL", "").strip()
     api_key = os.getenv("LLM_API_KEY", "")
@@ -102,14 +113,15 @@ def chat_json(system: str, user: str, mock: Optional[Callable[[], dict]] = None,
         "temperature": temperature,
         "messages": [{"role": "system", "content": system},
                      {"role": "user", "content": user}],
-        "response_format": {"type": "json_object"},
     }
+    if json_mode:
+        body["response_format"] = {"type": "json_object"}
     headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
     url = f"{base_url}/chat/completions"
     timeout = _request_timeout()
     try:
         resp = httpx.post(url, json=body, headers=headers, timeout=timeout)
-        if _unsupported_format(resp):
+        if json_mode and _unsupported_format(resp):
             body.pop("response_format")
             resp = httpx.post(url, json=body, headers=headers, timeout=timeout)
         resp.raise_for_status()
@@ -124,4 +136,4 @@ def chat_json(system: str, user: str, mock: Optional[Callable[[], dict]] = None,
         raise LLMError("Invalid LLM provider response.") from None
     if not isinstance(content, str):
         raise LLMError("Expected text in the LLM provider response.")
-    return _parse_json(content)
+    return content

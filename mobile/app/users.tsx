@@ -1,4 +1,4 @@
-import { t } from "../src/i18n";
+import { t, useLanguage } from "../src/i18n";
 // Users kept on this phone. Switch between them, add a new one, or forget them on this phone.
 import { useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
@@ -16,6 +16,7 @@ import {
 import { PrimaryButton, StatusView } from "../src/ui";
 
 export default function UsersScreen() {
+  useLanguage();
   const router = useRouter();
   const [users, setUsers] = useState<LocalUser[]>([]);
   const [activeId, setActiveId] = useState<number | null>(null);
@@ -105,7 +106,7 @@ export default function UsersScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { padding: 20, paddingBottom: 40, gap: 12 },
+  container: { padding: 20, paddingBottom: 110, gap: 12 },
   title: { fontSize: 20, fontWeight: "700" },
   meta: { color: "#666", fontSize: 13 },
   card: { borderWidth: 1, borderColor: "#ddd", borderRadius: 12, padding: 14, gap: 6, backgroundColor: "#fff" },

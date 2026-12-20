@@ -9,6 +9,7 @@ const USERS_KEY = "alani.users";
 const ACTIVE_KEY = "alani.active_user";
 // Key used by the first version of the app (one user only).
 const LEGACY_KEY = "alani.user_id";
+const LANG_KEY = "alani.lang";
 
 export async function loadUsers(): Promise<LocalUser[]> {
   const raw = await AsyncStorage.getItem(USERS_KEY);
@@ -55,4 +56,13 @@ export async function setActiveUserId(id: number | null): Promise<void> {
 // Forgets every user on this phone. The data on the backend is not deleted.
 export async function clearLocalData(): Promise<void> {
   await AsyncStorage.multiRemove([USERS_KEY, ACTIVE_KEY, LEGACY_KEY]);
+}
+
+export async function loadLanguage(): Promise<"ru" | "en"> {
+  const raw = await AsyncStorage.getItem(LANG_KEY);
+  return raw === "en" ? "en" : "ru";
+}
+
+export async function saveLanguage(lang: "ru" | "en"): Promise<void> {
+  await AsyncStorage.setItem(LANG_KEY, lang);
 }

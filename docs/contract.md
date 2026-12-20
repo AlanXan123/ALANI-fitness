@@ -18,7 +18,7 @@ Changes only through Nurken, with an entry in DECISIONS.md.
 | POST | `/workouts` | `WorkoutLog` | `{workout_id}` | Nurken |
 | GET | `/users/{id}/workouts` | — | `WorkoutLog[]`, newest first | Nurken |
 | POST | `/users/{id}/programs/adapt` | — | `{program: Program, changes: Change[]}` | Alan |
-| POST | `/coach/chat` (stretch) | `{user_id, message}` | `{reply, actions: Change[]}` | Kamil |
+| POST | `/coach/chat` (stretch) | `{user_id, message (1-500 chars)}` | `{reply, actions: []}` | Kamil |
 
 Errors: 404 `{detail}` for unknown user/program, 409 `{detail}` for adapt when the current week was already adapted and has no new workout log, 400 `{detail}` for a workout log that does not match
 its program (program of another user, day_index not in the program, exercise_id not in that day),

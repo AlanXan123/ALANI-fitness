@@ -1,4 +1,4 @@
-import { t } from "../src/i18n";
+import { t, useLanguage } from "../src/i18n";
 // Onboarding: the user answers a short form, then ALANI builds a weekly program.
 import { useRouter } from "expo-router";
 import { useState } from "react";
@@ -8,7 +8,7 @@ import { createUser, generateProgram, isRefusal, type Goal, type Injury, type Le
 import { DAYS_OPTIONS, EQUIPMENT_OPTIONS, GOALS, INJURY_OPTIONS, LEVELS } from "../src/options";
 import { addUser } from "../src/storage";
 
-const DISCLAIMER = t("ALANI is not medical advice. Consult a doctor if you have pain or a medical condition.");
+const DISCLAIMER = "ALANI is not medical advice. Consult a doctor if you have pain or a medical condition.";
 
 // Add the item if it is missing, remove it if it is there.
 function toggle<T>(list: T[], item: T): T[] {
@@ -18,6 +18,7 @@ function toggle<T>(list: T[], item: T): T[] {
 function Chip({ label, selected, onPress, disabled }: {
   label: string; selected: boolean; onPress?: () => void; disabled?: boolean;
 }) {
+  useLanguage();
   return (
     <Pressable
       onPress={onPress}
@@ -30,6 +31,7 @@ function Chip({ label, selected, onPress, disabled }: {
 }
 
 export default function OnboardingScreen() {
+  useLanguage();
   const router = useRouter();
 
   const [goal, setGoal] = useState<Goal>("general_fitness");
@@ -88,7 +90,7 @@ export default function OnboardingScreen() {
   return (
     <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
       <View style={styles.disclaimer}>
-        <Text style={styles.disclaimerText}>{DISCLAIMER}</Text>
+        <Text style={styles.disclaimerText}>{t(DISCLAIMER)}</Text>
       </View>
 
       <Text style={styles.label}>{t("Name")}</Text>
@@ -97,14 +99,14 @@ export default function OnboardingScreen() {
       <Text style={styles.label}>{t("Goal")}</Text>
       <View style={styles.row}>
         {GOALS.map((g) => (
-          <Chip key={g.value} label={g.label} selected={goal === g.value} onPress={() => setGoal(g.value)} />
+          <Chip key={g.value} label={t(g.label)} selected={goal === g.value} onPress={() => setGoal(g.value)} />
         ))}
       </View>
 
       <Text style={styles.label}>{t("Level")}</Text>
       <View style={styles.row}>
         {LEVELS.map((l) => (
-          <Chip key={l.value} label={l.label} selected={level === l.value} onPress={() => setLevel(l.value)} />
+          <Chip key={l.value} label={t(l.label)} selected={level === l.value} onPress={() => setLevel(l.value)} />
         ))}
       </View>
 
@@ -141,7 +143,7 @@ export default function OnboardingScreen() {
         {INJURY_OPTIONS.map((i) => (
           <Chip
             key={i.value}
-            label={i.label}
+            label={t(i.label)}
             selected={injuries.includes(i.value)}
             onPress={() => setInjuries(toggle(injuries, i.value))}
           />
@@ -185,7 +187,7 @@ export default function OnboardingScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { padding: 20, paddingBottom: 40, gap: 6 },
+  container: { padding: 20, paddingBottom: 110, gap: 6 },
   disclaimer: { backgroundColor: "#fff4e5", borderRadius: 8, padding: 12, marginBottom: 8 },
   disclaimerText: { color: "#7a4a00", fontSize: 14 },
   label: { fontWeight: "600", marginTop: 14, marginBottom: 6, fontSize: 15 },
