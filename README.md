@@ -95,12 +95,13 @@ Done:
 - Weekly adaptation with a reason for every change, one new week per logged week.
 - Users on the phone, week switching, workout history with collapsible sets.
 - Generation and adaptation evaluations (tables above).
+- Russian interface by default, with an RU / EN switch in the header.
+- Coach chat (simple version): one text answer about the current week, red-flag messages refused, medical disclaimer on every answer. It does not change the program.
 
 Open:
 - Rubric scores of generated programs (two raters, `eval/rubric_scores.csv`).
 - Full check of the mobile app on a phone and a clean-machine run of this README.
-- Coach chat (stretch): `/coach/chat` is a stub.
-- Russian interface: not started.
+- Coach chat is a simple version: it does not change the program, swap exercises or see logged sets. The model's answers are not checked for quality.
 
 Known limits:
 - Program and adaptation quality depends on the local model; a fallback is used when the model's answer is invalid.
