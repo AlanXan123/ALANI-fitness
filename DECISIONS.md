@@ -119,7 +119,7 @@ surgery, strong or unexplained pain, numbness, blood pressure, pregnancy). Added
 Open: the Kazakh wording must be verified by a teammate who speaks Kazakh. Transliterated text
 ("golovokruzhenie") and other Kazakh wording are not covered. It is still keyword matching: a safety
 net, not a diagnosis. The phrases are my own test list, not a sample of real users.
-=======
+
 ## 2026-12-14 — [agent error] The fallback could save an invalid week (Alan)
 A beginner with six body-only training days and wrist and elbow injuries had 17 candidates,
 but only two exercises fit each push day. In an API test, the fallback saved that week even
@@ -247,3 +247,17 @@ instead of an error. The model is the same local one as for generation (via `cha
 Why: a small answer the team can check is safer for a 3B model than an agent that changes the plan.
 Limits: answers can be wrong; the coach does not know the logged sets, only the program.
 Tests: backend/tests/test_coach.py.
+
+## 2026-12-20 — Final repository review with Claude (claude.ai) (Nurken)
+Context: before tagging v1.0, Nurken asked Claude (claude.ai, not Claude Code) to review a fresh clone
+of main. It ran the tests (343 passed), rechecked F1 on the real dataset (Barbell Full Squat and Front
+Barbell Squat are now excluded for lower_back and wrist) and scanned the history for keys (none).
+Found and fixed in this commit: a leftover merge marker in this file; the "Work in progress" banner in
+README.md; a wrong claim in eval/results/README.md. The claim said programs "accepted on the first
+answer" rose from 5 to 13 after the repair step. In the after run only 2 of those 13 were clean first
+answers; 11 were accepted after `repair_program` changed them (field `first_errors` in
+generation_20261217-014934.json). Clean first answers fell from 5 to 2; what improved is that fewer
+profiles needed the fallback (11 to 6). Stale facts in the REFLECTION draft were updated.
+Not done by Claude, left to the team: agent logs, REFLECTION in the team's own words, rubric scores,
+the model-choice entry, the entry about Kamil working in Claude Code on Nurken's computer, closing K1,
+Alan's review of the /adapt fix, the phone and clean-machine checks, the v1.0 tag and the video.

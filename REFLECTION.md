@@ -15,7 +15,7 @@ with TypeScript, and it runs on a phone or in a browser. [README.md, PLAN.md]
 
 - Onboarding, program generation, workout logging, history and adaptation are all wired end to end.
   The mobile flow was checked in a browser against the backend in mock mode. It was not checked on a phone.
-- Offline tests: 329 pass with `LLM_MODE=mock`. [`cd backend && pytest`]
+- Offline tests: 343 pass with `LLM_MODE=mock` (2026-12-20). [`cd backend && pytest`]
 - Generation eval, 25 profiles, after the repair step: 0 of 473 invented exercises reached the
   user, against 49.2% without the database. 0 of 23 programs had constraint violations, against
   100% without it. Both red-flag profiles were refused. [eval/results/README.md]
@@ -24,8 +24,8 @@ with TypeScript, and it runs on a phone or in a browser. [README.md, PLAN.md]
 
 - Adaptation is not better than the rule baseline. Both score 30% (6/20) on the 20 labelled
   scenarios. Six LLM answers were rejected by validation. [eval/results/adaptation_20261217-193641-443322.json]
-- The rubric review of generated programs has no scores yet. [eval/rubric_scores.csv]
-- The coach chat (stretch) is a stub. [backend/app/main.py]
+- The rubric review of generated programs has no scores yet: eval/rubric_scores.csv is empty. [eval/rubric_scores.csv]
+- The coach chat (stretch) is a simple version: one text answer per question, no tools, no plan changes. [backend/app/coach.py]
 - The mobile app has not been run on a phone.
 - The red-flag check and the contraindication list are keyword rules. They are a safety net, not a
   medical assessment. The Kazakh wording has not been checked by a native speaker. [DECISIONS.md]

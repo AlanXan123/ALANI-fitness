@@ -1,8 +1,5 @@
 # ALANI — Adaptive Lifting Assistant with Neural Intelligence
 
-> Work in progress. Nurken owns this README and will complete it (mobile setup, screenshots,
-> evaluation tables, clean-machine check).
-
 ALANI is a mobile app that builds a personalized weekly workout program from a short
 questionnaire, using only exercises from a verified exercise database (RAG), and adapts it every
 week from the workouts the user logs. ALANI is not medical advice.
